@@ -72,9 +72,14 @@ html {
 		font-size: 15px;
 	}
 }
+@media (min-width: 1024px) and (max-width: 1919px) {
+	html {
+		font-size: 16.5px;
+	}
+}
 @media (min-width: 1920px) {
 	html {
-		font-size: 18px;
+		font-size: 18.5px;
 	}
 }
 
