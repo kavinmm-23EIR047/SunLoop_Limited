@@ -261,6 +261,15 @@ export function RobotAssistant() {
     return () => observer.disconnect();
   }, []);
 
+  // The text label greets visitors at the top of the page, then folds away on scroll (hover or focus brings it back).
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 160);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'bot',
@@ -670,54 +679,35 @@ export function RobotAssistant() {
       </AnimatePresence>
 
       {/* ========================================================
-          2. FLOATING LAUNCHER: DANCING ANIMATED ROBOT MASCOT
+          2. FLOATING LAUNCHER: ROBOT PORTRAIT WITH FOLD-AWAY LABEL
           ======================================================== */}
       {!isOpen && (
-        <div
-          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 flex flex-col items-end z-50 transition-[opacity,transform,visibility] duration-300 ${
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open SunLoop AI Support Assistant"
+          className={`group fixed bottom-4 right-4 z-50 flex items-center rounded-full transition-[opacity,transform,visibility] duration-300 active:scale-95 sm:bottom-6 sm:right-6 ${
             footerVisible ? 'invisible translate-y-4 opacity-0' : 'visible translate-y-0 opacity-100'
           }`}
         >
-          {/* Animated Dance Callout Pill */}
-          <motion.button
-            onClick={() => setIsOpen(true)}
-            initial={{ opacity: 0, y: 10, scale: 0.9 }}
-            animate={{
-              opacity: 1,
-              y: [0, -4, 0],
-              scale: 1,
-            }}
-            transition={{
-              y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
-              opacity: { duration: 0.3 },
-            }}
-            className="mb-2 hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md hover:border-[#E86526] hover:text-[#E86526] transition-all cursor-pointer group"
+          <span
+            className={`absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 whitespace-nowrap rounded-full border border-brand-border bg-white px-4 py-2 text-sm font-semibold text-brand-ink shadow-xl transition duration-300 sm:block ${
+              atTop ? 'opacity-100' : 'pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
+            }`}
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Need clean energy advice?</span>
-            <span className="text-[#E86526] group-hover:translate-x-0.5 transition-transform">→</span>
-          </motion.button>
+            Need clean energy advice?
+          </span>
 
-          {/* Dancing Robot Mascot Floating Launch Pad */}
-          <motion.button
-            onClick={() => setIsOpen(true)}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
-            className="group relative flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl bg-gradient-to-br from-[#E86526] via-[#EA580C] to-[#C2410C] p-1.5 text-white shadow-2xl border-2 border-white/30 cursor-pointer overflow-visible"
-            aria-label="Open SunLoop AI Support Assistant"
-          >
-            {/* Dancing Robot Vector Mascot */}
-            <div className="relative -mt-1">
-              <DancingRobotMascot size="sm" isDancing={true} />
-            </div>
-
-            {/* Glowing Online Status Beacon */}
-            <span className="absolute -top-1 -right-1 flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white shadow-sm" />
+          <span className="relative block h-[56px] w-[56px] shrink-0 sm:h-[64px] sm:w-[64px]">
+            <span className="absolute inset-0 overflow-hidden rounded-full bg-brand-peach shadow-xl ring-2 ring-brand-primary transition-shadow duration-200 group-hover:ring-4">
+              {/* Zoomed in so the face fills the circle */}
+              <span className="absolute -left-[35%] -top-[6%] block h-[170%] w-[170%]">
+                <DancingRobotMascot isDancing={false} className="!h-full !w-full" />
+              </span>
             </span>
-          </motion.button>
-        </div>
+            <span className="absolute bottom-0 right-0 h-[14px] w-[14px] rounded-full border-2 border-white bg-emerald-500" aria-hidden="true" />
+          </span>
+        </button>
       )}
     </div>
   );

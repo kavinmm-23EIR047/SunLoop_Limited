@@ -6,12 +6,12 @@ import { getImageMeta } from '@/components/SmartImage';
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// The robot is drawn inside an SVG at up to ~100px, so request a small copy of the picture.
+// The robot is drawn inside an SVG at up to ~110px, so request a small copy that stays sharp on phones of the picture.
 const robotImage = getImageProps({
   src: getImageMeta(IMAGES.sunloopRobot)?.src ?? IMAGES.sunloopRobot,
   alt: '',
-  width: 128,
-  height: 128,
+  width: 256,
+  height: 256,
   quality: 80,
 }).props.src;
 
