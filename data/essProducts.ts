@@ -1,3 +1,4 @@
+import { IMAGES } from '@/data/images';
 import type { ProductDatasheet, SpecRow } from './productTypes';
 
 export interface ESSProduct {
@@ -44,8 +45,8 @@ export const essProducts: ESSProduct[] = [
       'Parallel Expansion Support up to 15 Units',
       'Compatible with Deye, Victron, Growatt & Solis Inverters',
     ],
-    image: '/products/Wall Mount Low Voltage Pack.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.wallMountLowVoltagePack,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-WA-5-20',
       series: 'WallLoop Series',
@@ -104,8 +105,8 @@ export const essProducts: ESSProduct[] = [
       'Sunloop AI Portal Telemetry for Automated Peak Shaving',
       'Multi-Tier Fire Suppression & Thermal Safety Management',
     ],
-    image: '/products/Energy Storage Cabinet.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.energyStorageCabinet,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-SA-30-500',
       series: 'StackLoop Series',
@@ -162,8 +163,8 @@ export const essProducts: ESSProduct[] = [
       'Grid Substation Frequency Regulation & Peak Load Shifting',
       'MW-Scale PCS Integration with Black-Start Capability',
     ],
-    image: '/products/Energy Storage Container.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.energyStorageContainer,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-CA-500-10M',
       series: 'CubeLoop Series',

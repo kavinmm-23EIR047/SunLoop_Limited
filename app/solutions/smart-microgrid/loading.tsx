@@ -6,7 +6,7 @@ export default function SmartMicrogridLoading() {
     <main className="min-h-screen bg-white font-sans overflow-hidden" aria-label="Loading Smart Microgrid Solutions">
       {/* HERO SKELETON */}
       <section className="bg-brand-ink text-white relative py-16 md:py-24 border-b border-white/10">
-        <div className="container max-w-6xl mx-auto px-4">
+        <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SkeletonBadge className="w-48 h-7 bg-white/15" variant="orange" />
@@ -31,7 +31,7 @@ export default function SmartMicrogridLoading() {
 
       {/* 6 MICROGRID COMPONENTS SKELETON */}
       <section className="py-16 bg-[#FAFAF5]">
-        <div className="container max-w-6xl mx-auto px-4 space-y-12">
+        <div className="container space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <SkeletonBadge className="w-36 h-6 mx-auto" variant="orange" />
             <SkeletonBox className="h-8 md:h-10 w-4/5 mx-auto rounded-xl" variant="warm" />

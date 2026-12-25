@@ -63,7 +63,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
   ) {
     if (q.includes('home') || q.includes('house') || q.includes('resident')) {
       return {
-        text: 'Sunloop offers high-efficiency rooftop solar systems for homes, with savings of up to 90% on electricity bills. We also provide support with the PM Surya Ghar subsidy and a 25-year performance warranty on the panels.',
+        text: 'Sunloop offers rooftop solar systems for homes. Your savings depend on your electricity use, roof and system size. Ask the team whether your project may qualify for the PM Surya Ghar scheme, and check the product details for warranty terms.',
         links: [
           { label: 'Home Solar Solutions', href: '/solutions/home-owners' },
           { label: 'Solar Products Catalog', href: '/products/solar-power' },
@@ -72,7 +72,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
       };
     }
     return {
-      text: 'Our SolarLoop series includes high-efficiency Mono-PERC and TOPCon solar panels (550 W–700 W+), hybrid and on-grid smart inverters (5 kW to 50 kW) and microinverters engineered for maximum energy yield.',
+      text: 'The SolarLoop range includes Mono-PERC and TOPCon panels, plus hybrid and on-grid inverters. Check the product pages for available models and specifications.',
       links: [
         { label: 'Explore Solar Products', href: '/products/solar-power' },
         { label: 'View Solar Datasheets', href: '/resources/datasheets' },
@@ -91,7 +91,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('cubeloop')
   ) {
     return {
-      text: 'Sunloop ESS provides reliable energy storage: WallLoop (5–10 kWh for homes), modular StackLoop systems (15–30 kWh for villas and commercial sites) and containerized CubeLoop systems (500 kWh–2 MWh for industrial microgrids).',
+      text: 'The storage range includes wall-mounted batteries for homes, cabinet systems for commercial sites and containerized systems for larger projects. See the product page for current capacities and specifications.',
       links: [
         { label: 'Energy Storage Products', href: '/products/energy-storage' },
         { label: 'Battery ESS Datasheets', href: '/resources/datasheets' },
@@ -110,7 +110,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('vehicle')
   ) {
     return {
-      text: 'Our ChargeLoop series includes smart AC EV chargers (7.4 kW–22 kW) with RFID and app control and ultra-fast commercial DC chargers (60 kW–240 kW) with dual CCS2 connectors for fleets, commercial hubs and highways.',
+      text: 'ChargeLoop includes AC chargers for homes and workplaces and DC chargers for commercial and fleet sites. Power ratings, connectors and controls vary by model; check the product page or ask the team about a specific vehicle or site.',
       links: [
         { label: 'EV Charging Products', href: '/products/ev-charging' },
         { label: 'Solar + Storage + EV Hub', href: '/solutions/solar-storage-ev-charging' },
@@ -130,7 +130,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('tariff')
   ) {
     return {
-      text: 'Sunloop delivers turnkey solar and ESS solutions for factories, warehouses and corporate facilities. Projects can achieve a return on investment within 3–4 years, with peak-demand savings and tax depreciation benefits.',
+      text: 'Sunloop works on solar and battery storage projects for factories, warehouses and commercial sites. Payback depends on the site, tariff, system cost and how much power you use; a project estimate needs those details.',
       links: [
         { label: 'Commercial Solutions', href: '/solutions/business-owners' },
         { label: 'Containerized ESS (CubeLoop)', href: '/products/energy-storage' },
@@ -148,7 +148,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('irrigation')
   ) {
     return {
-      text: 'Sunloop solar water pumping systems provide dependable off-grid water pumping for farms, agricultural land and rural water systems, using intelligent MPPT pump controllers with no fuel costs.',
+      text: 'Sunloop offers solar water-pumping options for farms, irrigation and rural water supplies. The pump and panel setup depend on the water source and the amount of water needed.',
       links: [
         { label: 'Solar Water Pumping', href: '/solutions/solar-water-pumping' },
         { label: 'Smart Microgrid Systems', href: '/solutions/smart-microgrid' },
@@ -166,7 +166,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('visit')
   ) {
     return {
-      text: 'Headquarters & Manufacturing Hub:\n📍 SunLoop Energy Limited, SF No. 42/1, Sulur Industrial Estate, Coimbatore, Tamil Nadu 641402, India.\n\nVisitors and partners are welcome for factory tours and live ESS demonstrations!',
+      text: 'Sunloop is based in Coimbatore, Tamil Nadu. The office and factory addresses are listed on the Contact page. Please contact the team before planning a visit.',
       links: [
         { label: 'View Contact & Map', href: '/contact' },
         { label: 'Company Background', href: '/company' },
@@ -184,7 +184,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('brochure')
   ) {
     return {
-      text: 'Technical datasheets, engineering drawings and user manuals are available for immediate PDF download across all SolarLoop, WallLoop, StackLoop, CubeLoop and ChargeLoop models.',
+      text: 'You can download the published product datasheets from the Downloads page. If you need a document that is not listed, contact the team.',
       links: [
         { label: 'Open Datasheet Library', href: '/resources/datasheets' },
         { label: 'Contact Engineering Team', href: '/contact' },
@@ -202,7 +202,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('number')
   ) {
     return {
-      text: 'You can connect directly with our engineering sales team via WhatsApp at +91 733 953 6677 or email info@sunloopenergy.com. We respond within 15 minutes during business hours.',
+      text: 'You can reach the team on WhatsApp at +91 733 953 6677 or email info@sunloopenergy.com. Share your location and project details so they can direct your enquiry.',
       links: [
         {
           label: 'Chat on WhatsApp',
@@ -223,7 +223,7 @@ function getAIResponse(query: string): { text: string; links?: MessageLink[] } {
     q.includes('budget')
   ) {
     return {
-      text: 'Pricing depends on system capacity (kW/kWh), grid configuration and site-specific electrical requirements. We provide free turnkey proposals and return-on-investment calculations within 24 hours.',
+      text: 'Pricing depends on system size, grid connection and site requirements. Contact the team with your location and power needs to discuss a quote.',
       links: [
         { label: 'Request a Free Quote', href: '/contact' },
         { label: 'Home Solar Options', href: '/solutions/home-owners' },
@@ -250,11 +250,21 @@ export function RobotAssistant() {
   const [isTyping, setIsTyping] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const chatBottomRef = useRef<HTMLDivElement>(null);
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  // The launcher steps aside while the footer is on screen, so it never covers the links there.
+  useEffect(() => {
+    const footer = document.getElementById('site-footer');
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'bot',
-      text: 'Hello! 👋 Welcome to SunLoop AI Support. Select any topic below or type your question about our Solar PV, ESS Storage, EV Chargers, or Coimbatore facility.',
+      text: 'Hi! 👋 I can help you find information about Sunloop solar, battery storage, EV chargers and locations. Choose a topic or type your question.',
       time: 'Just now',
       links: [
         { label: 'Solar Products', href: '/products/solar-power' },
@@ -363,7 +373,7 @@ export function RobotAssistant() {
     setMessages([
       {
         sender: 'bot',
-        text: 'Chat reset. How can I help you explore SunLoop clean energy systems today?',
+        text: 'Chat cleared. What would you like to know about Sunloop?',
         time: 'Just now',
         links: [
           { label: 'Solar Products', href: '/products/solar-power' },
@@ -389,7 +399,7 @@ export function RobotAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-            className="fixed inset-x-3 bottom-3 sm:inset-auto sm:right-6 sm:bottom-6 sm:w-[410px] md:w-[420px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/20 flex flex-col origin-bottom-right z-50"
+            className="fixed inset-x-3 bottom-3 sm:inset-auto sm:right-6 sm:bottom-6 sm:w-[410px] md:w-[420px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl flex flex-col origin-bottom-right z-50"
             style={{
               height: 'min(590px, calc(100dvh - 24px))',
               maxHeight: 'calc(100dvh - 24px)',
@@ -400,7 +410,7 @@ export function RobotAssistant() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {/* Dancing Mascot Mini Avatar */}
-                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E86526] to-[#C2410C] p-1 shadow-md shadow-orange-500/20 ring-1 ring-white/20">
+                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E86526] to-[#C2410C] p-1 shadow-md ring-1 ring-white/20">
                     <DancingRobotMascot size="xs" isDancing={true} />
                     <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-[#0F172A]" />
                   </div>
@@ -570,7 +580,7 @@ export function RobotAssistant() {
             {activeTab === 'topics' && (
               <div className="flex-1 overflow-y-auto p-4 bg-[#F8FAFC]">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-slate-600">
                     Select a Solution Topic
                   </span>
                   <span className="text-xs text-slate-500">Tap to ask AI</span>
@@ -584,7 +594,7 @@ export function RobotAssistant() {
                       className="flex flex-col justify-between p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#E86526] hover:shadow-md transition-all text-left group"
                     >
                       <div className="flex items-center justify-between w-full mb-2">
-                        <div className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition">
+                        <div className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-center transition">
                           {card.icon}
                         </div>
                         {card.badge && (
@@ -663,7 +673,11 @@ export function RobotAssistant() {
           2. FLOATING LAUNCHER: DANCING ANIMATED ROBOT MASCOT
           ======================================================== */}
       {!isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 flex flex-col items-end z-50">
+        <div
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 flex flex-col items-end z-50 transition-[opacity,transform,visibility] duration-300 ${
+            footerVisible ? 'invisible translate-y-4 opacity-0' : 'visible translate-y-0 opacity-100'
+          }`}
+        >
           {/* Animated Dance Callout Pill */}
           <motion.button
             onClick={() => setIsOpen(true)}
@@ -677,7 +691,7 @@ export function RobotAssistant() {
               y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
               opacity: { duration: 0.3 },
             }}
-            className="mb-2 hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md hover:border-[#E86526] hover:text-[#E86526] transition-all cursor-pointer group"
+            className="mb-2 hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md hover:border-[#E86526] hover:text-[#E86526] transition-all cursor-pointer group"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Need clean energy advice?</span>
@@ -689,7 +703,7 @@ export function RobotAssistant() {
             onClick={() => setIsOpen(true)}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
-            className="group relative flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl bg-gradient-to-br from-[#E86526] via-[#EA580C] to-[#C2410C] p-1.5 text-white shadow-2xl shadow-orange-600/35 border-2 border-white/30 cursor-pointer overflow-visible"
+            className="group relative flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl bg-gradient-to-br from-[#E86526] via-[#EA580C] to-[#C2410C] p-1.5 text-white shadow-2xl border-2 border-white/30 cursor-pointer overflow-visible"
             aria-label="Open SunLoop AI Support Assistant"
           >
             {/* Dancing Robot Vector Mascot */}

@@ -6,7 +6,7 @@ export default function SolarPVLoading() {
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans overflow-hidden" aria-label="Loading Solar PV Solutions">
       {/* SOLUTION HERO SKELETON */}
       <section className="bg-brand-ink text-white relative py-16 md:py-24 border-b border-white/10">
-        <div className="container max-w-6xl mx-auto px-4">
+        <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SkeletonBadge className="w-36 h-7 bg-white/15" variant="orange" />
@@ -31,7 +31,7 @@ export default function SolarPVLoading() {
 
       {/* ALTERNATING SOLUTIONS LIST SKELETON */}
       <section className="py-14 md:py-20">
-        <div className="container mx-auto max-w-5xl space-y-16 px-4">
+        <div className="container space-y-16">
           {[1, 2, 3].map((item, idx) => (
             <div key={item} className="grid items-center gap-8 border-b border-black/[0.07] pb-16 last:border-0 md:grid-cols-2 md:gap-12">
               <div className={`space-y-4 ${idx % 2 === 1 ? 'md:order-2' : ''}`}>

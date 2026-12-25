@@ -1,7 +1,19 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { getImageProps } from 'next/image';
+import { getImageMeta } from '@/components/SmartImage';
 import React from 'react';
 import { motion } from 'framer-motion';
+
+// The robot is drawn inside an SVG at up to ~100px, so request a small copy of the picture.
+const robotImage = getImageProps({
+  src: getImageMeta(IMAGES.sunloopRobot)?.src ?? IMAGES.sunloopRobot,
+  alt: '',
+  width: 128,
+  height: 128,
+  quality: 80,
+}).props.src;
 
 export interface DancingRobotMascotProps {
   className?: string;
@@ -114,7 +126,7 @@ export function DancingRobotMascot({
             1. BASE ROBOT ARTWORK (Exact User Design & Brand Theme)
             ======================================================== */}
         <image
-          href="/images/sunloop-robot.png"
+          href={robotImage}
           x="0"
           y="0"
           width="980"
@@ -148,6 +160,7 @@ export function DancingRobotMascot({
             fill="#0C1232"
             stroke="#060A1A"
             strokeWidth={2}
+            initial={{ ry: 0 }}
             variants={eyelidVariants}
             animate="blink"
           />
@@ -189,6 +202,7 @@ export function DancingRobotMascot({
             fill="#0C1232"
             stroke="#060A1A"
             strokeWidth={2}
+            initial={{ ry: 0 }}
             variants={eyelidVariants}
             animate="blink"
           />

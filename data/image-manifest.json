@@ -1,0 +1,411 @@
+{
+  "/images/ac-charging.png": {
+    "src": "/optimized/ac-charging.de303d11.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAAkABABoJQBOgCIfp+gdgAAA/o+z5EvpgGRIyA9RuKqFsXNF6wYgw6+dW5GlDzPGLqm4szafjtRsgd76+UivjaeAAA=="
+  },
+  "/images/ci-solar-energy-storage-solution.png": {
+    "src": "/optimized/ci-solar-energy-storage-solution.cdeb2096.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAAgABABoJZQCdADcrq/nzEAA/urwMHN8Tyz0cldf97zfx0wJKd0UBBB10COvNXr/4ibVP4ZAAA=="
+  },
+  "/images/commercial-energy.png": {
+    "src": "/optimized/commercial-energy.3b2a1aaa.webp",
+    "width": 1076,
+    "height": 717,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAQCdASoMAAgABABoJQAAXNPXpIAA/f0f/SywHSTf+4xLcu33WP792Oy1HoUzWBHjM1dJxgekRrX76oAAAA=="
+  },
+  "/images/commercial-industrial-solar-pv-system-solution.jpg": {
+    "src": "/optimized/commercial-industrial-solar-pv-system-solution.0d976477.webp",
+    "width": 1024,
+    "height": 559,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAYABABoJZQCdAECpvEMs1kuAOA3q+f0BVyCiD57WGAcPk8B86RUUViEyzkjuPhLrvMIzAHfORQA"
+  },
+  "/images/commercial-solar-storage-ev-charging-solution.png": {
+    "src": "/optimized/commercial-solar-storage-ev-charging-solution.2671e7f4.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAgABABoJYgCdAECvZNv1UAA/tYQ6JPMqfznQ95rLRc0hb8/MFhkgnhQWFDRFHvg+ADrUfaLSUJcAAA="
+  },
+  "/images/dc-charging.png": {
+    "src": "/optimized/dc-charging.0b6f69f9.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/ecosystem-hero.png": {
+    "src": "/optimized/ecosystem-hero.4a7b600e.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAcABABoJYwCdAEO75C27AAA+GLlfajbvfMTlQBW+Vkhhdf49UUVwavG118igxDKx4DBMZltoAAA"
+  },
+  "/images/energy-storage.png": {
+    "src": "/optimized/energy-storage.771f5fcf.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAAkABABoJZACdAEO9NGgY8gAzdyrZoZ4FU+e5I4Q/p8KdJrlEmTnPEu6xdxgJ7oKqCtt2qpgAA=="
+  },
+  "/images/ev-card-illustration.png": {
+    "src": "/optimized/ev-card-illustration.dd6af78c.webp",
+    "width": 1105,
+    "height": 945,
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAAoABABoJZwAAudmm9mkAAD+9gMGRli99EJkScfpJ8Gw1J+dwAAA"
+  },
+  "/images/flow_diagram_business.png": {
+    "src": "/optimized/flow-diagram-business.049b23d5.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAAAwAQCdASoMAAgABABoJaQAA3AA/vD3Z9pwZxyaMwFbjFPqlJpmxS3tTJPAAA=="
+  },
+  "/images/flow_diagram_home.png": {
+    "src": "/optimized/flow-diagram-home.fd9ea0ef.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoMAAgABABoJaQAApvvj2dgAP705oj+cZURiDWtllLIAAAA"
+  },
+  "/images/hero-ess.png": {
+    "src": "/optimized/hero-ess.9e3b2cd6.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoMAAcABABoJQBOgCHQQzKygADyoJmXsIuddtlP1Jnw90/I7cGAK8KD5BdhQcQ2nDZVUAAA"
+  },
+  "/images/india-energy-storage.jpg": {
+    "src": "/optimized/india-energy-storage.bc897c98.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAkABABoJZACdAEONM1wAM3cq2aGeBN8gwIhrgtw2cNWv31OjvKO5F0S4pvM49AtnVrpliqKRQAA"
+  },
+  "/images/india-ev-charging.jpg": {
+    "src": "/optimized/india-ev-charging.daa768f9.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoMAAkABABoJQBOgCIfUJmT5AD+j7PkS+mAZEjID1G4qnlyli7Tn8FLpMUaLb5BUbh6T128hhiQcwYhsgBMn3/1AAA="
+  },
+  "/images/india-hero-ai-banner.jpg": {
+    "src": "/optimized/india-hero-ai-banner.5ac621b1.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoMAAcABABoJZwAAub6lJyAAP7umfDak6nRmxGOvAgAAA=="
+  },
+  "/images/india-hero-ess-banner.webp": {
+    "src": "/optimized/india-hero-ess-banner.289eeb10.webp",
+    "width": 1678,
+    "height": 937,
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoMAAcABABoJZACdAD55hjFQADLSmgQqpvtQeCvnNXy6HUX3QPB/0GFZpu95oVLE1TyKYnQM4BAS5aGXJJRV8YkAAA="
+  },
+  "/images/india-hero-ev-banner.webp": {
+    "src": "/optimized/india-hero-ev-banner.3b403139.webp",
+    "width": 1678,
+    "height": 937,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoMAAcABABoJYwCdADdeoswAAD+ZtN8H+f+mRqYSosInkLxIfHNuS6QPRVy4otPWszuS5abXHpG/riy5qnm7coFoSAAAA=="
+  },
+  "/images/india-installation-carports.jpg": {
+    "src": "/optimized/india-installation-carports.024f1829.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoMAAwABABoJQBOgB9i2PIujuQCeAD+Vfkk0G5fwL8qivQXx8I5i6FIDbQ0mF4fatwL4ZVw6HBWK4QJ/897tGgOhtv4H8J1kMcAAA=="
+  },
+  "/images/india-installation-factories.jpg": {
+    "src": "/optimized/india-installation-factories.88b4bbf3.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoMAAwABABoJZACdAEO0mkKX1AA/eG/jv613Vu2xgDh3hNuIS+44bzrZbsCsjmjHardWdSd7A2sG9TSv+3FdFyg0TX28wAA"
+  },
+  "/images/india-installation-hospitals.jpg": {
+    "src": "/optimized/india-installation-hospitals.06a678f4.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMAAwABABoJQBOgB6V/FICysAA/rAlbQO8epXog7rP49s4Ei0fugZSmE4KlElsfUw0yIm1qd9cj1UtIZGD0HmNRySb+RLwxuDU0xKyG/UAAA=="
+  },
+  "/images/india-installation-malls.jpg": {
+    "src": "/optimized/india-installation-malls.49112f59.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoMAAwABABoJYgCdAEOleQC2bcAAP6wJoI37jMLu74yzxb76wX5Mf35L6BePD7iEI+uKw58ql9sx0Sxq0gy4BMQAAA="
+  },
+  "/images/india-installation-schools.jpg": {
+    "src": "/optimized/india-installation-schools.a7c173fb.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAAwABABoJaACdAEOu6KZI0UAAP7F4r3rRy8eOq10TqpGj6YA5EzVsPhTF9NmgadirvFrl/AUmOci/PQD6AqZzpzsF1vcxLDIAAAA"
+  },
+  "/images/india-installation-transportation.jpg": {
+    "src": "/optimized/india-installation-transportation.9cd4c5ba.webp",
+    "width": 1024,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAAwABABoJYgCdAD0EtTCuwgAAPyyHkvUZoRz9ySyyTdGjAtKvcmL9Wz37amq5/fQdXdfzd7slHCylS8UPGMDTMIVZmAvsIGQiAAA"
+  },
+  "/images/india-solar-power-plant.jpg": {
+    "src": "/optimized/india-solar-power-plant.b5fe0300.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoMAAkABABoJZACdAEUoErI8gAAy0rnGNZREv+y53DGdSCoyFdvS9XRK9H6TBdk23b2VWpg7qS3Cr4m8btY134+wxKUwQAA"
+  },
+  "/images/india-solar-storage-ev-hero.webp": {
+    "src": "/optimized/india-solar-storage-ev-hero.61caf0f0.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAAcABABoJYwCdAEO9U1h0AAA+GLlojvNoIZkzys2JHCvqwn+icgjn1bJT0BBKDBbo1UaJKIAAA=="
+  },
+  "/images/india-solar-storage-hero.jpg": {
+    "src": "/optimized/india-solar-storage-hero.9c10a827.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAcABABoJQBOgBtIA7ZAAPKgmWiyniraYrwA3eCvJECXrvyp5nn71gwFdthN+DvfwkEAAAA="
+  },
+  "/images/logo-light.png": {
+    "src": "/optimized/logo-light.8ef56f71.webp",
+    "width": 1536,
+    "height": 534
+  },
+  "/images/logo.png": {
+    "src": "/optimized/logo.d6c05c7d.webp",
+    "width": 1536,
+    "height": 534
+  },
+  "/images/microgrid-battery-container.png": {
+    "src": "/optimized/microgrid-battery-container.974d6f3b.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAkABABoJQBOgBuHUae4AAD+Ww7j/q1Qnph/cQwO8t1D3vCsCykYY9KsDUanhUaSxlFsVRZhQAAA"
+  },
+  "/images/microgrid-central-inverter.png": {
+    "src": "/optimized/microgrid-central-inverter.d06735cd.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAkABABoJZACdADcpBtAsiAA/tYoQk7JyxUa7BcIYKm2vlF/LkWZUenUlWeTVUKXV7jAPWziAAAA"
+  },
+  "/images/microgrid-cloud-platform.png": {
+    "src": "/optimized/microgrid-cloud-platform.9d8bf525.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAkABABoJQBOgCP7pfFKOAAA/uzJU1VaKVLwfYFD+iNWhP5bP+drcSul5uwiK/wAAA=="
+  },
+  "/images/microgrid-diesel-generator.png": {
+    "src": "/optimized/microgrid-diesel-generator.abdf86af.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAAkABABoJQBOgCBUzgnrAAD8sXK4uzJQc5YqcH/djepT8AxivgW62H0xovupcBwDTem/jlUSi/IUJp5BAAAA"
+  },
+  "/images/microgrid-ems.png": {
+    "src": "/optimized/microgrid-ems.e18e1938.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAkABABoJZgCdAEOO9pHkAD+7PFh56+k7loZox+bDZxGwHu4lv0lZ88/A0ThdccbXAazAAA="
+  },
+  "/images/microgrid-hero.png": {
+    "src": "/optimized/microgrid-hero.c3354741.webp",
+    "width": 1672,
+    "height": 941,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoMAAcABABoJZQCdAEOPDDjgAD+6x53Lv4m1g4mFeGE4oxhsc6O3IUFbh1Zlndg6wDKufVpmGAAAA=="
+  },
+  "/images/microgrid-pcs-transformer.png": {
+    "src": "/optimized/microgrid-pcs-transformer.496f3751.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoMAAkABABoJYwCdH8AFZNAAP7U0rKqrR1T+6djL4+YvEoMq9XfjDoQ5Yg3MCq4AAA="
+  },
+  "/images/microgrid-pv-mounting.png": {
+    "src": "/optimized/microgrid-pv-mounting.527da102.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAkABABoJbACdAD0ZxERLzwA/lv1jMqN5ZyqDRXIIs/58dLeoBy/83El6DJOSKtKZDQN+Ntt4SQe9zBwAA=="
+  },
+  "/images/microgrid-solar-modules.png": {
+    "src": "/optimized/microgrid-solar-modules.c7eff036.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAkABABoJaACdAEDedgJ8kgA+pNI13upIhvZlZyloe2B5qLZEeBhHe3j7U/7f/x2V0tE2tmgU7ceLdygAA=="
+  },
+  "/images/microgrid-wind-converter.png": {
+    "src": "/optimized/microgrid-wind-converter.4c57619f.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoMAAkABABoJYwCw7EQFCR8MAD+Z4UfsOv3rCAAfQzaWlTOMP1moWO+LsXODgw6/vibD4AA"
+  },
+  "/images/microgrid-wind-turbine.png": {
+    "src": "/optimized/microgrid-wind-turbine.40c5cc39.webp",
+    "width": 1448,
+    "height": 1086,
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAkABABoJagCdAD0L3stgAD31dzWuxwBsZLXWpXYOQPpWXGXXP3tMYI5bVXfggAAAA=="
+  },
+  "/images/partner-handshake-clean@2x.png": {
+    "src": "/optimized/partner-handshake-clean-2x.cbb82a8e.webp",
+    "width": 886,
+    "height": 660,
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAAkABABoJYwCdADbG+NmwAD+7lsuIPseFfhokTZ7ibu89Efb9NRRmy7u2pzWC2e32z8vSbIT/zjAw4H5kDDxKoYkroN06AAAAA=="
+  },
+  "/images/Residential Solar + Storage System Solution.jpg": {
+    "src": "/optimized/residential-solar-storage-system-solution.06fc62d4.webp",
+    "width": 1672,
+    "height": 941,
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAAcABABoJaACdADW6MqNgADOKfhX9W3qcxBgrA9ZbdaAxAwVap+Kjw5BqJpWjLrezwUtqwIz0+1R2sCgAA=="
+  },
+  "/images/Residential Solar PV System Solution.png": {
+    "src": "/optimized/residential-solar-pv-system-solution.b3ec50b9.webp",
+    "width": 1698,
+    "height": 926,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAAcABABoJZgCdAEX6s5pK4jgAPKlSMt6nwNBA97tXcFMsjpHuL3jDysFu0fXHjQJfZrnwk89R0ihtR8ppmQA"
+  },
+  "/images/residential-energy.png": {
+    "src": "/optimized/residential-energy.83b2a35f.webp",
+    "width": 922,
+    "height": 615,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAAgABABoJZQAAud4eVLDwAD947B4ZzRLMnF2nDF3eXPkd9+It2epq8T1IddS/3n8hHOjI9/yWF3KHny1GgAA"
+  },
+  "/images/residential-solar-storage-ev-charging-solution.png": {
+    "src": "/optimized/residential-solar-storage-ev-charging-solution.b73ca7bf.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoMAAgABABoJZQC7AEf3aUznNRwAP5hamsLs2YST9izyl2ZCpOE5lrM0CyUp0aypzeWagp4ryFO19cGAAA="
+  },
+  "/images/segment-businesses-clean@2x.png": {
+    "src": "/optimized/segment-businesses-clean-2x.96bf894d.webp",
+    "width": 910,
+    "height": 440,
+    "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoMAAYABABoJZQCdADbVE/oAP7uPRCVcioLjty+Tti4HmzWktw7Np2EgpsAAA=="
+  },
+  "/images/segment-homeowners-clean@2x.png": {
+    "src": "/optimized/segment-homeowners-clean-2x.fad243be.webp",
+    "width": 900,
+    "height": 450,
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoMAAYABABoJZQC7AEf3F3TlRgA/vUdl/NUj5WhTRwZmzZHzXNhRoZ1Kym4AAAA"
+  },
+  "/images/segment-utility-clean@2x.png": {
+    "src": "/optimized/segment-utility-clean-2x.73f51e9b.webp",
+    "width": 1050,
+    "height": 480,
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAgCdASoMAAUABABoJZQCdAEQ/Z/4EDoAAP7uPpe4o41mjMNwrlpp977pMcgaQAA="
+  },
+  "/images/solar-ac-water-pumping-solution.png": {
+    "src": "/optimized/solar-ac-water-pumping-solution.e7901ed6.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAgABABoJaACdAEf2vwzEsAA/luz7qwzgx1zeWlUe9E8GIGkbCVzHHVMFf1hPq/FEDrXjhEp8yUIGueTAAAA"
+  },
+  "/images/solar-card-illustration.png": {
+    "src": "/optimized/solar-card-illustration.ab8036f3.webp",
+    "width": 969,
+    "height": 963,
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAwABABoJQBOgB6OYnbSAAD+9hPeLdXWUayrO1tw56uQM3P2KW3ehzNhbf7Dlp457/hAAAA="
+  },
+  "/images/solar-dc-water-pumping-solution.png": {
+    "src": "/optimized/solar-dc-water-pumping-solution.4ce1a62f.webp",
+    "width": 1536,
+    "height": 1024,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoMAAgABABoJZACdAEDeGcXOtMAAP7q6LCXUGqmuky2g5mNxGwc+yRgZFVr38sWukstWNRFS4oxyXfSnCfvhL+ISgAAAA=="
+  },
+  "/images/solar-hero-bg-mobile.webp": {
+    "src": "/optimized/solar-hero-bg-mobile.cd11cc2b.webp",
+    "width": 768,
+    "height": 1376,
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoMABYAPxFysVAsJqSisAgBgCIJaACdMoADTuPtI1GUsol7eNAAAPel4JJj1PIJeERjdk0tKuILBTZLtNct3qP9mb5WU84mahd7fCY2quDCuv/BmSnnE6n9+2IAAA=="
+  },
+  "/images/solar-hero-bg-realistic.png": {
+    "src": "/optimized/solar-hero-bg-realistic.727adcbe.webp",
+    "width": 1254,
+    "height": 1254,
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoMAAwABABoJQBOgCHXZrrmYYAA/fx/KZGih/k/erAVGj2l4wjeBxXBY9IibkJDNm8iQCfcAAA="
+  },
+  "/images/solar-hero-bg.png": {
+    "src": "/optimized/solar-hero-bg.273aa721.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAcABABoJZgCdAD0jyqSysAA/uac7bqEmE2C+MAotfGMlklbslCt8LYOK1xYxXQ9R2EGdLjW50QAAAA="
+  },
+  "/images/solar-hero-bg.webp": {
+    "src": "/optimized/solar-hero-bg.bd21d62c.webp",
+    "width": 1920,
+    "height": 1072,
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAcABABoJZgCdAD0jyqkoTwAAP7mnOXbP+pjjmITVOj6XGGi/LdrCl0viERooG3g2NBbJj28iBqnlAAAAA=="
+  },
+  "/images/solar-panels.png": {
+    "src": "/optimized/solar-panels.3b51c51b.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAAkABABoJZACdAEO9bMFwN8AAMtJ5iPfOUIqqOIwHfDS6nCyUGdkY7vqwHnx8B/ZVaSuzwap2Hzm7N+6lKqKLYN2AAAA"
+  },
+  "/images/sunloop-ai-app-dashboard.jpg": {
+    "src": "/optimized/sunloop-ai-app-dashboard.0dc16e09.webp",
+    "width": 1200,
+    "height": 896,
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoMAAkABABoJZQAAudjLx6AAP7xC/fefoD5bXmks5SAAA=="
+  },
+  "/images/sunloop-robot.png": {
+    "src": "/optimized/sunloop-robot.1c6bb00f.webp",
+    "width": 980,
+    "height": 980
+  },
+  "/images/Utility-Scale Solar + Energy Storage Solution.jpg": {
+    "src": "/optimized/utility-scale-solar-energy-storage-solution.23afed95.webp",
+    "width": 1024,
+    "height": 544,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoMAAYABABoJaACdGuAAoHL8AAA8D9y2duqftKNjEm9XTVDb3BsnNmUu43R9dgMV9O6pGAA"
+  },
+  "/products/Energy Storage Cabinet.png": {
+    "src": "/optimized/energy-storage-cabinet.57b749b6.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/Energy Storage Container.png": {
+    "src": "/optimized/energy-storage-container.8c7f8e96.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/EV charger/ac Dual Output.png": {
+    "src": "/optimized/ac-dual-output.92d7d3c7.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/EV charger/AC EV Charger.png": {
+    "src": "/optimized/ac-ev-charger.af843537.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "/products/EV charger/DC EV Charger.png": {
+    "src": "/optimized/dc-ev-charger.a9774973.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "/products/Solar power/3-50kW Hybrid Residential Solar System Kits.png": {
+    "src": "/optimized/3-50kw-hybrid-residential-solar-system-kits.f53a402a.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  "/products/Solar power/3-50kW Off Grid Residential Solar System Kits.png": {
+    "src": "/optimized/3-50kw-off-grid-residential-solar-system-kits.dac03c74.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/Solar power/3-50kW On Grid Residential Solar System Kits.png": {
+    "src": "/optimized/3-50kw-on-grid-residential-solar-system-kits.55a4d2a2.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/Solar power/30-500kW Hybrid Commercial Solar System Kits.png": {
+    "src": "/optimized/30-500kw-hybrid-commercial-solar-system-kits.e0dfea22.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  "/products/Solar power/30-500kW Off Grid Commercial Solar System Kits.png": {
+    "src": "/optimized/30-500kw-off-grid-commercial-solar-system-kits.bc5321c2.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/Solar power/50-1000kW On Grid Commercial Solar System Kits.png": {
+    "src": "/optimized/50-1000kw-on-grid-commercial-solar-system-kits.ff2ee36e.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "/products/Stackable High Voltage Pack.png": {
+    "src": "/optimized/stackable-high-voltage-pack.f9a0b86c.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  "/products/Wall Mount Low Voltage Pack.png": {
+    "src": "/optimized/wall-mount-low-voltage-pack.68475236.webp",
+    "width": 1024,
+    "height": 1536
+  }
+}

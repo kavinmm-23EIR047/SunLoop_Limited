@@ -1,5 +1,6 @@
 'use client';
 
+import { SmartImage } from '@/components/SmartImage';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Download, FileText } from 'lucide-react';
@@ -54,7 +55,7 @@ export default function DatasheetsPage() {
       <section className="border-b-4 border-brand-primary bg-brand-bg-subtle">
         <div className="container py-7 md:py-9">
           <p className="eyebrow mb-2">Downloads</p>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-brand-ink">All Products</h1>
+          <h1 className="text-3xl md:text-4xl font-semibold text-brand-ink">All Products</h1>
           <p className="mt-3 text-base text-brand-slate max-w-2xl">
             Browse and download technical data sheets for every Sunloop Loop Series product — same format as industry-standard ESS documentation.
           </p>
@@ -62,7 +63,7 @@ export default function DatasheetsPage() {
       </section>
 
       {/* Category tabs — SunArk download page */}
-      <section className="sticky top-0 z-30 border-b border-brand-border bg-white">
+      <section className="sticky top-16 z-30 xl:top-[4.5rem] border-b border-brand-border bg-white">
         <div className="container py-2 overflow-x-auto">
           <div className="flex gap-1 min-w-max">
             {categoryTabs.map((tab) => (
@@ -89,7 +90,7 @@ export default function DatasheetsPage() {
             <button
               key={f.id}
               onClick={() => setSeriesFilter(f.id)}
-              className={`rounded-sm px-4 py-2 text-xs font-bold uppercase tracking-wide transition border-2 ${
+              className={`rounded-sm px-4 py-2 text-xs font-bold transition border-2 ${
                 seriesFilter === f.id
                   ? 'bg-brand-primary border-brand-primary text-white'
                   : 'bg-white border-brand-border text-brand-slate hover:border-brand-primary hover:text-brand-primary'
@@ -116,11 +117,11 @@ export default function DatasheetsPage() {
               className="group flex flex-col overflow-hidden rounded-xl border border-brand-border bg-white transition hover:border-brand-primary hover:shadow-card"
             >
               <div className="flex h-36 items-center justify-center border-b border-brand-border bg-brand-bg-subtle p-4">
-                <img src={d.image} alt={d.title} className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+                <SmartImage src={d.image} alt={d.title} className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <h2 className="font-mono text-sm font-bold text-brand-ink">{d.modelNumber}</h2>
-                <p className="text-xs font-bold text-brand-primary uppercase mt-1">{d.series}</p>
+                <p className="text-xs font-bold text-brand-primary mt-1">{d.series}</p>
                 <p className="text-sm text-brand-slate mt-2 flex-1 leading-snug">{d.title}</p>
                 <Link
                   href={`/resources/datasheets/${d.id}`}
@@ -141,11 +142,11 @@ export default function DatasheetsPage() {
       {/* Loop Series overview */}
       <section className="border-t border-brand-border bg-brand-bg-subtle py-8">
         <div className="container">
-          <h2 className="text-xl font-extrabold text-brand-ink mb-6">Loop Series Product Lines</h2>
+          <h2 className="text-xl font-semibold text-brand-ink mb-6">Loop Series Product Lines</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {loopSeriesOverview.map((line) => (
               <Link key={line.name} href={line.href} className="rounded-sm border-2 border-brand-border bg-white p-5 hover:border-brand-primary transition">
-                <p className="text-sm font-extrabold text-brand-primary">{line.name}</p>
+                <p className="text-sm font-semibold text-brand-primary">{line.name}</p>
                 <p className="text-sm text-brand-slate mt-2">{line.description}</p>
                 <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-brand-primary">
                   <Download className="h-3 w-3" /> {line.products} products

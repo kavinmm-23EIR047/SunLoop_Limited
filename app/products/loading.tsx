@@ -6,7 +6,7 @@ export default function ProductsLoading() {
     <main className="min-h-screen bg-white pb-12 font-sans" aria-label="Loading products">
       {/* HERO BANNER SKELETON */}
       <section className="bg-brand-ink text-white relative overflow-hidden py-16 md:py-20 border-b border-white/10">
-        <div className="container relative z-10 px-4 max-w-6xl mx-auto space-y-4">
+        <div className="container relative z-10 space-y-4">
           <SkeletonBadge className="w-48 h-7 bg-white/15" variant="orange" />
           <div className="space-y-2">
             <SkeletonBox className="h-10 sm:h-12 md:h-14 w-4/5 rounded-xl bg-white/15" variant="dark" />
@@ -18,7 +18,7 @@ export default function ProductsLoading() {
 
       {/* FILTER BAR SKELETON */}
       <div className="border-b border-slate-200 bg-white/95 py-3">
-        <div className="container max-w-6xl mx-auto px-4 flex items-center justify-between gap-4">
+        <div className="container flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <SkeletonBox className="h-8 w-24 rounded-md" variant="warm" />
             <SkeletonBox className="h-4 w-32 rounded hidden sm:block" variant="warm" />
@@ -33,7 +33,7 @@ export default function ProductsLoading() {
       </div>
 
       {/* PRODUCT LIST SKELETON */}
-      <div className="container max-w-6xl mx-auto px-4 mt-12 space-y-16">
+      <div className="container mt-12 space-y-16">
         {[1, 2, 3].map((item, index) => {
           const imageLeft = index % 2 === 0;
           return (

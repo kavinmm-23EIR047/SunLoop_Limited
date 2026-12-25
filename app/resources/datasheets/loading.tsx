@@ -6,7 +6,7 @@ export default function DatasheetsLoading() {
     <main className="min-h-screen bg-white font-sans" aria-label="Loading Technical Datasheets">
       {/* HEADER SKELETON */}
       <section className="border-b-4 border-brand-primary bg-brand-bg-subtle py-8 md:py-10">
-        <div className="container max-w-6xl mx-auto px-4 space-y-3">
+        <div className="container space-y-3">
           <SkeletonBadge className="w-28 h-6" variant="orange" />
           <SkeletonBox className="h-9 md:h-11 w-64 rounded-xl" variant="warm" />
           <SkeletonBox className="h-4 w-4/5 max-w-2xl rounded" variant="warm" />
@@ -14,7 +14,7 @@ export default function DatasheetsLoading() {
       </section>
 
       {/* FILTER CONTROLS & SEARCH SKELETON */}
-      <section className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <section className="container py-8 space-y-6">
         {/* Search input & series tabs */}
         <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
           <SkeletonBox className="h-11 w-full sm:w-80 rounded-xl" variant="warm" />

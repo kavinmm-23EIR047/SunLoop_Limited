@@ -1,17 +1,19 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, BatteryCharging, CarFront, CheckCircle2, ChevronDown, Sun } from 'lucide-react';
 import { products } from '../../data/products';
-import { Button } from '../../components/UI';
+import { SolutionHero } from '../../components/SolutionHero';
 
 const categoryImages: Record<string, string> = {
-  solar: '/images/solar-panels.png',
-  lithium: '/images/energy-storage.png',
-  ess: '/images/energy-storage.png',
-  ev: '/images/ac-charging.png',
+  solar: IMAGES.solarPanels,
+  lithium: IMAGES.energyStorage,
+  ess: IMAGES.energyStorage,
+  ev: IMAGES.acCharging,
 };
 
 const icons = [Sun, BatteryCharging, CarFront];
@@ -42,26 +44,16 @@ export default function Products() {
   return (
     <main className="min-h-screen bg-white pb-8 font-sans">
 
-      {/* ═══ HERO HEADER ═══ */}
-      <section className="bg-brand-ink text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/solar-hero-bg.png"
-            alt="Sunloop Energy Products"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 hero-overlay" />
-        </div>
-        <div className="container relative z-10 pt-16 pb-16 md:pt-20 md:pb-24">
-          <p className="eyebrow mb-4 text-white bg-brand-primary inline-block px-4 py-2 rounded-sm">Clean Energy Hardware Portfolio</p>
-          <h1 className="hero-title max-w-3xl text-4xl md:text-6xl">
-            Products Built for a <span className="hero-accent">Better Energy</span> Future.
-          </h1>
-        </div>
-      </section>
+      <SolutionHero
+        image={IMAGES.productsHero}
+        imageAlt="Sunloop Energy Products"
+        eyebrow="Solar, batteries and EV chargers"
+        title="Equipment for homes, businesses and larger projects."
+        accent="larger projects."
+      />
 
       {/* ═══ STICKY FILTER BAR ═══ */}
-      <div ref={selectorRef} className="sticky top-[72px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div ref={selectorRef} className="sticky top-16 xl:top-[4.5rem] mt-10 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div className="container flex items-center gap-6 py-3">
           <div className="relative shrink-0">
             <button
@@ -114,8 +106,8 @@ export default function Products() {
       </div>
 
       {/* ═══ PRODUCT LIST ═══ */}
-      <div id="product-list" className="container mt-12 space-y-16">
-        <AnimatePresence mode="wait">
+      <div id="product-list" className="container mt-12 space-y-16 pb-10 lg:space-y-28 lg:pb-20">
+        <AnimatePresence>
           {filteredProducts.map((product, index) => {
             const globalIndex = products.findIndex((item) => item.id === product.id);
             const Icon = icons[globalIndex];
@@ -134,7 +126,7 @@ export default function Products() {
                 transition={{ duration: 0.35 }}
                 className="scroll-mt-36"
               >
-                <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
 
                   {/* IMAGE CARD */}
                   <div
@@ -142,19 +134,17 @@ export default function Products() {
                       imageLeft ? 'order-1' : 'order-1 lg:order-2'
                     }`}
                   >
-                    <img
+                    <SmartImage
                       src={imgUrl}
-                      onError={(e) => {
-                        (e.target as HTMLElement).setAttribute('src', '/images/solar-panels.png');
-                      }}
                       alt={product.title}
                       className="h-full w-full object-cover absolute inset-0"
+                      fallback={IMAGES.solarPanels}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
 
                     {/* Overlay content */}
                     <div className="relative z-10 p-6 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold text-brand-primary">
                         {product.eyebrow}
                       </span>
                       <span className="rounded-md bg-white/90 backdrop-blur-sm px-2.5 py-1 text-xs font-bold text-slate-700">
@@ -176,7 +166,7 @@ export default function Products() {
                     <p className="eyebrow text-brand-primary">{product.eyebrow}</p>
                     <h2 className="text-2xl font-bold md:text-3xl text-slate-900">{product.title}</h2>
                     <p className="text-sm font-semibold text-brand-primary">{product.tagline}</p>
-                    <p className="leading-relaxed text-slate-600 text-sm">{product.desc}</p>
+                    <p className="leading-relaxed text-slate-600 text-base">{product.desc}</p>
 
                     {/* Sub-products */}
                     <div className="grid gap-3 pt-2">
@@ -191,7 +181,7 @@ export default function Products() {
                               {sub.specs}
                             </span>
                           </div>
-                          <p className="pl-[26px] pt-1.5 text-xs leading-relaxed text-slate-500">{sub.desc}</p>
+                          <p className="pl-[26px] pt-1.5 text-sm leading-relaxed text-slate-500">{sub.desc}</p>
                         </div>
                       ))}
                     </div>

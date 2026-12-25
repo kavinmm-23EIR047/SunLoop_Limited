@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -28,9 +30,9 @@ const integratedSolutions = [
     title: 'Residential Solar + Storage + EV Charging Solution',
     badge: 'Residential All-In-One',
     capacity: '3kW - 15kW PV · 5kWh - 20kWh ESS · 7.4kW - 22kW EV',
-    description: 'Solar power, battery backup and EV charging coordinated for clean, reliable home energy.',
-    image: '/images/Residential Solar + Storage + EV Charging Solution.png',
-    fallbackImage: '/images/residential-energy.png',
+    description: 'Bring rooftop solar, a home battery and EV charging into one plan. The system size depends on your home and vehicle use.',
+    image: IMAGES.residentialSolarStorageEvChargingSolution,
+    fallbackImage: IMAGES.residentialEnergy,
     imageAlt: 'Residential solar, storage and EV charging solution',
     specs: [
       { label: 'Solar PV Array', value: '3kW – 15kW Rooftop PV' },
@@ -39,10 +41,10 @@ const integratedSolutions = [
       { label: 'Load Control', value: 'Dynamic Home Load Balancing' },
     ],
     features: [
-      '100% solar self-consumption charging for electric vehicles',
-      'Grade A LiFePO4 storage battery with sub-10ms automatic blackout backup',
-      'Smart app management via Sunloop AI Energy Portal',
-      'Weatherproof IP65 outdoor & garage wallbox enclosure',
+      'Use available solar generation for EV charging when conditions allow',
+      'LiFePO4 battery storage with backup switchover under 10 ms',
+      'The Sunloop AI Energy Management Portal is in preview; full cloud features are in development',
+      'IP65-rated wallbox enclosure for outdoor or garage installation',
     ],
     warranties: [
       '30 Years PV Performance Warranty',
@@ -55,9 +57,9 @@ const integratedSolutions = [
     title: 'Commercial Solar + Storage + EV Charging Solution',
     badge: 'Commercial Microgrid Hub',
     capacity: '30kW - 500kW PV · 50kWh - 1000kWh ESS · 30kW - 240kW DC',
-    description: 'Combine solar generation, battery storage and EV charging to lower site energy costs.',
-    image: '/images/Commercial Solar + Storage + EV Charging Solution.png',
-    fallbackImage: '/images/commercial-energy.png',
+    description: 'Plan solar, storage and EV charging together for a commercial site or fleet depot.',
+    image: IMAGES.commercialSolarStorageEvChargingSolution,
+    fallbackImage: IMAGES.commercialEnergy,
     imageAlt: 'Commercial solar, storage and EV charging solution',
     specs: [
       { label: 'Solar Generation', value: '30kW – 500kW Canopy / Roof' },
@@ -66,10 +68,10 @@ const integratedSolutions = [
       { label: 'Protocol', value: 'OCPP 1.6J / 2.0 Open Gateway' },
     ],
     features: [
-      'Zero-carbon commercial charging hubs for fleets & retail customers',
-      'Time-of-Use (TOD) peak demand charge shaving & grid power buffering',
-      'Multi-gun fast DC charging dispensers with integrated billing options',
-      'Sunloop AI Portal remote telemetry, fleet dispatch & revenue tracking',
+      'DC charging options for fleet and public sites',
+      'Battery storage to help manage peak demand and grid use',
+      'Fast DC chargers with billing options, depending on the model',
+      'Discuss monitoring and fleet management needs with the project team',
     ],
     warranties: [
       '30 Years Solar Canopy Warranty',
@@ -92,24 +94,24 @@ export default function SolarStorageEVChargingPage() {
   return (
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans">
       <SolutionHero
-        image="/images/india-solar-storage-ev-hero.webp"
-        fallbackImage="/images/ecosystem-hero.png"
+        image={IMAGES.indiaSolarStorageEvHero}
+        fallbackImage={IMAGES.ecosystemHero}
         imageAlt="Solar carport, battery storage and EV charging plaza"
         eyebrow="03 / Charge"
         title="Solar + Storage + EV Charging Solutions"
-        description="One intelligent ecosystem that generates clean power, protects operations with battery backup and keeps homes and fleets moving."
+        description="Plan solar generation, battery backup and EV charging together for a home, business or fleet site."
         icon={Zap}
         metric="AC home charging to 240 kW commercial DC fast charging"
       />
       <section className="py-14 md:py-20 overflow-hidden">
-        <div className="container mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
+        <div className="container space-y-14">
           <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="eyebrow inline-block">UNIFIED ENERGY ECOSYSTEM</span>
+            <span className="eyebrow inline-block">SOLAR, STORAGE AND EV CHARGING</span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
-              Solar + Storage + Charging Solutions
+              Choose the parts your site needs
             </h2>
             <p className="text-xs md:text-sm text-brand-slate font-normal">
-              Complete zero-carbon generation, storage and mobility charging ecosystems for homes, corporate campuses, fleet hubs and public charging plazas.
+              Start with solar, storage or charging, or plan all three together. The right combination depends on your site and how you use energy.
             </p>
           </Reveal>
 
@@ -124,16 +126,16 @@ export default function SolarStorageEVChargingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
-                className={`flex flex-col justify-center space-y-2 rounded-3xl border border-orange-100/80 bg-white/90 p-3 shadow-sm sm:p-4 ${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}
+                className={`flex min-w-0 flex-col justify-center space-y-3 rounded-3xl border border-orange-100/80 bg-white/90 p-5 shadow-sm sm:p-7 ${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#E86526]" />
                       {solution.badge}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                       {solution.capacity}
                     </span>
                   </div>
@@ -143,7 +145,7 @@ export default function SolarStorageEVChargingPage() {
                   </h2>
                 </div>
 
-                <p className="line-clamp-2 text-xs leading-relaxed text-brand-slate sm:text-sm">
+                <p className="line-clamp-2 text-sm leading-relaxed text-brand-slate">
                   {solution.description}
                 </p>
 
@@ -151,7 +153,7 @@ export default function SolarStorageEVChargingPage() {
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   {solution.specs.slice(0, expandedDetails.includes(solution.number) ? undefined : 2).map((s) => (
                     <div key={s.label} className="rounded-xl border border-black/[0.06] bg-white px-3 py-2 shadow-2xs">
-                      <span className="block text-xs font-semibold text-brand-slate uppercase">{s.label}</span>
+                      <span className="block text-xs font-semibold text-brand-slate">{s.label}</span>
                       <strong className="block text-xs font-semibold text-brand-ink mt-0.5">{s.value}</strong>
                     </div>
                   ))}
@@ -159,7 +161,7 @@ export default function SolarStorageEVChargingPage() {
 
                 {/* WARRANTIES */}
                 {expandedDetails.includes(solution.number) && <div className="rounded-xl bg-amber-50 border border-amber-200/70 p-3 space-y-1">
-                  <span className="text-xs font-bold text-amber-900 uppercase block">Ecosystem Warranties</span>
+                  <span className="text-xs font-bold text-amber-900 block">Ecosystem Warranties</span>
                   {solution.warranties.map((w) => (
                     <div key={w} className="flex items-center gap-2 text-xs text-amber-950 font-medium">
                       <CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
@@ -214,15 +216,13 @@ export default function SolarStorageEVChargingPage() {
                 className={`w-full ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}
               >
                 <div className="group relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-orange-100/80 shadow-md">
-                  <img
+                  <SmartImage
                     src={solution.image}
                     alt={solution.imageAlt}
                     className="absolute inset-0 h-full w-full object-contain object-center"
-                    onError={(e) => {
-                      (e.target as HTMLElement).setAttribute('src', solution.fallbackImage);
-                    }}
+                    fallback={solution.fallbackImage}
                   />
-                  <span className="absolute left-4 top-4 rounded-xl border border-orange-100 bg-[#FFF7F2] px-3 py-1.5 text-xs font-bold text-brand-primary shadow-sm uppercase">
+                  <span className="absolute left-4 top-4 rounded-xl border border-orange-100 bg-[#FFF7F2] px-3 py-1.5 text-xs font-bold text-brand-primary shadow-sm">
                     SOLUTION {solution.number}
                   </span>
                 </div>
@@ -234,9 +234,9 @@ export default function SolarStorageEVChargingPage() {
 
       {/* DEDICATED EV CHARGING HARDWARE CATALOG */}
       <section className="py-14 md:py-20 bg-white border-y border-black/[0.06]">
-        <div className="container max-w-5xl mx-auto px-4 space-y-12">
+        <div className="container max-w-5xl space-y-12">
           <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
               <Zap className="h-3.5 w-3.5" /> EV CHARGING HARDWARE
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
@@ -275,11 +275,11 @@ export default function SolarStorageEVChargingPage() {
                   {/* TEXT DETAILS */}
                   <div className={`space-y-4 ${idx % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-2xs whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-2xs whitespace-nowrap shrink-0">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                         {product.series}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-orange-200/80 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#E86526]" />
                         {product.output}
                       </span>
@@ -292,7 +292,7 @@ export default function SolarStorageEVChargingPage() {
                       <p className="text-xs font-semibold text-[#E86526]">
                         Power: {product.power} · Voltage: {product.voltage}
                       </p>
-                      <p className="text-xs sm:text-sm text-brand-slate leading-relaxed font-normal pt-1">
+                      <p className="text-sm text-brand-slate leading-relaxed font-normal pt-1">
                         {product.desc}
                       </p>
                     </div>
@@ -301,7 +301,7 @@ export default function SolarStorageEVChargingPage() {
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       {product.specs?.map((s) => (
                         <div key={s.label} className="rounded-lg bg-white border border-black/5 p-2.5 text-xs shadow-2xs">
-                          <span className="text-xs text-brand-slate block font-medium uppercase">{s.label}</span>
+                          <span className="text-xs text-brand-slate block font-medium">{s.label}</span>
                           <strong className="text-brand-ink font-semibold mt-0.5 block">{s.value}</strong>
                         </div>
                       ))}
@@ -336,15 +336,13 @@ export default function SolarStorageEVChargingPage() {
                   {/* PRODUCT IMAGE */}
                   <div className={`relative ${idx % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
                     <div className="group relative h-[280px] sm:h-[340px] w-full p-6 flex items-center justify-center bg-white rounded-xl border border-black/5">
-                      <img
+                      <SmartImage
                         src={product.image}
                         alt={product.title}
                         className="h-full w-full object-contain drop-shadow-[0_4px_25px_rgba(120,120,120,0.15)] group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          (e.target as HTMLElement).setAttribute('src', product.fallbackImage || '/images/ac-charging.png');
-                        }}
+                        fallback={product.fallbackImage || IMAGES.acCharging}
                       />
-                      <div className="absolute top-4 right-4 rounded-full bg-brand-ink px-3.5 py-1 text-xs font-semibold text-white shadow-md whitespace-nowrap">
+                      <div className="absolute top-4 right-4 rounded-sm bg-brand-ink px-3.5 py-1 text-xs font-semibold text-white shadow-md whitespace-nowrap">
                         {product.category} {product.type} CHARGER
                       </div>
                     </div>
@@ -358,7 +356,7 @@ export default function SolarStorageEVChargingPage() {
 
       {/* SYSTEM ARCHITECTURE DIAGRAM SECTION */}
       <section className="py-14 md:py-20 bg-[#FAFAF5]">
-        <div className="container max-w-5xl mx-auto px-4 space-y-10">
+        <div className="container max-w-5xl space-y-10">
           <Reveal className="text-center max-w-2xl mx-auto space-y-2">
             <span className="eyebrow inline-block">SYSTEM ARCHITECTURE</span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
@@ -386,7 +384,7 @@ export default function SolarStorageEVChargingPage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Solar PV Canopy</h4>
                 <p className="text-xs text-brand-slate mt-0.5">TOPCon / Glass-Glass</p>
-                <span className="inline-block mt-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-600 whitespace-nowrap">
                   Clean Generation
                 </span>
               </button>
@@ -405,7 +403,7 @@ export default function SolarStorageEVChargingPage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">LiFePO4 Storage</h4>
                 <p className="text-xs text-brand-slate mt-0.5">Buffer &amp; Backup ESS</p>
-                <span className="inline-block mt-2 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-600 whitespace-nowrap">
                   Peak Shaving Active
                 </span>
               </button>
@@ -424,7 +422,7 @@ export default function SolarStorageEVChargingPage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Smart EV Charger</h4>
                 <p className="text-xs text-brand-slate mt-0.5">AC Wallbox &amp; DC Fast</p>
-                <span className="inline-block mt-2 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 whitespace-nowrap">
                   Subsecond Balancing
                 </span>
               </button>
@@ -443,7 +441,7 @@ export default function SolarStorageEVChargingPage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Sunloop AI Portal</h4>
                 <p className="text-xs text-brand-slate mt-0.5">OCPP 1.6J Cloud Portal</p>
-                <span className="inline-block mt-2 rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-brand-primary whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-brand-primary whitespace-nowrap">
                   Live Dispatch &amp; Billing
                 </span>
               </button>
@@ -453,36 +451,36 @@ export default function SolarStorageEVChargingPage() {
             <div className="mt-8 rounded-2xl border border-black/5 bg-[#FAFAF5] p-5 shadow-xs">
               {activeNode === 'pv' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-amber-600 uppercase">01 / SOLAR PV CANOPY &amp; ROOFTOP</span>
+                  <span className="text-xs font-bold text-amber-600">01 / SOLAR PV CANOPY &amp; ROOFTOP</span>
                   <h3 className="text-base font-bold text-brand-ink">Clean Solar Generation Array</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
                     Harnesses solar radiation from rooftop or parking canopy arrays to generate zero-cost green electricity during daylight hours.
                   </p>
                 </div>
               )}
               {activeNode === 'battery' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-blue-600 uppercase">02 / LIFEPO4 ENERGY STORAGE</span>
+                  <span className="text-xs font-bold text-blue-600">02 / LIFEPO4 ENERGY STORAGE</span>
                   <h3 className="text-base font-bold text-brand-ink">LiFePO4 Storage Buffer Cabinet</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
                     Buffers high-power EV charging demand to prevent utility grid overload penalties, storing solar power for night charging and blackout protection.
                   </p>
                 </div>
               )}
               {activeNode === 'ev' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-emerald-600 uppercase">03 / SMART EV DISPENSER</span>
+                  <span className="text-xs font-bold text-emerald-600">03 / SMART EV DISPENSER</span>
                   <h3 className="text-base font-bold text-brand-ink">AC Wallbox &amp; Super DC Fast Chargers</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
                     Delivers clean solar power directly into electric vehicle batteries with dynamic load balancing, multi-gun power sharing and fast charging speeds up to 240kW.
                   </p>
                 </div>
               )}
               {activeNode === 'cloud' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-brand-primary uppercase">04 / SUNLOOP AI PORTAL TELEMETRY</span>
+                  <span className="text-xs font-bold text-brand-primary">04 / SUNLOOP AI PORTAL TELEMETRY</span>
                   <h3 className="text-base font-bold text-brand-ink">AI Cloud Optimization &amp; Revenue Gateway</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
                     Provides 24/7 telemetric monitoring, app user authentication, dynamic solar prioritization, automated tariff arbitrage and commercial charging billing.
                   </p>
                 </div>
@@ -494,21 +492,21 @@ export default function SolarStorageEVChargingPage() {
 
       {/* BOTTOM FULL-WIDTH CTA BANNER */}
       <section className="relative w-full py-20 md:py-24 overflow-hidden bg-gradient-to-br from-[#E86526] via-[#F95738] to-[#D45214] text-white text-center shadow-xl">
-        <div className="container relative z-10 max-w-3xl mx-auto px-4 space-y-5">
+        <div className="container relative z-10 max-w-3xl space-y-5">
           <Reveal className="space-y-4">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-              Build your Solar + Storage + EV Ecosystem today
+              Planning solar, storage and EV charging?
             </h2>
             <p className="text-xs sm:text-sm text-white/90 font-medium max-w-lg mx-auto">
-              Our microgrid engineers will design a customized, zero-carbon charging solution for your home, fleet, or business.
+              Tell us about your home, fleet or business. We can discuss which parts of the system fit your project.
             </p>
 
             <div className="pt-4 flex justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-xs font-bold text-[#E86526] shadow-xl hover:bg-neutral-100 transition duration-300 transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-sm bg-white px-8 py-3.5 text-xs font-bold text-[#E86526] shadow-xl hover:bg-neutral-100 transition duration-300 transform"
               >
-                Contact Us Now <ArrowUpRight className="h-4 w-4 text-[#E86526]" />
+                Talk about your project <ArrowUpRight className="h-4 w-4 text-[#E86526]" />
               </Link>
             </div>
           </Reveal>

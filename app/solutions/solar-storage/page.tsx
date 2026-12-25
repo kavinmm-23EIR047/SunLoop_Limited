@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -27,9 +29,9 @@ const storageSolutions = [
     title: 'Residential Solar + Storage System Solution',
     badge: 'Residential ESS',
     capacity: '3kW - 15kW PV · 5kWh - 20kWh Battery',
-    description: 'A complete home system for solar generation, battery storage and reliable backup power.',
-    image: '/images/Residential Solar + Storage System Solution.jpg',
-    fallbackImage: '/images/residential-energy.png',
+    description: 'Pair rooftop solar with a home battery for backup power and energy use after sunset.',
+    image: IMAGES.residentialSolarStorageSystemSolution,
+    fallbackImage: IMAGES.residentialEnergy,
     imageAlt: 'Residential solar and battery storage system',
     specs: [
       { label: 'Battery Type', value: 'LiFePO4 (WallLoop / StackLoop)' },
@@ -38,10 +40,10 @@ const storageSolutions = [
       { label: 'Backup Switch', value: '< 10ms UPS Switchover' },
     ],
     features: [
-      'All-in-one power generation, battery storage & home load management',
-      'Grade A LiFePO4 battery cell architecture with active smart BMS',
-      'Sub-10ms UPS backup switchover during grid power failures',
-      'Sunloop AI Portal remote telemetry and automated self-consumption',
+      'Rooftop solar, battery storage and home load management in one system',
+      'LiFePO4 battery cells with a battery management system (BMS)',
+      'Backup switchover in under 10 ms during a grid outage',
+      'The Sunloop AI Energy Management Portal is in preview; full cloud features are in development',
     ],
     warranties: [
       '30 Years Solar PV Performance Warranty',
@@ -53,9 +55,9 @@ const storageSolutions = [
     title: 'C&I Solar + Energy Storage Solution',
     badge: 'Commercial ESS',
     capacity: '30kW - 500kW PV · 50kWh - 1000kWh Storage',
-    description: 'Combine solar, battery storage and grid power for reliable operations and lower energy costs.',
-    image: '/images/india-hero-ess-banner.webp',
-    fallbackImage: '/images/commercial-energy.png',
+    description: 'Combine solar, battery storage and grid power to meet a site’s energy and backup needs.',
+    image: IMAGES.indiaHeroEssBanner,
+    fallbackImage: IMAGES.commercialEnergy,
     imageAlt: 'Commercial solar and energy storage system',
     specs: [
       { label: 'Cabinet Type', value: 'All-in-One Outdoor BlockLoop Cabinet' },
@@ -64,10 +66,10 @@ const storageSolutions = [
       { label: 'Optimization', value: 'Automated TOD Peak Shaving' },
     ],
     features: [
-      'Intelligent solar, battery and utility grid power blending',
-      'Time-of-Use (TOD) tariff arbitrage & peak demand charge shaving',
-      'Smart HVAC thermal liquid cooling & multi-tier fire safety',
-      'Scalable parallel cabinet expansion for enterprise microgrids',
+      'Coordinate solar, battery and grid power',
+      'Use stored energy to manage time-of-use tariffs and peak demand',
+      'Liquid cooling and multi-layer fire protection',
+      'Add cabinets as the project grows',
     ],
     warranties: [
       '30 Years Solar PV Module Warranty',
@@ -79,9 +81,9 @@ const storageSolutions = [
     title: 'Utility-Scale Solar + Energy Storage Solution',
     badge: 'Utility ESS Container',
     capacity: '100kW - 5MW · 100kWh - 10MWh Container',
-    description: 'Utility-scale solar and battery storage designed to improve grid stability and renewable energy output.',
-    image: '/images/Utility-Scale Solar + Energy Storage Solution.jpg',
-    fallbackImage: '/images/microgrid-battery-container.png',
+    description: 'Large solar and battery systems for projects that need to store energy or support the grid.',
+    image: IMAGES.utilityScaleSolarEnergyStorageSolution,
+    fallbackImage: IMAGES.microgridBatteryContainer,
     imageAlt: 'Utility-scale solar and energy storage solution',
     specs: [
       { label: 'Container Size', value: '20ft / 40ft ISO Container' },
@@ -90,10 +92,10 @@ const storageSolutions = [
       { label: 'Grid Support', value: 'Frequency Regulation & Black-Start' },
     ],
     features: [
-      '20ft / 40ft ISO containerized modular battery bank architecture',
-      'Substation grid frequency regulation & voltage stabilization',
-      'High-density PCS integration with black-start capability',
-      'Industrial liquid cooling system for maximum battery lifespan',
+      'Battery systems housed in 20 ft or 40 ft ISO containers',
+      'Support for grid frequency and voltage regulation',
+      'Power conversion system (PCS) with black-start capability',
+      'Liquid cooling for battery temperature management',
     ],
     warranties: [
       '30 Years Solar Plant Warranties',
@@ -116,24 +118,24 @@ export default function SolarStoragePage() {
   return (
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans">
       <SolutionHero
-        image="/images/india-solar-storage-hero.jpg"
-        fallbackImage="/images/hero-ess.png"
+        image={IMAGES.indiaSolarStorageHero}
+        fallbackImage={IMAGES.heroEss}
         imageAlt="Solar and battery storage installation"
         eyebrow="02 / Store"
         title="Solar &amp; Storage Solution"
-        description="A unified solar and battery ecosystem that delivers resilient backup, lower energy costs and more efficient use of every unit generated."
+        description="Use solar power when it is available, store some for later and add battery backup where the project needs it."
         icon={BatteryCharging}
         metric="Residential, commercial and utility-scale storage configurations"
       />
       <section className="py-14 md:py-20 overflow-hidden">
-        <div className="container mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
+        <div className="container space-y-14">
           <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="eyebrow inline-block">INTEGRATED ENERGY SYSTEMS</span>
+              <span className="eyebrow inline-block">SOLAR AND BATTERY STORAGE</span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
-              Solar &amp; Storage Solution Portfolio
+              Options for homes, businesses and larger sites
             </h2>
             <p className="text-xs md:text-sm text-brand-slate font-normal">
-              From residential homes to heavy commercial plants and utility grids, explore our pre-engineered solar-plus-storage solutions.
+              Compare system sizes and components, then choose a setup that fits the site and its power needs.
             </p>
           </Reveal>
 
@@ -148,16 +150,16 @@ export default function SolarStoragePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
-                className={`flex flex-col justify-center space-y-2 rounded-3xl border border-orange-100/80 bg-white/90 p-3 shadow-sm sm:p-4 ${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}
+                className={`flex min-w-0 flex-col justify-center space-y-3 rounded-3xl border border-orange-100/80 bg-white/90 p-5 shadow-sm sm:p-7 ${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#E86526]" />
                       {solution.badge}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                       {solution.capacity}
                     </span>
                   </div>
@@ -167,7 +169,7 @@ export default function SolarStoragePage() {
                   </h2>
                 </div>
 
-                <p className="line-clamp-2 text-xs leading-relaxed text-brand-slate sm:text-sm">
+                <p className="line-clamp-2 text-sm leading-relaxed text-brand-slate">
                   {solution.description}
                 </p>
 
@@ -175,7 +177,7 @@ export default function SolarStoragePage() {
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   {solution.specs.slice(0, expandedDetails.includes(solution.number) ? undefined : 2).map((s) => (
                     <div key={s.label} className="rounded-xl border border-black/[0.06] bg-white px-3 py-2 shadow-2xs">
-                      <span className="block text-xs font-semibold text-brand-slate uppercase">{s.label}</span>
+                      <span className="block text-xs font-semibold text-brand-slate">{s.label}</span>
                       <strong className="block text-xs font-semibold text-brand-ink mt-0.5">{s.value}</strong>
                     </div>
                   ))}
@@ -183,7 +185,7 @@ export default function SolarStoragePage() {
 
                 {/* WARRANTIES */}
                 {expandedDetails.includes(solution.number) && <div className="rounded-xl bg-amber-50 border border-amber-200/70 p-3 space-y-1">
-                  <span className="text-xs font-bold text-amber-900 uppercase block">System Warranties</span>
+                  <span className="text-xs font-bold text-amber-900 block">System Warranties</span>
                   {solution.warranties.map((w) => (
                     <div key={w} className="flex items-center gap-2 text-xs text-amber-950 font-medium">
                       <CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
@@ -238,15 +240,13 @@ export default function SolarStoragePage() {
                 className={`w-full ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}
               >
                 <div className="group relative aspect-video w-full overflow-hidden rounded-3xl border border-orange-100/80 shadow-md">
-                  <img
+                  <SmartImage
                     src={solution.image}
                     alt={solution.imageAlt}
                     className="absolute inset-0 h-full w-full object-contain object-center"
-                    onError={(e) => {
-                      (e.target as HTMLElement).setAttribute('src', solution.fallbackImage);
-                    }}
+                    fallback={solution.fallbackImage}
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-orange-200 bg-[#FFF7F2]/95 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-primary shadow-sm whitespace-nowrap">
+                  <span className="absolute left-4 top-4 rounded-sm border border-orange-200 bg-[#FFF7F2]/95 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-primary shadow-sm whitespace-nowrap">
                     SOLUTION {solution.number}
                   </span>
                 </div>
@@ -258,9 +258,9 @@ export default function SolarStoragePage() {
 
       {/* DEDICATED LITHIUM BATTERY HARDWARE CATALOG */}
       <section className="py-14 md:py-20 bg-white border-y border-black/[0.06]">
-        <div className="container max-w-5xl mx-auto px-4 space-y-12">
+        <div className="container max-w-5xl space-y-12">
           <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#E86526] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-orange-100 px-3 py-1 text-xs font-bold text-[#E86526]">
               <BatteryCharging className="h-3.5 w-3.5" /> LIFEPO4 HARDWARE
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
@@ -299,11 +299,11 @@ export default function SolarStoragePage() {
                   {/* TEXT DETAILS */}
                   <div className={`flex flex-col justify-center gap-3 p-5 sm:p-7 ${idx % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-orange-200 bg-[#FFF6F0] px-3 py-1 text-xs font-semibold text-[#E86526] shadow-2xs whitespace-nowrap shrink-0">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#E86526]" />
                         {product.series}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         Grade A LiFePO4
                       </span>
@@ -316,7 +316,7 @@ export default function SolarStoragePage() {
                       <p className="text-xs font-semibold text-[#E86526]">
                         {product.voltage ? `Voltage: ${product.voltage} · ` : ''}Capacity: {product.capacity}
                       </p>
-                      <p className="line-clamp-2 pt-1 text-xs leading-relaxed text-brand-slate sm:text-sm">
+                      <p className="line-clamp-2 pt-1 text-sm leading-relaxed text-brand-slate">
                         {product.desc}
                       </p>
                     </div>
@@ -325,7 +325,7 @@ export default function SolarStoragePage() {
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       {product.specs?.slice(0, expandedProductDetails.includes(product.id) ? undefined : 4).map((s) => (
                         <div key={s.label} className="rounded-xl border border-orange-100 bg-[#FFFCF9] p-2.5 text-xs">
-                          <span className="text-xs text-brand-slate block font-medium uppercase">{s.label}</span>
+                          <span className="text-xs text-brand-slate block font-medium">{s.label}</span>
                           <strong className="text-brand-ink font-semibold mt-0.5 block">{s.value}</strong>
                         </div>
                       ))}
@@ -371,15 +371,13 @@ export default function SolarStoragePage() {
                   {/* PRODUCT IMAGE */}
                   <div className={`relative min-h-[20rem] bg-gradient-to-br from-orange-100/80 via-[#FFF7F2]/80 to-white/80 ${idx % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
                     <div className="group relative flex h-full min-h-[20rem] w-full items-center justify-center p-6 sm:p-8">
-                      <img
+                      <SmartImage
                         src={product.image}
                         alt={product.title}
                         className="max-h-[22rem] w-auto max-w-full object-contain drop-shadow-[0_8px_24px_rgba(26,26,26,0.16)] transition-transform duration-500 group-hover:scale-[1.03]"
-                        onError={(e) => {
-                          (e.target as HTMLElement).setAttribute('src', product.fallbackImage || '/images/energy-storage.png');
-                        }}
+                        fallback={product.fallbackImage || IMAGES.energyStorage}
                       />
-                      <div className="absolute left-5 top-5 rounded-full border border-orange-200 bg-[#FFF7F2]/95 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-primary shadow-sm whitespace-nowrap">
+                      <div className="absolute left-5 top-5 rounded-sm border border-orange-200 bg-[#FFF7F2]/95 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-primary shadow-sm whitespace-nowrap">
                         {product.categoryLabel}
                       </div>
                     </div>
@@ -393,7 +391,7 @@ export default function SolarStoragePage() {
 
       {/* SYSTEM ARCHITECTURE DIAGRAM SECTION */}
       <section className="py-14 md:py-20 bg-[#FAFAF5]">
-        <div className="container max-w-5xl mx-auto px-4 space-y-10">
+        <div className="container max-w-5xl space-y-10">
           <Reveal className="text-center max-w-2xl mx-auto space-y-2">
             <span className="eyebrow inline-block">SYSTEM ARCHITECTURE</span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
@@ -421,7 +419,7 @@ export default function SolarStoragePage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Solar PV Array</h4>
                 <p className="text-xs text-brand-slate mt-0.5">TOPCon / Bifacial PV</p>
-                <span className="inline-block mt-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-600 whitespace-nowrap">
                   Clean Generation
                 </span>
               </button>
@@ -440,7 +438,7 @@ export default function SolarStoragePage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Hybrid Inverter</h4>
                 <p className="text-xs text-brand-slate mt-0.5">Multi-MPPT Controller</p>
-                <span className="inline-block mt-2 rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-brand-primary whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-brand-primary whitespace-nowrap">
                   Bi-Directional
                 </span>
               </button>
@@ -459,7 +457,7 @@ export default function SolarStoragePage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">LiFePO4 Storage</h4>
                 <p className="text-xs text-brand-slate mt-0.5">WallLoop / BlockLoop / CubeLoop</p>
-                <span className="inline-block mt-2 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-600 whitespace-nowrap">
                   Sub-10ms UPS Backup
                 </span>
               </button>
@@ -478,7 +476,7 @@ export default function SolarStoragePage() {
                 </div>
                 <h4 className="text-xs font-bold text-brand-ink">Load &amp; Grid Export</h4>
                 <p className="text-xs text-brand-slate mt-0.5">Building &amp; Utility Grid</p>
-                <span className="inline-block mt-2 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 whitespace-nowrap">
+                <span className="inline-block mt-2 rounded-sm bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 whitespace-nowrap">
                   Peak Shaving Active
                 </span>
               </button>
@@ -488,37 +486,37 @@ export default function SolarStoragePage() {
             <div className="mt-8 rounded-2xl border border-black/5 bg-[#FAFAF5] p-5 shadow-xs">
               {activeNode === 'pv' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-amber-600 uppercase">01 / SOLAR PV ARRAY</span>
+                  <span className="text-xs font-bold text-amber-600">01 / SOLAR PV ARRAY</span>
                   <h3 className="text-base font-bold text-brand-ink">High-Efficiency Monocrystalline PV Modules</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
-                    Converts ambient solar irradiance into clean DC energy. Operates seamlessly on residential rooftops, commercial facility sheds, or ground-mounted structures.
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
+                    Solar panels turn sunlight into DC electricity. They can be installed on suitable roofs or on the ground.
                   </p>
                 </div>
               )}
               {activeNode === 'inverter' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-brand-primary uppercase">02 / SMART HYBRID INVERTER</span>
-                  <h3 className="text-base font-bold text-brand-ink">Intelligent Bi-Directional Hybrid Inverter</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
-                    Dynamically coordinates power flow between PV strings, battery storage and the grid. Handles ultra-fast power transfer during utility blackouts without interruption.
+                  <span className="text-xs font-bold text-brand-primary">02 / SMART HYBRID INVERTER</span>
+                  <h3 className="text-base font-bold text-brand-ink">Hybrid inverter</h3>
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
+                    The inverter manages power from the solar panels, battery and grid. Backup behavior depends on the system configuration.
                   </p>
                 </div>
               )}
               {activeNode === 'battery' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-blue-600 uppercase">03 / LIFEPO4 ENERGY STORAGE</span>
-                  <h3 className="text-base font-bold text-brand-ink">LiFePO4 Lithium Storage Bank (WallLoop / BlockLoop / CubeLoop)</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
-                    Stores daytime solar surplus for night consumption, emergency blackout backup and Time-of-Use tariff arbitrage. Features smart BMS thermal balancing and remote cloud diagnostics.
+                  <span className="text-xs font-bold text-blue-600">03 / LIFEPO4 ENERGY STORAGE</span>
+                  <h3 className="text-base font-bold text-brand-ink">LiFePO4 battery storage</h3>
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
+                    A battery can keep surplus solar power for later use or provide backup to selected loads. Capacity depends on the project.
                   </p>
                 </div>
               )}
               {activeNode === 'load' && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-emerald-600 uppercase">04 / SMART LOAD MANAGEMENT</span>
-                  <h3 className="text-base font-bold text-brand-ink">Automated Demand Charge Shaving &amp; Grid Export</h3>
-                  <p className="text-xs text-brand-slate font-normal leading-relaxed">
-                    Powers essential home appliances or industrial machinery directly from battery storage during high-tariff grid hours, maximizing energy yield and drastically reducing power bills.
+                  <span className="text-xs font-bold text-emerald-600">04 / SMART LOAD MANAGEMENT</span>
+                  <h3 className="text-base font-bold text-brand-ink">Site loads and grid connection</h3>
+                  <p className="text-sm text-brand-slate font-normal leading-relaxed">
+                    The system supplies the building or site, with grid export subject to the equipment and local utility rules.
                   </p>
                 </div>
               )}
@@ -529,7 +527,7 @@ export default function SolarStoragePage() {
 
       {/* BOTTOM FULL-WIDTH CTA BANNER */}
       <section className="relative w-full py-20 md:py-24 overflow-hidden bg-gradient-to-br from-[#E86526] via-[#F95738] to-[#D45214] text-white text-center shadow-xl">
-        <div className="container relative z-10 max-w-3xl mx-auto px-4 space-y-5">
+        <div className="container relative z-10 max-w-3xl space-y-5">
           <Reveal className="space-y-4">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
               Ready to power your future with Solar &amp; Storage?
@@ -541,7 +539,7 @@ export default function SolarStoragePage() {
             <div className="pt-4 flex justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-xs font-bold text-[#E86526] shadow-xl hover:bg-neutral-100 transition duration-300 transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-sm bg-white px-8 py-3.5 text-xs font-bold text-[#E86526] shadow-xl hover:bg-neutral-100 transition duration-300 transform"
               >
                 Contact Us Now <ArrowUpRight className="h-4 w-4 text-[#E86526]" />
               </Link>

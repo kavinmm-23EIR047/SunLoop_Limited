@@ -1,31 +1,25 @@
+import { IMAGES } from '@/data/images';
 import type { Metadata } from 'next';
-import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import { Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { MotionProvider } from '../components/UI';
 import { RobotAssistant } from '../components/RobotAssistant';
 
-const outfit = Outfit({
+const sans = Hanken_Grotesk({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  variable: '--font-sans',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Sunloop Energy — Intelligent Energy Infrastructure',
+    default: 'Sunloop Energy | Solar, Battery Storage & EV Charging',
     template: '%s · Sunloop Energy',
   },
   description:
-    'Solar power plants, energy storage systems and EV charging infrastructure connected through one AI energy management portal. Designed, built and managed by Sunloop Energy.',
+    'Sunloop Energy works on solar power, battery storage and EV charging projects for homes, businesses and larger sites. Based in Coimbatore, Tamil Nadu.',
   keywords: [
     'solar power',
     'energy storage',
@@ -35,19 +29,19 @@ export const metadata: Metadata = {
     'Sunloop Energy',
   ],
   icons: {
-    icon: '/favicon-loop.png?v=6',
-    shortcut: '/favicon-loop.png?v=6',
-    apple: '/favicon-loop.png?v=6',
+    icon: '/favicon-orange.png',
+    shortcut: '/favicon-orange.png',
+    apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'Sunloop Energy — Intelligent Energy Infrastructure',
+    title: 'Sunloop Energy | Solar, Battery Storage & EV Charging',
     description:
-      'Solar power plants, energy storage systems and EV charging infrastructure connected through one AI energy management portal.',
+      'Solar power, battery storage and EV charging projects for homes, businesses and larger sites.',
     url: 'https://www.sunloopenergy.com',
     siteName: 'Sunloop Energy',
     images: [
       {
-        url: '/images/solar-hero-bg.png',
+        url: IMAGES.productsHero,
         width: 1200,
         height: 630,
         alt: 'Sunloop Energy — Solar, Storage and EV Charging Infrastructure',
@@ -64,27 +58,14 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
-      <head>
-        <link
-          rel="preload"
-          href="/images/solar-hero-bg.webp"
-          as="image"
-          type="image/webp"
-        />
-        <link
-          rel="preload"
-          href="/images/solar-hero-bg-mobile.webp"
-          as="image"
-          type="image/webp"
-          media="(max-width: 768px)"
-        />
-      </head>
+    <html lang="en" className={sans.variable}>
       <body className="font-sans antialiased text-brand-ink bg-white">
-        <Navbar />
-        {children}
-        <RobotAssistant />
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          {children}
+          <RobotAssistant />
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -18,7 +20,7 @@ export default function HomeOwnersSolutionPage() {
   return (
     <main className="min-h-screen bg-white font-sans overflow-hidden">
       <SolutionHero
-        image="/images/residential-solar-storage-ev-charging-solution.png"
+        image={IMAGES.residentialSolarStorageEvChargingSolution}
         imageAlt="Residential solar, storage and EV charging solution"
         eyebrow="For Homeowners"
         title="Turn your home into a self-sufficient energy system."
@@ -29,7 +31,7 @@ export default function HomeOwnersSolutionPage() {
 
       {/* FEATURE CARDS */}
       <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <Reveal>
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold text-slate-900">Green Power with Enhanced Safety</h3>
@@ -42,7 +44,7 @@ export default function HomeOwnersSolutionPage() {
                   <Banknote className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Cost Savings</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   Save on electricity costs and reduce your reliance on the grid.
                 </p>
               </div>
@@ -53,7 +55,7 @@ export default function HomeOwnersSolutionPage() {
                   <ShieldCheck className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Enhanced Safety</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   Meet higher safety standards and help protect people and property.
                 </p>
               </div>
@@ -64,7 +66,7 @@ export default function HomeOwnersSolutionPage() {
                   <Cpu className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Your Smart Energy Home</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   Predict your system generation and consumption to ensure better energy management.
                 </p>
               </div>
@@ -75,7 +77,7 @@ export default function HomeOwnersSolutionPage() {
                   <LayoutTemplate className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Less is More</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   A modern design that blends elegantly with your home.
                 </p>
               </div>
@@ -86,14 +88,14 @@ export default function HomeOwnersSolutionPage() {
       </section>
 
       {/* SYSTEM TOPOLOGY FLOW DIAGRAM */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
+      <section className="py-14 lg:py-20 bg-white">
+        <div className="container">
           <Reveal className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-12">
               System Topology
             </h2>
-            <img 
-              src="/images/flow_diagram_home.png" 
+            <SmartImage 
+              src={IMAGES.flowDiagramHome} 
               alt="System Flow Diagram" 
               className="max-w-5xl w-full mx-auto rounded-xl"
             />
@@ -102,8 +104,8 @@ export default function HomeOwnersSolutionPage() {
       </section>
 
       {/* 2. "SMART." PRODUCT SHOWCASE */}
-      <section className="py-24 bg-[#FAFAF5]">
-        <div className="container mx-auto px-4 space-y-32">
+      <section className="py-16 lg:py-24 bg-[#FAFAF5]">
+        <div className="container space-y-16 lg:space-y-24">
           
           {/* Block 1: Solar Module */}
           <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
@@ -127,12 +129,10 @@ export default function HomeOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-transparent rounded-[3rem] transform rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Solar power/3-50kW Hybrid Residential Solar System Kits.png" 
+                <SmartImage 
+                  src={IMAGES.solarKit350kWHybridResidentialSolarSystemKits} 
                   alt="Residential Solar Panels" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1509391366360-515437fc53c9?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -146,10 +146,10 @@ export default function HomeOwnersSolutionPage() {
                   <span className="text-[#E86526]">Smart</span> Hybrid Inverter
                 </h2>
                 <h3 className="text-xl font-bold text-neutral-700 mt-4">
-                  Your Magic PV Box
+                  How a hybrid inverter works
                 </h3>
                 <p className="text-neutral-500 text-lg leading-relaxed max-w-lg mt-2">
-                  Smart PV Controllers protect the safety of your life and property, seamlessly converting DC to AC power with grid intelligence.
+                  A hybrid inverter converts power from your solar panels and manages how it is shared with your home, battery and the grid.
                 </p>
                 <div className="mt-8">
                   <Link href="/products/solar-power" className="inline-flex items-center gap-2 font-bold text-[#E86526] hover:text-neutral-900 transition-colors">
@@ -160,12 +160,10 @@ export default function HomeOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-bl from-emerald-100 to-transparent rounded-[3rem] transform -rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Wall Mount Low Voltage Pack.png" 
+                <SmartImage 
+                  src={IMAGES.wallMountLowVoltagePack} 
                   alt="Hybrid Inverter" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -179,10 +177,10 @@ export default function HomeOwnersSolutionPage() {
                   <span className="text-[#E86526]">Smart</span> Battery Bank
                 </h2>
                 <h3 className="text-xl font-bold text-neutral-700 mt-4">
-                  Your Reliable Power Bank
+                  Keep solar energy for later
                 </h3>
                 <p className="text-neutral-500 text-lg leading-relaxed max-w-lg mt-2">
-                  Energy storage systems intelligently store excess solar energy for use at night or during rainy days, without wasting any generated power.
+                  A home battery can store surplus solar energy for use later, including in the evening. The amount available depends on the system size and household use.
                 </p>
                 <div className="mt-8">
                   <Link href="/products/energy-storage" className="inline-flex items-center gap-2 font-bold text-[#E86526] hover:text-neutral-900 transition-colors">
@@ -193,12 +191,10 @@ export default function HomeOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-transparent rounded-[3rem] transform rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Stackable High Voltage Pack.png" 
+                <SmartImage 
+                  src={IMAGES.stackableHighVoltagePack} 
                   alt="Residential Battery Storage" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -226,12 +222,10 @@ export default function HomeOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-bl from-amber-100 to-transparent rounded-[3rem] transform -rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/EV charger/AC EV Charger.png" 
+                <SmartImage 
+                  src={IMAGES.aCEVCharger} 
                   alt="Residential EV Charging Station" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1632235952309-84b2326b9a89?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -241,12 +235,12 @@ export default function HomeOwnersSolutionPage() {
       </section>
 
       {/* 3. APP / MONITORING SECTION */}
-      <section className="py-24 bg-neutral-900 text-white border-t border-white/10">
-        <div className="container mx-auto px-4">
+      <section className="py-16 lg:py-24 bg-neutral-900 text-white border-t border-white/10">
+        <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="w-full lg:w-1/2 space-y-8">
               <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-emerald-400 uppercase tracking-widest border border-white/5">
+                <span className="inline-flex items-center gap-2 rounded-sm bg-white/10 px-4 py-1.5 text-xs font-bold text-emerald-400 border border-white/5">
                   <Smartphone className="h-4 w-4" /> SunLoop AI Portal
                 </span>
                 <h2 className="text-4xl md:text-5xl font-bold mt-6 leading-tight">
@@ -261,7 +255,7 @@ export default function HomeOwnersSolutionPage() {
                 <div className="mt-10">
                   <Link
                     href="/ai-portal"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-neutral-900 shadow-xl hover:bg-neutral-100 transition transform hover:-translate-y-0.5"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-white px-8 py-4 text-sm font-bold text-neutral-900 shadow-xl hover:bg-neutral-100 transition transform"
                   >
                     View App Dashboard
                   </Link>
@@ -273,11 +267,11 @@ export default function HomeOwnersSolutionPage() {
               <Reveal>
                 <div className="relative w-full max-w-lg lg:max-w-xl group">
                   <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 via-emerald-500/20 to-cyan-500/20 blur-[90px] rounded-3xl" />
-                  <img 
-                    src="/images/sunloop-ai-app-dashboard.jpg" 
+                  <SmartImage 
+                    src={IMAGES.sunloopAiAppDashboard} 
                     alt="SunLoop AI Portal & Mobile App Dashboard showing live solar generation, battery storage and EV charging telemetry" 
-                    className="relative z-10 w-full rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] border border-white/10 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    onError={(e) => { (e.target as HTMLElement).setAttribute('src', '/images/india-hero-ai-banner.jpg'); }}
+                    className="relative z-10 w-full rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] border border-white/10 transition-transform duration-500 ease-out"
+                    fallback={IMAGES.indiaHeroAiBanner}
                   />
                 </div>
               </Reveal>
@@ -289,7 +283,7 @@ export default function HomeOwnersSolutionPage() {
       {/* 4. CONTACT / CTA FOOTER */}
       <section className="relative py-32 bg-white overflow-hidden">
         <div className="absolute inset-0 bg-[#FAFAF5] opacity-50" />
-        <div className="container relative z-10 mx-auto px-4 max-w-4xl text-center">
+        <div className="container relative z-10 max-w-4xl text-center">
           <Reveal>
             <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight">
               Start a new green life today.
@@ -318,25 +312,25 @@ export default function HomeOwnersSolutionPage() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase">First Name *</label>
+                  <label className="text-xs font-bold text-neutral-700">First Name *</label>
                   <input name="firstName" required type="text" className="w-full rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50" placeholder="John" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase">Last Name</label>
+                  <label className="text-xs font-bold text-neutral-700">Last Name</label>
                   <input name="lastName" type="text" className="w-full rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50" placeholder="Doe" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase">Email Address *</label>
+                  <label className="text-xs font-bold text-neutral-700">Email Address *</label>
                   <input name="email" required type="email" className="w-full rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50" placeholder="john@example.com" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase">Phone Number *</label>
+                  <label className="text-xs font-bold text-neutral-700">Phone Number *</label>
                   <input name="phone" required type="tel" className="w-full rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50" placeholder="+91 98765 43210" />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold text-neutral-700 uppercase">Your Message</label>
+                <label className="text-xs font-bold text-neutral-700">Your Message</label>
                 <textarea name="message" rows={4} className="w-full rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50" placeholder="Tell us about your home and energy needs..." />
               </div>
 

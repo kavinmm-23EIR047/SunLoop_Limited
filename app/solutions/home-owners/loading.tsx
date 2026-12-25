@@ -6,7 +6,7 @@ export default function HomeOwnersLoading() {
     <main className="min-h-screen bg-white font-sans overflow-hidden" aria-label="Loading Homeowner Solutions">
       {/* SOLUTION HERO SKELETON */}
       <section className="bg-brand-ink text-white relative py-16 md:py-24 border-b border-white/10">
-        <div className="container max-w-6xl mx-auto px-4">
+        <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SkeletonBadge className="w-40 h-7 bg-white/15" variant="orange" />
@@ -31,7 +31,7 @@ export default function HomeOwnersLoading() {
 
       {/* 4 FEATURE CARDS SKELETON */}
       <section className="py-16 bg-white border-b border-black/5">
-        <div className="container max-w-6xl mx-auto px-4">
+        <div className="container">
           <div className="text-center max-w-md mx-auto mb-12 space-y-2">
             <SkeletonBox className="h-8 w-72 mx-auto rounded-lg" variant="warm" />
           </div>
@@ -50,7 +50,7 @@ export default function HomeOwnersLoading() {
 
       {/* SYSTEM ARCHITECTURE / SIZING TIERS */}
       <section className="py-16 bg-[#FAFAF5]">
-        <div className="container max-w-6xl mx-auto px-4 space-y-8">
+        <div className="container space-y-8">
           <div className="space-y-2">
             <SkeletonBadge className="w-32 h-6" variant="orange" />
             <SkeletonBox className="h-8 w-64 rounded" variant="warm" />

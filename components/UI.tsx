@@ -3,7 +3,12 @@
 import type { ReactNode } from 'react';
 import { Activity, BatteryCharging, Bot, Gauge, Leaf, Zap, Check, ArrowUpRight } from 'lucide-react';
 
-import { motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
+
+/** Turns movement off across the site for visitors who ask their device for less motion. */
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 export interface RevealProps {
   children: ReactNode;
@@ -19,9 +24,9 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  duration = 0.6,
+  duration = 0.5,
   direction = 'up',
-  distance = 30,
+  distance = 14,
   once = true,
 }: RevealProps) {
   const getInitial = () => {
@@ -107,7 +112,7 @@ export function StaggerItem({
   children,
   className = '',
   direction = 'up',
-  distance = 25,
+  distance = 14,
 }: {
   children: ReactNode;
   className?: string;
@@ -194,11 +199,37 @@ export function SectionTitle({
   return (
     <div className="max-w-2xl">
       <p className="eyebrow mb-3">{eyebrow}</p>
-      <h2 className="font-sans text-3xl font-bold tracking-tight text-brand-ink md:text-4xl">
+      <h2 className="text-3xl text-brand-ink sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {desc && <p className="mt-4 text-base leading-relaxed text-brand-slate font-normal">{desc}</p>}
     </div>
+  );
+}
+
+/** Section opener: heading on the left, supporting text and action on the right. */
+export function SectionHeader({
+  label,
+  title,
+  desc,
+  action,
+}: {
+  label: string;
+  title: ReactNode;
+  desc?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div className="lg:col-span-7">
+        <p className="eyebrow mb-3">{label}</p>
+        <h2 className="text-3xl text-brand-ink sm:text-4xl lg:text-5xl">{title}</h2>
+      </div>
+      <div className="space-y-4 lg:col-span-5 lg:pb-1">
+        {desc && <p className="max-w-xl text-base leading-relaxed text-brand-slate">{desc}</p>}
+        {action}
+      </div>
+    </Reveal>
   );
 }
 
@@ -211,9 +242,9 @@ export function OrbVisual({ label = 'Sunloop AI Platform' }: { label?: string })
           <div className="grid h-7 w-7 place-items-center rounded-lg bg-brand-primary text-white font-bold text-xs">
             S
           </div>
-          <span className="font-semibold tracking-wide text-white text-xs">{label}</span>
+          <span className="font-semibold text-white text-xs">{label}</span>
         </div>
-        <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-emerald-400 font-semibold text-xs">
+        <span className="flex items-center gap-1.5 rounded-sm bg-emerald-500/20 px-3 py-1 text-emerald-400 font-semibold text-xs">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" /> Live Telemetry
         </span>
       </div>
@@ -259,7 +290,7 @@ export function DashboardVisual() {
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-primary">
             <Gauge className="h-4 w-4 text-white" aria-hidden="true" />
           </span>
-          <span className="text-xs font-semibold tracking-wide font-sans">
+          <span className="text-xs font-semibold font-sans">
             AI Energy Management Portal
           </span>
         </div>

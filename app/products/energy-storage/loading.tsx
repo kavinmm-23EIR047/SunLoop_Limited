@@ -6,7 +6,7 @@ export default function EnergyStorageLoading() {
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans overflow-x-hidden" aria-label="Loading Energy Storage Systems">
       {/* HERO BANNER SKELETON */}
       <section className="relative w-full pt-28 pb-16 sm:pt-32 sm:pb-20 bg-brand-ink text-white">
-        <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SkeletonBadge className="w-64 h-7 bg-white/15" variant="orange" />
@@ -32,7 +32,7 @@ export default function EnergyStorageLoading() {
 
       {/* SPECIFICATION MATRIX SKELETON */}
       <section className="py-12 bg-white border-b border-black/5">
-        <div className="container max-w-6xl mx-auto px-4 space-y-6">
+        <div className="container space-y-6">
           <div className="space-y-2">
             <SkeletonBox className="h-7 w-72 rounded" variant="warm" />
             <SkeletonBox className="h-4 w-96 rounded" variant="warm" />
@@ -57,7 +57,7 @@ export default function EnergyStorageLoading() {
 
       {/* PRODUCT GRID SKELETON */}
       <section className="py-14 bg-[#FAFAF5]">
-        <div className="container max-w-6xl mx-auto px-4 space-y-10">
+        <div className="container space-y-10">
           <SkeletonBox className="h-8 w-60 rounded" variant="warm" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[1, 2, 3].map((card) => (

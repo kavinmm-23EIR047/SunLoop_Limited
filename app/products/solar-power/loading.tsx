@@ -6,7 +6,7 @@ export default function SolarPowerLoading() {
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans overflow-x-hidden" aria-label="Loading Solar Power solutions">
       {/* HERO BANNER SKELETON */}
       <section className="relative w-full pt-28 pb-16 sm:pt-32 sm:pb-20 bg-brand-ink text-white">
-        <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SkeletonBadge className="w-56 h-7 bg-white/15" variant="orange" />
@@ -32,7 +32,7 @@ export default function SolarPowerLoading() {
 
       {/* CAPACITY MATRIX SKELETON */}
       <section className="py-12 bg-[#FAFAF5] border-b border-black/5">
-        <div className="container max-w-5xl mx-auto px-4 space-y-10">
+        <div className="container space-y-10">
           <div>
             <SkeletonBox className="h-7 w-64 rounded mb-4" variant="warm" />
             <div className="rounded-2xl border border-black/10 bg-white p-4 shadow-xs space-y-3">
@@ -66,7 +66,7 @@ export default function SolarPowerLoading() {
 
       {/* CATALOG SECTION SKELETON */}
       <section className="py-14 md:py-20 bg-white">
-        <div className="container max-w-5xl mx-auto px-4 space-y-16">
+        <div className="container space-y-16">
           <SkeletonBox className="h-8 w-72 rounded" variant="warm" />
 
           {[1, 2].map((prod, idx) => (

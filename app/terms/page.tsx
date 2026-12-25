@@ -11,7 +11,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <main className="readable-ui min-h-screen bg-[#FAFAF5] text-brand-ink pt-12 pb-20 font-sans">
-      <div className="container mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
+      <div className="container max-w-4xl space-y-8">
         
         {/* Breadcrumb */}
         <Link
@@ -26,10 +26,10 @@ export default function TermsPage() {
             
             {/* Header */}
             <div className="border-b border-black/10 pb-6 space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-[#E86526] bg-orange-50 border border-orange-100 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-bold text-[#E86526] bg-orange-50 border border-orange-100">
                 <FileText className="h-3.5 w-3.5" /> Terms of Service
               </span>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-brand-ink tracking-tight">
                 Terms &amp; Conditions
               </h1>
               <p className="text-xs text-brand-slate">

@@ -1,3 +1,4 @@
+import { IMAGES } from '@/data/images';
 import type { ProductDatasheet, SpecRow } from './productTypes';
 
 export interface EVProductVariant {
@@ -44,8 +45,8 @@ export const evProducts: EVProductVariant[] = [
     ],
     tech: ['RFID & App Smart Access', 'Dynamic Load Balancing', 'IP65 Weatherproof & IK10 Protection', 'OCPP 1.6J Telemetry Integration'],
     apps: ['Private Homes & Villas', 'Residential Apartments', 'Private Garages'],
-    image: '/products/EV charger/AC EV Charger.png',
-    fallbackImage: '/images/dc-charging.png',
+    image: IMAGES.aCEVCharger,
+    fallbackImage: IMAGES.dcCharging,
     datasheet: {
       modelNumber: 'SL-EV-AC-R-22',
       series: 'ChargeLoop Residential Series',
@@ -98,7 +99,7 @@ export const evProducts: EVProductVariant[] = [
     ],
     tech: [
       'Refined design, simple operation and easy installation',
-      'High efficiency, reliable and stable performance',
+      'Designed for regular use at commercial charging sites',
       '4.3-inch / 7-inch color touch screen (optional)',
       'Multiple charging, operation management and payment modes',
       'Ethernet or wireless telecommunication support',
@@ -112,8 +113,8 @@ export const evProducts: EVProductVariant[] = [
       'Public charging stations and private vehicles in cities',
       'Intercity highway charging stations',
     ],
-    image: '/products/EV charger/ac Dual Output.png',
-    fallbackImage: '/images/ac-charging.png',
+    image: IMAGES.acDualOutput,
+    fallbackImage: IMAGES.acCharging,
     datasheet: {
       modelNumber: 'SL-EV-AC-C-22D',
       series: 'ChargeLoop Commercial Series',
@@ -163,7 +164,7 @@ export const evProducts: EVProductVariant[] = [
     ],
     tech: [
       'Refined design, simple operation and easy installation',
-      'High efficiency, reliable and stable performance',
+      'Designed for regular use at commercial charging sites',
       '4.3-inch / 7-inch color touch screen (optional)',
       'Plug & Play and dynamic load sharing',
       'Integrated overload and thermal protection',
@@ -176,8 +177,8 @@ export const evProducts: EVProductVariant[] = [
       'City public charging stations and highway corridors',
       'Commercial retail monetization hubs',
     ],
-    image: '/products/EV charger/DC EV Charger.png',
-    fallbackImage: '/images/ac-charging.png',
+    image: IMAGES.dCEVCharger,
+    fallbackImage: IMAGES.acCharging,
     datasheet: {
       modelNumber: 'SL-EV-DC-240',
       series: 'ChargeLoop DC Fast Series',

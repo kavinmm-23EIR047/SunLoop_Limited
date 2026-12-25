@@ -6,7 +6,7 @@ export default function CompanyLoading() {
     <main className="font-sans bg-[#FAFAF3] pb-20" aria-label="Loading Company information">
       {/* HERO SECTION SKELETON */}
       <section className="pb-16 pt-16 md:pt-20 border-b border-black/5">
-        <div className="container max-w-5xl mx-auto px-4 space-y-4">
+        <div className="container max-w-5xl space-y-4">
           <SkeletonBadge className="w-36 h-6" variant="orange" />
           <div className="space-y-2">
             <SkeletonBox className="h-10 sm:h-12 md:h-14 w-11/12 rounded-xl" variant="warm" />
@@ -18,7 +18,7 @@ export default function CompanyLoading() {
       </section>
 
       {/* VISION & MISSION SPLIT SKELETON */}
-      <section className="container max-w-5xl mx-auto px-4 py-16 md:py-20 space-y-16">
+      <section className="container max-w-5xl py-16 md:py-20 space-y-16">
         <div className="grid gap-6 md:grid-cols-2">
           {/* Vision Dark Card */}
           <div className="p-8 rounded-3xl bg-brand-ink text-white space-y-4 shadow-sm">

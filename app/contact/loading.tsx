@@ -6,7 +6,7 @@ export default function ContactLoading() {
     <main className="min-h-screen bg-[#FAFAF5] pb-20 font-sans" aria-label="Loading Contact page">
       {/* HEADER SKELETON */}
       <section className="bg-white border-b border-black/5 py-14 md:py-16">
-        <div className="container max-w-6xl mx-auto px-4 space-y-4">
+        <div className="container space-y-4">
           <SkeletonBadge className="w-32 h-6" variant="orange" />
           <SkeletonBox className="h-10 sm:h-12 w-4/5 max-w-xl rounded-xl" variant="warm" />
           <SkeletonBox className="h-4 w-3/5 max-w-lg rounded" variant="warm" />
@@ -14,7 +14,7 @@ export default function ContactLoading() {
       </section>
 
       {/* 2-COLUMN FORM & DETAILS SKELETON */}
-      <section className="container max-w-6xl mx-auto px-4 py-12 md:py-16">
+      <section className="container py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Form Card (7 Cols) */}

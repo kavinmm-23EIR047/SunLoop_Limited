@@ -2,22 +2,22 @@ export const solutions = [
   {
     title: 'For Homeowners',
     icon: '⌂',
-    desc: 'Turn your home into a self-sufficient energy system. Sunloop\'s residential package pairs Rooftop Solar, Wall-Mounted ESS and an AC EV Charger — all managed from a single app.',
-    items: ['Lower electricity bills through solar generation', 'Backup power during outages via battery storage', 'Home EV charging, ready when you need it', 'Real-time monitoring and daily insights through the AI Portal'],
+    desc: 'Plan rooftop solar, home battery storage and an AC EV charger as one project, or start with the part that suits your needs now.',
+    items: ['Generate power on your roof', 'Keep selected circuits running during an outage with battery backup', 'Charge an EV at home', 'Choose a system sized for your home and power use'],
     href: '/solutions/home-owners',
   },
   {
     title: 'For Businesses',
     icon: '▦',
-    desc: 'Reduce operating costs, improve energy reliability and open a new revenue stream. Sunloop\'s commercial ecosystem combines Rooftop or Ground-Mounted Solar, scalable ESS and DC Fast EV Charging.',
-    items: ['Reduced peak-demand charges through automated load shaving', 'Uninterrupted operations with battery backup', 'New revenue from EV charging (retail, fleet, or public access)', 'Centralized multi-site monitoring for facility and energy managers'],
+    desc: 'Bring solar, battery storage and EV charging into your site plan. The mix depends on your building, energy use and operating hours.',
+    items: ['Use rooftop or ground-mounted solar', 'Add battery storage for backup or demand management', 'Set up EV charging for staff, customers or fleets', 'Plan a system around one site or multiple locations'],
     href: '/solutions/business-owners',
   },
   {
     title: 'For Utilities & Developers',
     icon: '◒',
-    desc: 'For utilities, EPC partners and large-scale developers, Sunloop delivers Utility-Scale Solar Plants, Containerized ESS and public DC fast-charging networks — engineered for grid integration.',
-    items: ['Multi-megawatt Solar and grid-scale storage', 'Smart microgrid control across distributed sites', 'Fleet-wide remote monitoring through the AI Portal', 'Engineering, procurement and long-term O&M support'],
+    desc: 'For utilities, EPC partners and developers planning larger projects, Sunloop works across solar generation, containerized storage and EV charging infrastructure.',
+    items: ['Solar plants and larger storage systems', 'Microgrid planning and control systems', 'Public and fleet EV charging', 'Engineering, installation and ongoing maintenance'],
     href: '/solutions/smart-microgrid',
   },
 ];

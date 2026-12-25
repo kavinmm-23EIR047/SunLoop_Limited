@@ -4,7 +4,7 @@ import { SkeletonBox, SkeletonText, SkeletonBadge, SkeletonButton } from '@/comp
 export default function AIPortalLoading() {
   return (
     <main className="min-h-screen bg-[#0B0F17] text-slate-100 pt-12 pb-20 font-sans" aria-label="Loading AI Portal Dashboard">
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+      <div className="container space-y-8">
         
         {/* Navigation Breadcrumb / Node Status */}
         <div className="flex flex-wrap items-center justify-between gap-4">

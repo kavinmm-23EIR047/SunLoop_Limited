@@ -1,13 +1,13 @@
 export const brand = {
   name: 'Sunloop Energy',
-  tagline: 'Powering Tomorrow, Sustainably.',
-  subtag: 'Clean. Intelligent. Integrated.',
-  campaign: 'A Pathway to a Sustainable Future',
+  tagline: 'Solar, storage and EV charging for your site.',
+  subtag: 'Plan. Generate. Store. Charge.',
+  campaign: 'Energy systems built around your needs',
   mantra: 'Generate. Store. Drive.',
   positioning: 'AI Energy Management Portal',
 };
 
-export const about = `Sunloop Energy is a next-generation clean energy company founded in 2016 in Coimbatore, Tamil Nadu, by a team dedicated to transforming how energy is generated, stored and consumed. We design and deploy Solar Power Plants, Energy Storage Systems and EV Charging Infrastructure — all connected through our proprietary AI Energy Management Portal.`;
+export const about = `Founded in Coimbatore in 2016, Sunloop works on solar power, battery storage and EV charging projects for homes, businesses and larger sites. The team plans each system around the site and how its energy is used. The Sunloop AI Energy Management Portal is currently in preview, with full cloud features in development.`;
 
 export const portalFeatures = [
   'Live monitoring across all connected assets',

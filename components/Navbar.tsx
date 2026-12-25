@@ -2,312 +2,280 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Bot, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { SmartImage } from '@/components/SmartImage';
+import { contact } from '@/data/content';
+import { IMAGES } from '@/data/images';
+import { products } from '@/data/products';
+import { solutionCards } from '@/data/solutionCards';
 
-import {
-  Menu,
-  X,
-  ArrowUpRight,
-  Bot,
-  ChevronDown,
-  Zap,
-  Sun,
-  BatteryCharging,
-  ArrowRight,
-  Droplets,
-  Grid2X2,
-} from 'lucide-react';
+type MenuId = 'solutions' | 'products';
+type MenuLink = { title: string; mobileTitle?: string; href: string; image: string; detail: string; specs?: string };
+type Menu = { label: string; allLabel: string; mobileAllLabel: string; href: string; links: MenuLink[] };
 
-const solutionServices = [
-  { title: 'Solar PV Solution', href: '/solutions/solar-pv', icon: Sun },
-  { title: 'Solar & Storage Solution', href: '/solutions/solar-storage', icon: BatteryCharging },
-  { title: 'Solar + Storage + EV Charging', href: '/solutions/solar-storage-ev-charging', icon: Zap },
-  { title: 'Solar Water Pumping', href: '/solutions/solar-water-pumping', icon: Droplets },
-  { title: 'Smart Microgrid Solution', href: '/solutions/smart-microgrid', icon: Grid2X2 },
+const solutionTitles = [
+  'Solar PV Solution',
+  'Solar & Storage Solution',
+  'Solar + Storage + EV Charging',
+  'Solar Water Pumping',
+  'Smart Microgrid Solution',
 ];
 
-const productServices = [
-  {
-    id: 'lithium',
-    title: 'Lithium Battery Storage',
-    specs: '5 kWh – 500 kWh+',
-    href: '/products/energy-storage',
-    icon: BatteryCharging,
+const productTagline = (id: string) => products.find((product) => product.id === id)?.tagline ?? '';
+
+const menus: Record<MenuId, Menu> = {
+  solutions: {
+    label: 'Solutions',
+    allLabel: 'All Solutions',
+    mobileAllLabel: 'View all solutions',
+    href: '/solutions',
+    links: solutionCards.map((card, index) => ({
+      title: solutionTitles[index],
+      href: card.href,
+      image: card.image,
+      detail: card.description,
+    })),
   },
-  {
-    id: 'ev',
-    title: 'EV Charging Stations',
-    specs: '7.4 kW – 240 kW',
-    href: '/products/ev-charging',
-    icon: Zap,
+  products: {
+    label: 'Products',
+    allLabel: 'All Products',
+    mobileAllLabel: 'All Products',
+    href: '/products',
+    links: [
+      {
+        title: 'Lithium Battery Storage',
+        href: '/products/energy-storage',
+        image: IMAGES.indiaEnergyStorage,
+        detail: productTagline('lithium'),
+        specs: '5 kWh – 500 kWh+',
+      },
+      {
+        title: 'EV Fast Chargers',
+        mobileTitle: 'EV Charging Stations',
+        href: '/products/ev-charging',
+        image: IMAGES.indiaEvCharging,
+        detail: productTagline('ev'),
+        specs: '7.4 kW – 240 kW',
+      },
+      {
+        title: 'Solar Power Plants',
+        href: '/products/solar-power',
+        image: IMAGES.indiaSolarPowerPlant,
+        detail: productTagline('solar'),
+        specs: '3 kW – MW+ Scale',
+      },
+    ],
   },
-  {
-    id: 'solar',
-    title: 'Solar Power Plants',
-    specs: '3 kW – MW+ Scale',
-    href: '/products/solar-power',
-    icon: Sun,
-  },
+};
+
+const mainLinks = [
+  { label: 'Home Owners', href: '/solutions/home-owners' },
+  { label: 'Business Owners', href: '/solutions/business-owners' },
+  { label: 'AI Portal', href: '/ai-portal', icon: Bot },
+  { label: 'Company', href: '/company' },
 ];
+
+const utilityLinks = [
+  { label: 'Downloads', href: '/resources/datasheets' },
+];
+
+const mobileRow = 'flex min-h-[3.25rem] w-full items-center justify-between gap-4 text-left text-lg font-medium text-brand-ink transition-colors active:text-brand-primary';
+const mobileSmallRow = 'flex min-h-[2.75rem] w-full items-center justify-between gap-4 text-base text-brand-ink transition-colors active:text-brand-primary';
+/** Moves keyboard focus into the submenu without nudging the page behind it. */
+const focusQuietly = (element: HTMLElement | null) => element?.focus({ preventScroll: true });
+const mobileSlide = { duration: 0.24, ease: [0.2, 0.7, 0.2, 1] };
+
+const navItem = 'relative flex h-full items-center gap-1.5 whitespace-nowrap transition-colors hover:text-brand-primary';
+const activeBar = 'after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-brand-primary';
+
+function MegaMenu({ menu, onNavigate }: { menu: Menu; onNavigate: () => void }) {
+  const [active, setActive] = useState(0);
+  const current = menu.links[active];
+
+  return (
+    <div className="container grid grid-cols-12 gap-10 py-10">
+      <div className="col-span-3 flex flex-col items-start justify-between">
+        <p className="text-3xl font-semibold tracking-tight text-brand-ink">{menu.label}</p>
+        <Link href={menu.href} onClick={onNavigate} className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-primary">
+          <span className="link-line">{menu.allLabel}</span>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+      </div>
+
+      <ul className="col-span-5 border-t border-brand-border">
+        {menu.links.map((link, index) => (
+          <li key={link.href} className="border-b border-brand-border">
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              onMouseEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+              className={`flex min-h-[3.5rem] items-center justify-between gap-4 py-3 text-base font-medium transition-[padding,color] duration-200 ${
+                index === active ? 'pl-3 text-brand-primary' : 'text-brand-ink'
+              }`}
+            >
+              {link.title}
+              {link.specs && <span className="text-sm font-normal text-brand-slate">{link.specs}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="col-span-4">
+        <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+          {menu.links.map((link, index) => (
+            <SmartImage
+              key={link.href}
+              src={link.image}
+              alt=""
+              sizes="420px"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${index === active ? 'opacity-100' : 'opacity-0'}`}
+            />
+          ))}
+        </div>
+        <p className="mt-4 min-h-[3rem] text-sm leading-relaxed text-brand-slate">{current.detail}</p>
+      </div>
+    </div>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const [mobileProductsExpanded, setMobileProductsExpanded] = useState(false);
-  const [mobileSolutionsExpanded, setMobileSolutionsExpanded] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const solutionsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [mobileSection, setMobileSection] = useState<MenuId | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 180);
+  };
+  const openOnHover = (id: MenuId) => {
+    cancelClose();
+    openedByHover.current = true;
+    setOpenMenu(id);
+  };
+  const toggle = (id: MenuId) => {
+    // A mouse click straight after hovering should not close the menu it just opened.
+    if (openMenu === id && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setOpenMenu(openMenu === id ? null : id);
+  };
 
-  // Close mobile nav on route change
   useEffect(() => {
     setMobileOpen(false);
+    setOpenMenu(null);
   }, [pathname]);
 
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDropdownOpen(true);
-  };
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpenMenu(null);
+      setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      cancelClose();
+    };
+  }, []);
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setDropdownOpen(false);
-    }, 200);
-  };
+  useEffect(() => {
+    if (!mobileOpen) {
+      setMobileSection(null);
+      return;
+    }
+    // Lock <html>, not <body>: locking body turns it into its own scroll area, which
+    // un-sticks this header and opens the menu off screen once the page is scrolled.
+    const root = document.documentElement;
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const closeOnDesktop = () => desktop.matches && setMobileOpen(false);
+    root.style.overflow = 'hidden';
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      root.style.overflow = '';
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [mobileOpen]);
 
-  const handleSolutionsMouseEnter = () => {
-    if (solutionsTimeoutRef.current) clearTimeout(solutionsTimeoutRef.current);
-    setSolutionsOpen(true);
-  };
-
-  const handleSolutionsMouseLeave = () => {
-    solutionsTimeoutRef.current = setTimeout(() => {
-      setSolutionsOpen(false);
-    }, 200);
-  };
+  const isMenuActive = (id: MenuId) => menus[id].links.some((link) => link.href === pathname) || pathname === menus[id].href;
 
   return (
     <header
       id="site-header"
-      className={`relative z-50 w-full transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-black/5 shadow-xs ${
-        scrolled ? 'py-2' : 'py-3'
-      }`}
+      className="sticky top-0 z-[60] w-full border-b border-brand-border bg-white xl:-top-10"
+      onMouseLeave={scheduleClose}
+      onBlur={(event) => {
+        if (openMenu && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpenMenu(null);
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label="Sunloop Energy — Home">
-          <img
-            src="/images/logo.png"
-            alt="Sunloop Energy"
-            className="h-9 sm:h-10 w-auto object-contain transition-all group-hover:scale-105"
-          />
+      {/* Utility bar: scrolls away, leaving the main bar pinned */}
+      <div className="hidden h-10 border-b border-brand-border bg-brand-bg-warm text-sm text-brand-slate xl:block">
+        <div className="container flex h-full items-center justify-between">
+          <div className="flex items-center gap-6">
+            <a href={`tel:${contact.phoneRaw}`} className="flex items-center gap-2 hover:text-brand-primary">
+              <Phone className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" /> {contact.phone}
+            </a>
+            <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-brand-primary">
+              <Mail className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" /> {contact.email}
+            </a>
+          </div>
+          <nav aria-label="Resources" className="flex items-center gap-6">
+            {utilityLinks.map((link) => (
+              <Link key={link.href} href={link.href} className={`hover:text-brand-primary ${pathname === link.href ? 'font-semibold text-brand-primary' : ''}`}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      <div className="container flex h-16 items-center justify-between gap-8 xl:h-[4.5rem]">
+        <Link href="/" className="shrink-0" aria-label="Sunloop Energy — Home">
+          <SmartImage src={IMAGES.logo} alt="Sunloop Energy" priority sizes="160px" className="h-9 w-auto object-contain sm:h-10" />
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-5 lg:gap-6 text-sm font-medium xl:flex transition-colors duration-300 text-slate-700"
-        >
-          <Link
-            href="/"
-            className={`transition py-2 relative whitespace-nowrap ${
-              pathname === '/' ? 'text-[#E86526] font-semibold' : 'hover:text-[#E86526]'
-            }`}
-          >
+        <nav aria-label="Main navigation" className="hidden h-full items-center gap-6 whitespace-nowrap text-base font-medium text-brand-ink xl:flex min-[1440px]:gap-8">
+          <Link href="/" onMouseEnter={scheduleClose} className={`${navItem} ${pathname === '/' ? activeBar : ''}`}>
             Home
           </Link>
-
-          {/* Solutions Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={handleSolutionsMouseEnter}
-            onMouseLeave={handleSolutionsMouseLeave}
-          >
+          {(Object.keys(menus) as MenuId[]).map((id) => (
             <button
-              onClick={() => setSolutionsOpen(!solutionsOpen)}
-              aria-expanded={solutionsOpen}
-              aria-haspopup="true"
-              className="flex items-center gap-1 py-2 font-medium transition hover:text-[#E86526] focus:outline-none"
+              key={id}
+              type="button"
+              onMouseEnter={() => openOnHover(id)}
+              onClick={() => toggle(id)}
+              aria-expanded={openMenu === id}
+              aria-controls="mega-menu"
+              className={`${navItem} ${openMenu === id ? `text-brand-primary ${activeBar}` : isMenuActive(id) ? activeBar : ''}`}
             >
-              <span>Solutions</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 opacity-60 ${
-                  solutionsOpen ? 'rotate-180 text-[#E86526]' : ''
-                }`}
-              />
+              {menus[id].label}
+              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${openMenu === id ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-
-            <AnimatePresence>
-              {solutionsOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-black/10 bg-white p-1.5 text-left shadow-xl"
-                  role="menu"
-                >
-                  <div className="space-y-0.5">
-                    {solutionServices.map((solution) => (
-                      <Link
-                        key={solution.title}
-                        href={solution.href}
-                        onClick={() => setSolutionsOpen(false)}
-                        className="block w-full rounded-lg px-4 py-2.5 text-sm font-medium text-brand-ink transition hover:bg-orange-50/60 hover:text-[#E86526]"
-                        role="menuitem"
-                      >
-                        {solution.title}
-                      </Link>
-                    ))}
-                    <div className="my-0.5 border-t border-black/5 pt-0.5">
-                      <Link
-                        href="/solutions"
-                        onClick={() => setSolutionsOpen(false)}
-                        className="block w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-[#E86526] transition hover:bg-orange-50/80"
-                        role="menuitem"
-                      >
-                        All Solutions →
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Products Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              aria-expanded={dropdownOpen}
-              aria-haspopup="true"
-              className="flex items-center gap-1 py-2 transition hover:text-[#E86526] font-medium focus:outline-none"
-            >
-              <span>Products</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 opacity-60 ${
-                  dropdownOpen ? 'rotate-180 text-[#E86526]' : ''
-                }`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {dropdownOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-full mt-2 w-56 rounded-xl border border-black/10 bg-white p-1.5 shadow-xl z-50 overflow-hidden text-left"
-                  role="menu"
-                >
-                  <div className="space-y-0.5">
-                    <Link
-                      href="/products/energy-storage"
-                      onClick={() => setDropdownOpen(false)}
-                      className="block w-full rounded-lg px-4 py-2.5 text-sm font-medium text-brand-ink hover:text-[#E86526] hover:bg-orange-50/60 transition"
-                      role="menuitem"
-                    >
-                      Lithium Battery Storage
-                    </Link>
-                    <Link
-                      href="/products/ev-charging"
-                      onClick={() => setDropdownOpen(false)}
-                      className="block w-full rounded-lg px-4 py-2.5 text-sm font-medium text-brand-ink hover:text-[#E86526] hover:bg-orange-50/60 transition"
-                      role="menuitem"
-                    >
-                      EV Fast Chargers
-                    </Link>
-                    <Link
-                      href="/products/solar-power"
-                      onClick={() => setDropdownOpen(false)}
-                      className="block w-full rounded-lg px-4 py-2.5 text-sm font-medium text-brand-ink hover:text-[#E86526] hover:bg-orange-50/60 transition"
-                      role="menuitem"
-                    >
-                      Solar Power Plants
-                    </Link>
-                    <div className="border-t border-black/5 my-0.5 pt-0.5">
-                      <Link
-                        href="/products"
-                        onClick={() => setDropdownOpen(false)}
-                        className="block w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-[#E86526] hover:bg-orange-50/80 transition"
-                        role="menuitem"
-                      >
-                        All Products →
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Dedicated top-level links for Home Owners and Business Owners */}
-          <Link
-            href="/solutions/home-owners"
-            className={`transition py-2 relative whitespace-nowrap ${
-              pathname === '/solutions/home-owners' ? 'text-[#E86526] font-semibold' : 'hover:text-[#E86526]'
-            }`}
-          >
-            Home Owners
-          </Link>
-
-          <Link
-            href="/solutions/business-owners"
-            className={`transition py-2 relative whitespace-nowrap ${
-              pathname === '/solutions/business-owners' ? 'text-[#E86526] font-semibold' : 'hover:text-[#E86526]'
-            }`}
-          >
-            Business Owners
-          </Link>
-
-          {/* AI Portal — subtle text link */}
-          <Link
-            href="/ai-portal"
-            className={`flex items-center gap-1.5 py-2 font-medium transition whitespace-nowrap hover:text-[#E86526] ${
-              pathname === '/ai-portal' ? 'text-[#E86526]' : ''
-            }`}
-          >
-            <Bot className="h-4 w-4 text-[#E86526]" />
-            AI Portal
-          </Link>
-
-          <Link href="/company" className="transition hover:text-[#E86526] whitespace-nowrap py-2">
-            Company
-          </Link>
-
-          <Link href="/resources/datasheets" className="transition hover:text-[#E86526] whitespace-nowrap py-2">
-            Downloads
-          </Link>
-
-          {/* Primary CTA button */}
-          <Link
-            href="/contact"
-            className="flex items-center gap-1.5 rounded-lg bg-[#E86526] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#c95315] transition ml-1"
-          >
-            Get a Quote <ArrowUpRight className="h-4 w-4" />
+          ))}
+          {mainLinks.map(({ label, href, icon: Icon }) => (
+            <Link key={href} href={href} onMouseEnter={scheduleClose} className={`${navItem} ${pathname === href ? activeBar : ''}`}>
+              {Icon && <Icon className="h-4 w-4 text-brand-primary" aria-hidden="true" />}
+              {label}
+            </Link>
+          ))}
+          <Link href="/contact" className="soft-btn">
+            Get a Quote <ArrowUpRight aria-hidden="true" />
           </Link>
         </nav>
 
-        {/* Mobile Hamburger Button */}
         <button
-          className="xl:hidden flex items-center justify-center h-11 w-11 rounded-lg transition shrink-0 text-brand-ink hover:bg-slate-100"
+          type="button"
+          className="-mr-2 grid h-11 w-11 shrink-0 place-items-center text-brand-ink xl:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
@@ -316,156 +284,116 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Desktop mega menu */}
+      <AnimatePresence>
+        {openMenu && (
+          <motion.div
+            id="mega-menu"
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
+            onMouseEnter={cancelClose}
+            className="absolute inset-x-0 top-full hidden border-b border-brand-border bg-white xl:block"
+          >
+            <MegaMenu key={openMenu} menu={menus[openMenu]} onNavigate={() => setOpenMenu(null)} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile and tablet navigation */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="xl:hidden border-t border-black/10 bg-white shadow-xl overflow-hidden"
             aria-label="Mobile navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overflow-x-hidden overscroll-contain bg-white xl:hidden"
           >
-            <div className="container grid gap-1 py-4 text-sm font-medium">
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center hover:bg-slate-50 text-brand-ink"
-                href="/"
-              >
-                Home
-              </Link>
-
-              {/* Mobile Solutions Accordion */}
-              <div>
-                <button
-                  onClick={() => setMobileSolutionsExpanded(!mobileSolutionsExpanded)}
-                  aria-expanded={mobileSolutionsExpanded}
-                  className="flex w-full items-center justify-between rounded-lg px-4 py-3 min-h-[44px] font-medium text-brand-ink hover:bg-slate-50"
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileSection ? (
+                /* Second level: links inside Solutions or Products */
+                <motion.div
+                  key={mobileSection}
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 40, transition: { duration: 0.12 } }}
+                  transition={mobileSlide}
+                  className="container pb-10 pt-4"
                 >
-                  <span>Solutions</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${mobileSolutionsExpanded ? 'rotate-180 text-brand-primary' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                  {mobileSolutionsExpanded && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.15 }}
-                      className="ml-4 mt-1 space-y-0.5 border-l-2 border-brand-primary/20 py-1 pl-4 overflow-hidden"
-                    >
-                      {solutionServices.map((solution) => {
-                        const Icon = solution.icon;
-                        return (
-                          <Link
-                            key={solution.title}
-                            href={solution.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-brand-ink hover:bg-orange-50/50 hover:text-brand-primary"
-                          >
-                            <Icon className="h-4 w-4 shrink-0 text-brand-primary" />
-                            {solution.title}
-                          </Link>
-                        );
-                      })}
-                      <Link
-                        href="/solutions"
-                        onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-bold text-brand-primary"
-                      >
-                        View all solutions <ArrowRight className="h-4 w-4" />
+                  <button type="button" ref={focusQuietly} onClick={() => setMobileSection(null)} className="-ml-1.5 flex min-h-[2.75rem] items-center gap-1.5 pr-4 text-base text-brand-slate">
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" /> Back
+                  </button>
+                  <p className="mb-2 mt-4 text-2xl font-semibold text-brand-ink">{menus[mobileSection].label}</p>
+                  <ul>
+                    {menus[mobileSection].links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} onClick={() => setMobileOpen(false)} className={mobileRow}>
+                          {link.mobileTitle ?? link.title}
+                          {link.specs && <span className="shrink-0 text-sm font-normal text-brand-slate">{link.specs}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={menus[mobileSection].href} onClick={() => setMobileOpen(false)} className="mt-4 inline-flex min-h-[2.75rem] items-center gap-2 text-base font-semibold text-brand-primary">
+                    {menus[mobileSection].mobileAllLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="main"
+                  initial={{ opacity: 0, x: -40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -40, transition: { duration: 0.12 } }}
+                  transition={mobileSlide}
+                  className="flex min-h-full flex-col"
+                >
+                  <ul className="container pb-8 pt-6">
+                    <li>
+                      <Link href="/" onClick={() => setMobileOpen(false)} aria-current={pathname === '/' ? 'page' : undefined} className={`${mobileRow} ${pathname === '/' ? '!text-brand-primary' : ''}`}>
+                        Home
                       </Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                    </li>
+                    {(Object.keys(menus) as MenuId[]).map((id) => (
+                      <li key={id}>
+                        <button type="button" onClick={() => setMobileSection(id)} className={`${mobileRow} ${isMenuActive(id) ? '!text-brand-primary' : ''}`}>
+                          {menus[id].label}
+                          <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                    {mainLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} onClick={() => setMobileOpen(false)} aria-current={pathname === link.href ? 'page' : undefined} className={`${mobileRow} ${pathname === link.href ? '!text-brand-primary' : ''}`}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
 
-              {/* Mobile Products Accordion */}
-              <div>
-                <button
-                  onClick={() => setMobileProductsExpanded(!mobileProductsExpanded)}
-                  aria-expanded={mobileProductsExpanded}
-                  className="w-full flex items-center justify-between rounded-lg px-4 py-3 min-h-[44px] text-brand-ink hover:bg-slate-50 font-medium"
-                >
-                  <span>Products</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${mobileProductsExpanded ? 'rotate-180 text-brand-primary' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                  {mobileProductsExpanded && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.15 }}
-                      className="pl-4 py-1 space-y-0.5 border-l-2 border-brand-primary/20 ml-4 mt-1 overflow-hidden"
-                    >
-                      {productServices.map((svc) => (
-                        <Link
-                          key={svc.id}
-                          onClick={() => setMobileOpen(false)}
-                          href={svc.href}
-                          className="block rounded-lg py-2.5 px-3 min-h-[44px] hover:bg-orange-50/50"
-                        >
-                          <strong className="block text-sm text-brand-ink font-semibold">{svc.title}</strong>
-                          <span className="text-xs text-brand-primary font-medium">{svc.specs}</span>
+                  <div className="flex-1 bg-[#F6F7F9]">
+                    <div className="container pb-8 pt-6">
+                      {utilityLinks.map((link) => (
+                        <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className={mobileSmallRow}>
+                          {link.label}
                         </Link>
                       ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center hover:bg-slate-50 text-brand-ink font-medium"
-                href="/solutions/home-owners"
-              >
-                Home Owners
-              </Link>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center hover:bg-slate-50 text-brand-ink font-medium"
-                href="/solutions/business-owners"
-              >
-                Business Owners
-              </Link>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center gap-2 text-brand-primary font-semibold hover:bg-orange-50/50"
-                href="/ai-portal"
-              >
-                <Bot className="h-4 w-4" /> AI Portal
-              </Link>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center hover:bg-slate-50 text-brand-ink"
-                href="/company"
-              >
-                Company
-              </Link>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center hover:bg-slate-50 text-brand-ink"
-                href="/resources/datasheets"
-              >
-                Downloads
-              </Link>
-
-              <Link
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 min-h-[44px] flex items-center justify-center bg-brand-primary text-white text-center font-semibold mt-2"
-                href="/contact"
-              >
-                Get a Quote
-              </Link>
-            </div>
+                      <a href={`tel:${contact.phoneRaw}`} className={mobileSmallRow}>
+                        Call us <span className="text-brand-slate">{contact.phone}</span>
+                      </a>
+                      <a href={`mailto:${contact.email}`} className={mobileSmallRow}>
+                        Email <span className="min-w-0 truncate text-brand-slate">{contact.email}</span>
+                      </a>
+                      <Link href="/contact" onClick={() => setMobileOpen(false)} className="soft-btn mt-5 w-full !min-h-[3.25rem] !text-base">
+                        Get a Quote
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.nav>
         )}
       </AnimatePresence>

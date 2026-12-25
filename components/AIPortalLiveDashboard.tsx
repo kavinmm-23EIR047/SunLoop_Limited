@@ -111,7 +111,7 @@ export function AIPortalLiveDashboard({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-medium text-emerald-400 sm:px-2.5 sm:text-xs">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-medium text-emerald-400 sm:px-2.5 sm:text-xs">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               Live Telemetry
             </span>
@@ -134,7 +134,7 @@ export function AIPortalLiveDashboard({
             <span className="min-w-0 flex-1 truncate text-[10px] font-semibold text-slate-300 sm:text-xs">
               Solar
             </span>
-            <div className="h-5 w-5 shrink-0 rounded-lg bg-[#E86526] flex items-center justify-center text-white shadow-sm shadow-orange-500/30 sm:h-7 sm:w-7">
+            <div className="h-5 w-5 shrink-0 rounded-lg bg-[#E86526] flex items-center justify-center text-white shadow-sm sm:h-7 sm:w-7">
               <Sun className="h-3.5 w-3.5 text-white" />
             </div>
           </div>
@@ -166,7 +166,7 @@ export function AIPortalLiveDashboard({
             <span className="min-w-0 flex-1 truncate text-[10px] font-semibold text-slate-300 sm:text-xs">
               Battery
             </span>
-            <div className="h-5 w-5 shrink-0 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm shadow-emerald-500/30 sm:h-7 sm:w-7">
+            <div className="h-5 w-5 shrink-0 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm sm:h-7 sm:w-7">
               <BatteryCharging className="h-3.5 w-3.5 text-white" />
             </div>
           </div>
@@ -196,7 +196,7 @@ export function AIPortalLiveDashboard({
             <span className="min-w-0 flex-1 truncate text-[10px] font-semibold text-slate-300 sm:text-xs">
               EV Charger
             </span>
-            <div className="h-5 w-5 shrink-0 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/30 sm:h-7 sm:w-7">
+            <div className="h-5 w-5 shrink-0 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm sm:h-7 sm:w-7">
               <Zap className="h-3.5 w-3.5 text-white" />
             </div>
           </div>

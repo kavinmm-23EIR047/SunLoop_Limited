@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -24,12 +26,12 @@ import { Reveal, Button } from '../../../components/UI';
 import { SolutionHero } from '../../../components/SolutionHero';
 
 const INSTALLATION_TYPES = [
-  { title: 'Schools', icon: School, img: '/images/india-installation-schools.jpg', fallback: '/images/commercial-industrial-solar-pv-system-solution.jpg' },
-  { title: 'Medical Facilities', icon: Hospital, img: '/images/india-installation-hospitals.jpg', fallback: '/images/ci-solar-energy-storage-solution.png' },
-  { title: 'Factories', icon: Factory, img: '/images/india-installation-factories.jpg', fallback: '/images/commercial-industrial-solar-pv-system-solution.jpg' },
-  { title: 'Transportation', icon: Bus, img: '/images/india-installation-transportation.jpg', fallback: '/images/ac-charging.png' },
-  { title: 'Malls', icon: ShoppingCart, img: '/images/india-installation-malls.jpg', fallback: '/images/commercial-solar-storage-ev-charging-solution.png' },
-  { title: 'Carports', icon: Car, img: '/images/india-installation-carports.jpg', fallback: '/images/ac-charging.png' },
+  { title: 'Schools', icon: School, img: IMAGES.indiaInstallationSchools, fallback: IMAGES.commercialIndustrialSolarPvSystemSolution },
+  { title: 'Medical Facilities', icon: Hospital, img: IMAGES.indiaInstallationHospitals, fallback: IMAGES.ciSolarEnergyStorageSolution },
+  { title: 'Factories', icon: Factory, img: IMAGES.indiaInstallationFactories, fallback: IMAGES.commercialIndustrialSolarPvSystemSolution },
+  { title: 'Transportation', icon: Bus, img: IMAGES.indiaInstallationTransportation, fallback: IMAGES.acCharging },
+  { title: 'Malls', icon: ShoppingCart, img: IMAGES.indiaInstallationMalls, fallback: IMAGES.commercialSolarStorageEvChargingSolution },
+  { title: 'Carports', icon: Car, img: IMAGES.indiaInstallationCarports, fallback: IMAGES.acCharging },
 ];
 
 export default function BusinessOwnersSolutionPage() {
@@ -46,18 +48,18 @@ export default function BusinessOwnersSolutionPage() {
   return (
     <main className="min-h-screen bg-white font-sans overflow-hidden">
       <SolutionHero
-        image="/images/india-solar-storage-ev-hero.webp"
+        image={IMAGES.indiaSolarStorageEvHero}
         imageAlt="Commercial solar, storage and EV charging solution"
         eyebrow="For Businesses"
-        title="Reduce operating costs & open a new revenue stream."
-        description="Sunloop's commercial ecosystem combines rooftop or ground-mounted solar, scalable ESS and DC fast EV charging."
+        title="Plan energy around your business."
+        description="Combine solar, battery storage and EV charging to suit your site, operating hours and energy use."
         icon={Building2}
         metric="Solar / ESS / DC fast charging"
       />
 
       {/* FEATURE CARDS */}
       <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <Reveal>
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold text-slate-900">Generate More, Store More, Earn More</h3>
@@ -70,7 +72,7 @@ export default function BusinessOwnersSolutionPage() {
                   <Building2 className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Utilize Your Rooftop</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   Make full use of your commercial roof area to produce clean energy for your enterprise.
                 </p>
               </div>
@@ -81,7 +83,7 @@ export default function BusinessOwnersSolutionPage() {
                   <TrendingUp className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Energize Your Earnings</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   ESS integration provides backup power during outages and improves energy resilience.
                 </p>
               </div>
@@ -92,7 +94,7 @@ export default function BusinessOwnersSolutionPage() {
                   <ShieldCheck className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Industry-leading Protection</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   System-level protection across the PV array and ESS helps keep people and property safe.
                 </p>
               </div>
@@ -103,7 +105,7 @@ export default function BusinessOwnersSolutionPage() {
                   <Medal className="h-8 w-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900">Excellent Quality &amp; Reliability</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-base text-slate-600 leading-relaxed">
                   Engineered for decades of continuous, high-yield clean energy output.
                 </p>
               </div>
@@ -114,14 +116,14 @@ export default function BusinessOwnersSolutionPage() {
       </section>
 
       {/* SYSTEM TOPOLOGY FLOW DIAGRAM */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
+      <section className="py-14 lg:py-20 bg-white">
+        <div className="container">
           <Reveal className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-12">
               System Topology
             </h2>
-            <img 
-              src="/images/flow_diagram_business.png" 
+            <SmartImage 
+              src={IMAGES.flowDiagramBusiness} 
               alt="System Flow Diagram" 
               className="max-w-5xl w-full mx-auto rounded-xl"
             />
@@ -130,8 +132,8 @@ export default function BusinessOwnersSolutionPage() {
       </section>
 
       {/* 2. "SMART." PRODUCT SHOWCASE */}
-      <section className="py-24 bg-[#FAFAF5]">
-        <div className="container mx-auto px-4 space-y-32">
+      <section className="py-16 lg:py-24 bg-[#FAFAF5]">
+        <div className="container space-y-16 lg:space-y-24">
           
           {/* Block 1: Solar Module */}
           <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
@@ -155,12 +157,10 @@ export default function BusinessOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-transparent rounded-[3rem] transform rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Solar power/30-500kW Hybrid Commercial Solar System Kits.png" 
+                <SmartImage 
+                  src={IMAGES.solarKit30500kWHybridCommercialSolarSystemKits} 
                   alt="Commercial Solar Array" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1588523326756-327c81a25db9?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -174,10 +174,10 @@ export default function BusinessOwnersSolutionPage() {
                   <span className="text-emerald-600">Smart</span> PV Controllers
                 </h2>
                 <h3 className="text-xl font-bold text-slate-700 mt-4">
-                  Your Magic PV Box
+                  How a hybrid inverter works
                 </h3>
                 <p className="text-slate-500 text-lg leading-relaxed max-w-lg mt-2">
-                  Protect your business and property with our heavy-duty commercial hybrid inverters, seamlessly managing peak loads and grid synchronization.
+                  A hybrid inverter manages power from solar panels, batteries and the grid. The right model depends on your site's loads and system design.
                 </p>
                 <div className="mt-8">
                   <Link href="/products/solar-power" className="inline-flex items-center gap-2 font-bold text-emerald-600 hover:text-slate-900 transition-colors">
@@ -188,12 +188,11 @@ export default function BusinessOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-bl from-emerald-100 to-transparent rounded-[3rem] transform -rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Energy Storage Cabinet.png" 
+                <SmartImage 
+                  src={IMAGES.energyStorageCabinet} 
                   alt="Commercial Inverter" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', '/images/india-hero-ess-banner.webp'); }}
+                  fallback={IMAGES.indiaHeroEssBanner}
                 />
               </Reveal>
             </div>
@@ -221,12 +220,10 @@ export default function BusinessOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-transparent rounded-[3rem] transform rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/Energy Storage Container.png" 
+                <SmartImage 
+                  src={IMAGES.energyStorageContainer} 
                   alt="Stacked Lithium Battery Storage" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=800'); }}
                 />
               </Reveal>
             </div>
@@ -254,12 +251,11 @@ export default function BusinessOwnersSolutionPage() {
             </div>
             <div className="w-full md:w-1/2">
               <Reveal className="relative">
-                <div className="absolute inset-0 bg-gradient-to-bl from-amber-100 to-transparent rounded-[3rem] transform -rotate-3 scale-105 -z-10" />
-                <img 
-                  src="/products/EV charger/DC EV Charger.png" 
+                <SmartImage 
+                  src={IMAGES.dCEVCharger} 
                   alt="Commercial EV Charging Station" 
                   className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl border border-white/50 bg-white p-4"
-                  onError={(e) => { (e.target as HTMLElement).setAttribute('src', '/images/ac-charging.png'); }}
+                  fallback={IMAGES.acCharging}
                 />
               </Reveal>
             </div>
@@ -269,8 +265,8 @@ export default function BusinessOwnersSolutionPage() {
       </section>
 
       {/* 3. INSTALLATION TYPES GALLERY */}
-      <section className="border-t border-slate-100 bg-white py-16 md:py-20">
-        <div className="container mx-auto space-y-8 px-4 md:space-y-10">
+      <section className="border-t border-slate-100 bg-white py-16 md:py-14 lg:py-20">
+        <div className="container space-y-8 md:space-y-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <Reveal className="max-w-3xl space-y-4">
               <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
@@ -297,20 +293,18 @@ export default function BusinessOwnersSolutionPage() {
             >
               {INSTALLATION_TYPES.map((type) => (
                 <article data-gallery-card key={type.title} className="group relative aspect-square w-[78vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md sm:w-[300px] lg:w-[calc((100%_-_4.5rem)_/_4)]">
-                  <img
+                  <SmartImage
                     src={type.img}
                     alt={`${type.title} clean energy installation example`}
-                    loading="lazy"
-                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = type.fallback; }}
+                    fallback={type.fallback}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 sm:bottom-5 sm:left-5">
                     <div className="rounded-lg border border-white/30 bg-white/20 p-2 backdrop-blur-md">
                       <type.icon className="h-5 w-5 text-white" aria-hidden="true" />
                     </div>
-                    <span className="font-bold tracking-wide text-white">{type.title}</span>
+                    <span className="font-bold text-white">{type.title}</span>
                   </div>
                 </article>
               ))}
@@ -328,12 +322,12 @@ export default function BusinessOwnersSolutionPage() {
       </section>
 
       {/* 4. AI PORTAL / MONITORING SECTION */}
-      <section className="py-24 bg-slate-900 text-white border-t border-slate-800">
-        <div className="container mx-auto px-4">
+      <section className="py-16 lg:py-24 bg-slate-900 text-white border-t border-slate-800">
+        <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="w-full lg:w-1/2 space-y-8">
               <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-emerald-400 uppercase tracking-widest border border-white/5">
+                <span className="inline-flex items-center gap-2 rounded-sm bg-white/10 px-4 py-1.5 text-xs font-bold text-emerald-400 border border-white/5">
                   <MonitorSmartphone className="h-4 w-4" /> SunLoop AI Portal
                 </span>
                 <h2 className="text-4xl md:text-5xl font-bold mt-6 leading-tight">
@@ -345,7 +339,7 @@ export default function BusinessOwnersSolutionPage() {
                 <div className="mt-10">
                   <Link
                     href="/ai-portal"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-8 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(16,185,129,0.3)] hover:bg-emerald-400 transition transform hover:-translate-y-0.5"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-emerald-500 px-8 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(16,185,129,0.3)] hover:bg-emerald-400 transition transform"
                   >
                     View B2B Dashboard
                   </Link>
@@ -357,11 +351,11 @@ export default function BusinessOwnersSolutionPage() {
               <Reveal>
                 <div className="relative">
                   <div className="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full" />
-                  <img 
-                    src="/images/sunloop-ai-app-dashboard.jpg" 
+                  <SmartImage 
+                    src={IMAGES.sunloopAiAppDashboard} 
                     alt="SunLoop AI Dashboard Mockup" 
                     className="relative z-10 w-full max-w-md rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-slate-700"
-                    onError={(e) => { (e.target as HTMLElement).setAttribute('src', '/images/india-hero-ai-banner.jpg'); }}
+                    fallback={IMAGES.indiaHeroAiBanner}
                   />
                 </div>
               </Reveal>
@@ -373,13 +367,13 @@ export default function BusinessOwnersSolutionPage() {
       {/* 5. CONTACT / CTA FOOTER */}
       <section className="relative py-32 bg-white overflow-hidden">
         <div className="absolute inset-0 bg-[#FAFAF5] opacity-50" />
-        <div className="container relative z-10 mx-auto px-4 max-w-4xl text-center">
+        <div className="container relative z-10 max-w-4xl text-center">
           <Reveal>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
-              Start a green zero-carbon business today.
+              Tell us about your site and energy plans.
             </h2>
             <p className="text-slate-500 text-lg mt-4 mb-12">
-              Our B2B engineering team is ready to design the perfect commercial energy system for your facility.
+              Share your location, power use and project goals. Our team can help you review the options.
             </p>
             
             <form
@@ -403,29 +397,29 @@ export default function BusinessOwnersSolutionPage() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase">Company Name *</label>
+                  <label className="text-xs font-bold text-slate-700">Company Name *</label>
                   <input name="company" required type="text" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="Acme Corp" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase">Your Position / Title</label>
+                  <label className="text-xs font-bold text-slate-700">Your Position / Title</label>
                   <input name="position" type="text" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="Facilities Manager" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase">Full Name *</label>
+                  <label className="text-xs font-bold text-slate-700">Full Name *</label>
                   <input name="fullName" required type="text" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase">Work Email *</label>
+                  <label className="text-xs font-bold text-slate-700">Work Email *</label>
                   <input name="email" required type="email" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="john@acmecorp.com" />
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase">Phone Number *</label>
+                  <label className="text-xs font-bold text-slate-700">Phone Number *</label>
                   <input name="phone" required type="tel" className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="+91 98765 43210" />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase">Your Message</label>
+                <label className="text-xs font-bold text-slate-700">Your Message</label>
                 <textarea name="message" rows={4} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="Tell us about your commercial property and energy needs..." />
               </div>
 

@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import Link from 'next/link';
 import { ArrowLeft, Download, Printer } from 'lucide-react';
 import type { DatasheetEntry } from '../data/allProducts';
@@ -48,7 +50,7 @@ export function ProductDatasheetView({ entry }: { entry: DatasheetEntry }) {
       <div className="datasheet-sheet mx-auto w-full max-w-[210mm] border border-[#dedbd7] bg-white px-5 py-6 shadow-sm sm:px-9 sm:py-8">
         <header className="flex flex-wrap items-start justify-between gap-5 border-b-2 border-brand-primary pb-5">
           <div className="min-w-0">
-            <img src="/images/logo.png" alt="Sunloop Energy" className="mb-2 h-10 w-auto object-contain" />
+            <SmartImage src={IMAGES.logo} alt="Sunloop Energy" className="mb-2 h-10 w-auto object-contain" sizes="160px" />
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-slate">Product technical datasheet</p>
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-1 text-xs sm:text-sm">
@@ -69,7 +71,7 @@ export function ProductDatasheetView({ entry }: { entry: DatasheetEntry }) {
 
         <section className="grid grid-cols-[112px_1fr] gap-4 border-b border-[#dedbd7] py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
           <div className="flex min-h-[130px] items-center justify-center bg-[#faf8f6] p-3 sm:min-h-[160px]">
-            <img src={entry.image} alt={entry.title} className="max-h-36 max-w-full object-contain sm:max-h-40" />
+            <SmartImage src={entry.image} alt={entry.title} className="max-h-36 max-w-full object-contain sm:max-h-40" />
           </div>
           <div className="self-center">
             <h2 className="datasheet-section-title">Product summary</h2>

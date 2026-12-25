@@ -21,7 +21,7 @@ import { Reveal } from './UI';
 export default function EnergyDashboard() {
   return (
     <section className="readable-ui w-full bg-[#FAFAF5] py-14 px-4 font-sans border-y border-black/5">
-      <div className="container mx-auto max-w-7xl space-y-8">
+      <div className="container space-y-8">
         <Reveal>
           {/* Dashboard Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4 border-b border-black/5 pb-4">
@@ -224,7 +224,7 @@ export default function EnergyDashboard() {
                     >
                       <div className="w-11 h-11 sm:w-14 sm:h-14 bg-white rounded-full flex flex-col items-center justify-center shadow-xs">
                         <span className="text-base sm:text-lg font-bold text-brand-ink leading-none">18</span>
-                        <span className="text-[9px] font-semibold text-brand-slate tracking-wide mt-0.5">Assets</span>
+                        <span className="text-[9px] font-semibold text-brand-slate mt-0.5">Assets</span>
                       </div>
                     </div>
                     

@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -11,22 +13,22 @@ const solarPVSolutions = [
   {
     number: '01',
     title: 'Residential Solar PV System Solution',
-    description: 'Transform your home with Sunloop’s residential PV system, which harnesses solar energy to provide clean, sustainable electricity.',
-    image: '/images/Residential Solar PV System Solution.png',
+    description: 'Rooftop solar can help a home use less grid electricity. System size depends on roof space, household use and local conditions.',
+    image: IMAGES.residentialSolarPVSystemSolution,
     imageAlt: 'Residential rooftop solar PV system',
   },
   {
     number: '02',
     title: 'Commercial & Industrial Solar PV System Solution',
-    description: 'The high-performance commercial PV system from Sunloop can lower energy costs and carbon emissions of your office building or commercial building.',
-    image: '/images/Commercial & Industrial Solar PV System Solution.jpg',
+    description: 'Solar for factories and commercial buildings, planned around roof area, site demand and the way the business operates.',
+    image: IMAGES.commercialIndustrialSolarPvSystemSolution,
     imageAlt: 'Commercial and industrial solar PV system',
   },
   {
     number: '03',
     title: 'Utility-Scale PV Power Plant Solutions',
-    description: 'Designed to adapt to diverse environments such as deserts, plateaus and coastal regions, our solutions enhance power generation efficiency while reducing O&M costs. With lower LCOE and advanced grid-forming capabilities, we support the stable operation of the next-generation power system.',
-    image: '/images/solar-hero-bg-realistic.png',
+    description: 'Ground-mounted solar plants for larger projects. Site conditions, grid requirements and maintenance needs shape the design.',
+    image: IMAGES.solarHeroBgRealistic,
     imageAlt: 'Utility-scale solar PV power plant',
   },
 ];
@@ -35,17 +37,17 @@ export default function SolarPVSolutionPage() {
   return (
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans">
       <SolutionHero
-        image="/images/solar-panels.png"
+        image={IMAGES.solarPanels}
         imageAlt="Solar PV System Solutions"
         eyebrow="01 / Generate"
         title="Solar PV System Solutions"
-        description="Clean, reliable solar power systems engineered for homes, businesses, industry and utility-scale generation."
+        description="Rooftop and ground-mounted solar systems for homes, businesses and larger projects."
         icon={Sun}
         metric="From 3 kW rooftop systems to multi-megawatt solar plants"
       />
 
       <section className="py-14 md:py-20 overflow-hidden">
-        <div className="container mx-auto max-w-5xl space-y-16 px-4">
+        <div className="container max-w-5xl space-y-16">
           {solarPVSolutions.map((solution, index) => (
             <div key={solution.number} className="grid items-center gap-8 border-b border-black/[0.07] pb-16 last:border-0 last:pb-0 md:grid-cols-2 md:gap-12">
               <motion.div
@@ -57,7 +59,7 @@ export default function SolarPVSolutionPage() {
               >
                 <span className="eyebrow inline-block">SOLUTION {solution.number}</span>
                 <h2 className="text-2xl font-bold leading-tight tracking-tight text-brand-ink md:text-3xl">{solution.title}</h2>
-                <p className="text-sm leading-relaxed text-brand-slate">{solution.description}</p>
+                <p className="text-base leading-relaxed text-brand-slate">{solution.description}</p>
                 <Link href="/contact" className="inline-flex items-center gap-1 pt-2 text-xs font-bold text-brand-primary hover:underline">
                   Discuss Your Project <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
@@ -71,8 +73,8 @@ export default function SolarPVSolutionPage() {
                 className={index % 2 === 1 ? 'md:order-2' : ''}
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-md">
-                  <img src={solution.image} alt={solution.imageAlt} className="h-full w-full object-cover" />
-                  <span className="absolute left-4 top-4 rounded-full bg-brand-ink px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  <SmartImage src={solution.image} alt={solution.imageAlt} className="h-full w-full object-cover" />
+                  <span className="absolute left-4 top-4 rounded-sm bg-brand-ink px-3 py-1 text-xs font-bold text-white shadow-sm">
                     SOLUTION {solution.number}
                   </span>
                 </div>

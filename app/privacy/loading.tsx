@@ -4,7 +4,7 @@ import { SkeletonBadge, SkeletonBox, SkeletonText } from '@/components/Skeleton'
 export default function PrivacyLoading() {
   return (
     <main className="min-h-screen bg-neutral-50 py-10 font-sans sm:py-14" aria-label="Loading privacy policy" aria-busy="true">
-      <div className="container mx-auto max-w-4xl space-y-6 px-4 sm:px-6">
+      <div className="container max-w-4xl space-y-6">
         <SkeletonButtonPlaceholder />
         <article className="space-y-7 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10">
           <header className="space-y-3 border-b border-neutral-200 pb-6">

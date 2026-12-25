@@ -43,7 +43,7 @@ export default function SolarStorageEVLoading() {
     <main className="min-h-screen overflow-hidden bg-[#FAFAF5] pb-16 font-sans" aria-label="Loading Solar, Storage and EV Solutions">
       <section className="relative h-[68vh] min-h-[28rem] max-h-[42rem] w-full overflow-hidden bg-neutral-100">
         <SkeletonBox className="absolute inset-0 h-full w-full rounded-none" />
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-4 py-8 sm:px-6 md:px-8 lg:px-10">
+        <div className="relative z-10 flex h-full w-full container items-center py-8">
           <div className="w-full max-w-3xl space-y-5">
             <SkeletonBox className="h-10 w-40 rounded-lg" />
             <div className="space-y-2">
@@ -55,7 +55,7 @@ export default function SolarStorageEVLoading() {
       </section>
 
       <section className="overflow-hidden py-14 md:py-20">
-        <div className="container mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
+        <div className="container space-y-14">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <SkeletonBox className="mx-auto h-4 w-44 rounded" />
             <SkeletonBox className="mx-auto h-8 w-10/12 rounded-md sm:h-9" />
@@ -70,7 +70,7 @@ export default function SolarStorageEVLoading() {
       </section>
 
       <section className="border-y border-neutral-200 bg-white py-14 md:py-20">
-        <div className="container mx-auto max-w-5xl space-y-10 px-4 sm:px-6">
+        <div className="container space-y-10">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <SkeletonBox className="mx-auto h-6 w-48 rounded-full" />
             <SkeletonBox className="mx-auto h-8 w-9/12 rounded-md sm:h-9" />

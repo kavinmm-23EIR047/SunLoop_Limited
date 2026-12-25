@@ -1,20 +1,10 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
-import {
-  ArrowUpRight,
-  Mail,
-  Phone,
-  ShieldCheck,
-  Globe,
-  Sparkles,
-  ArrowRight,
-  Clock,
-  Factory,
-  Building2,
-} from 'lucide-react';
-import { contact } from '../data/content';
+import { ArrowUpRight } from 'lucide-react';
+import { SmartImage } from '@/components/SmartImage';
+import { contact } from '@/data/content';
+import { IMAGES } from '@/data/images';
 
 function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -32,306 +22,171 @@ function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
 
 function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="footerIgGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f09433" />
-          <stop offset="0.25" stopColor="#e6683c" />
-          <stop offset="0.5" stopColor="#dc2743" />
-          <stop offset="0.75" stopColor="#cc2366" />
-          <stop offset="1" stopColor="#bc1888" />
-        </linearGradient>
-      </defs>
-      <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="url(#footerIgGrad)" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4.2" stroke="url(#footerIgGrad)" strokeWidth="2" />
-      <circle cx="17.3" cy="6.7" r="1.2" fill="url(#footerIgGrad)" />
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
+const linkGroups = [
+  {
+    title: 'Products',
+    links: [
+      { label: 'Solar power plants', href: '/products/solar-power' },
+      { label: 'Battery storage (ESS)', href: '/products/energy-storage' },
+      { label: 'EV fast chargers', href: '/products/ev-charging' },
+      { label: 'All products', href: '/products' },
+    ],
+  },
+  {
+    title: 'Solutions',
+    links: [
+      { label: 'Homeowners', href: '/solutions/home-owners' },
+      { label: 'Business owners', href: '/solutions/business-owners' },
+      { label: 'Solar and storage', href: '/solutions/solar-storage' },
+      { label: 'Solar water pumping', href: '/solutions/solar-water-pumping' },
+      { label: 'Smart microgrid', href: '/solutions/smart-microgrid' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Sunloop', href: '/company' },
+      { label: 'AI Portal', href: '/ai-portal' },
+      { label: 'Datasheets', href: '/resources/datasheets' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+];
+
+const locations = [
+  { title: 'Corporate office', address: contact.office.address, mapUrl: contact.office.mapUrl },
+  { title: 'Factory and works', address: contact.factory.address, mapUrl: contact.factory.mapUrl },
+];
+
+const socialLinks = [
+  { label: 'WhatsApp', href: contact.whatsappUrl, Icon: WhatsAppIcon },
+  { label: 'Instagram', href: contact.instagramUrl, Icon: InstagramIcon },
+];
+
+const heading = 'mb-4 text-base font-semibold text-white';
+const outlineButton =
+  'inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-sm border border-white/30 px-6 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10';
+
 export function Footer() {
   return (
-    <footer className="bg-[#FAFAFA] text-brand-ink pt-16 pb-8 border-t border-black/[0.06] font-sans">
-      
-      {/* TOP NEWSLETTER & ECOSYSTEM ACTION BANNER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-        <div className="rounded-3xl bg-white border border-black/[0.07] shadow-[0_10px_35px_rgba(0,0,0,0.03)] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-          
-          <div className="w-full lg:w-auto flex justify-center lg:justify-start shrink-0">
-            <img
-              src="/images/solar-card-illustration.png"
-              alt="Solar Energy Ecosystem"
-              className="h-28 sm:h-36 w-auto object-contain"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="w-full lg:max-w-xl space-y-2.5 text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E86526] uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full border border-orange-100">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Clean Energy &amp; AI Innovation
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
-              Join the Sunloop Energy Ecosystem
-            </h3>
-            <p className="text-sm text-brand-slate leading-relaxed">
-              Connect with our team on WhatsApp for product updates, clean-energy news and support.
-            </p>
-          </div>
-
-          <div className="w-full lg:w-auto shrink-0">
-            <a
-              href={`${contact.whatsappUrl}?text=${encodeURIComponent("Hi, I'd like to join the Sunloop Energy ecosystem.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#E86526] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#d45214] active:scale-[0.98]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Join on WhatsApp</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-          
-        </div>
-      </div>
-
-      {/* MAIN 4-COLUMN FOOTER NAVIGATION & DETAILS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-
-          {/* COLUMN 1: BRAND PROFILE & SOCIALS (col-span-4) */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block group" aria-label="Sunloop Energy Homepage">
-              <img
-                src="/images/logo.png"
-                alt="Sunloop Energy"
-                className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
-                loading="lazy"
-              />
-            </Link>
-
-            <p className="text-sm text-brand-slate font-normal leading-relaxed">
-              Engineering intelligent clean energy ecosystems — Solar Power Plants, Battery Energy Storage Systems (BESS) and EV Fast Chargers, connected through the Sunloop AI Portal.
-            </p>
-
-            <div className="space-y-2 pt-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-ink shadow-2xs">
-                <Globe className="h-4 w-4 text-[#E86526]" aria-hidden="true" />
-                <span>UN SDG 7 — Clean &amp; Affordable Energy</span>
-              </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-ink shadow-2xs block w-fit">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                <span>ISO 9001:2015 &amp; CE Certified</span>
-              </div>
-            </div>
-
-            {/* Social Media (WhatsApp and Instagram - Clean Icons, High Contrast) */}
-            <div className="pt-2">
-              <span className="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">
-                Connect With Us
-              </span>
-              <div className="flex flex-wrap items-center gap-3">
-                {/* WhatsApp Button */}
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat on WhatsApp"
-                  className="inline-flex min-h-[42px] items-center gap-2.5 px-4 py-2.5 rounded-xl border border-emerald-300/80 bg-emerald-50/80 text-emerald-950 hover:bg-emerald-100/90 hover:border-emerald-400 hover:shadow-xs transition-all duration-200 text-xs font-bold group"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0 transition-transform group-hover:scale-110" />
-                  <span className="font-bold text-emerald-950">WhatsApp</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-emerald-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-
-                {/* Instagram Button */}
-                <a
-                  href={contact.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Follow us on Instagram"
-                  className="inline-flex min-h-[42px] items-center gap-2.5 px-4 py-2.5 rounded-xl border border-pink-300/80 bg-pink-50/80 text-pink-950 hover:bg-pink-100/90 hover:border-pink-400 hover:shadow-xs transition-all duration-200 text-xs font-bold group"
-                >
-                  <InstagramIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
-                  <span className="font-bold text-pink-950">Instagram</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-pink-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* COLUMN 2: PRODUCTS & SOLUTIONS (col-span-2) */}
-          <div className="lg:col-span-2 space-y-5">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#E86526] block mb-3">
-                Products
-              </span>
-              <ul className="space-y-2 text-sm font-medium text-brand-slate">
-                <li><Link href="/products/solar-power" className="hover:text-[#E86526] transition">Solar Power Plants</Link></li>
-                <li><Link href="/products/energy-storage" className="hover:text-[#E86526] transition">Battery Storage (ESS)</Link></li>
-                <li><Link href="/products/ev-charging" className="hover:text-[#E86526] transition">EV Fast Chargers</Link></li>
-                <li><Link href="/resources/datasheets" className="hover:text-[#E86526] transition">Datasheet Center</Link></li>
-                <li><Link href="/products" className="text-[#E86526] font-bold hover:underline inline-flex items-center gap-1">All Products →</Link></li>
-              </ul>
-            </div>
-
-            <div className="pt-2 border-t border-black/[0.06]">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#E86526] block mb-3">
-                Solutions
-              </span>
-              <ul className="space-y-2 text-sm font-medium text-brand-slate">
-                <li><Link href="/solutions/home-owners" className="hover:text-[#E86526] transition">For Homeowners</Link></li>
-                <li><Link href="/solutions/business-owners" className="hover:text-[#E86526] transition">For Commercial &amp; Industrial</Link></li>
-                <li><Link href="/solutions/solar-storage" className="hover:text-[#E86526] transition">Solar &amp; ESS Integration</Link></li>
-                <li><Link href="/solutions/solar-water-pumping" className="hover:text-[#E86526] transition">Solar Water Pumping</Link></li>
-                <li><Link href="/ai-portal" className="hover:text-[#E86526] transition">Sunloop AI Portal</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          {/* COLUMN 3: OFFICE & FACTORY LOCATIONS (col-span-3) */}
-          <div className="lg:col-span-3 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E86526] block mb-1">
-              Our Locations
-            </span>
-
-            {/* Corporate Office */}
-            <div className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-2xs space-y-2 hover:border-[#E86526]/40 transition">
-              <div className="flex items-center gap-2 text-brand-ink font-bold text-xs">
-                <div className="grid h-6 w-6 place-items-center rounded-lg bg-orange-50 text-[#E86526]">
-                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
-                <span>Corporate Office</span>
-              </div>
-              <p className="text-xs text-brand-slate leading-relaxed font-normal">
-                {contact.office.address}
-              </p>
-              <a
-                href={contact.office.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#E86526] hover:underline pt-1"
-              >
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            {/* Factory Address */}
-            <div className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-2xs space-y-2 hover:border-[#E86526]/40 transition">
-              <div className="flex items-center gap-2 text-brand-ink font-bold text-xs">
-                <div className="grid h-6 w-6 place-items-center rounded-lg bg-orange-50 text-[#E86526]">
-                  <Factory className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
-                <span>Factory &amp; Works</span>
-              </div>
-              <p className="text-xs text-brand-slate leading-relaxed font-normal">
-                {contact.factory.address}
-              </p>
-              <a
-                href={contact.factory.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#E86526] hover:underline pt-1"
-              >
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* COLUMN 4: DIRECT CONTACT & INQUIRIES (col-span-3) */}
-          <div className="lg:col-span-3 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E86526] block mb-1">
-              Contact &amp; Support
-            </span>
-
-            <div className="space-y-3 text-sm font-medium text-brand-slate">
-              {/* Phone */}
-              <div className="flex items-start gap-3 rounded-2xl border border-black/[0.08] bg-white p-3.5 shadow-2xs">
-                <div className="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-[#E86526] shrink-0">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-bold text-brand-slate block uppercase tracking-wider">
-                    Direct Phone / WhatsApp
-                  </span>
-                  <a
-                    href={`tel:${contact.phoneRaw}`}
-                    className="text-sm font-extrabold text-brand-ink hover:text-[#E86526] transition font-mono tracking-tight block mt-0.5"
-                  >
-                    {contact.phone}
-                  </a>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-start gap-3 rounded-2xl border border-black/[0.08] bg-white p-3.5 shadow-2xs">
-                <div className="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-[#E86526] shrink-0">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-bold text-brand-slate block uppercase tracking-wider">
-                    Email Inquiries
-                  </span>
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="text-xs sm:text-sm font-bold text-brand-ink hover:text-[#E86526] transition block mt-0.5 break-all"
-                  >
-                    {contact.email}
-                  </a>
-                </div>
-              </div>
-
-              {/* Working Hours */}
-              <div className="flex items-center gap-2.5 px-2 py-0.5 text-xs text-brand-slate">
-                <Clock className="h-4 w-4 text-[#E86526] shrink-0" aria-hidden="true" />
-                <span>Mon – Sat: 9:00 AM – 7:00 PM IST</span>
-              </div>
-
-              {/* Direct Consultation Link */}
-              <div className="pt-1">
-                <Link
-                  href="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-ink px-4 py-3 text-xs font-bold text-white shadow-sm hover:bg-[#E86526] transition"
-                >
-                  <span>Request Engineering Consultation</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* BOTTOM LEGAL & COPYRIGHT BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-black/[0.06]">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand-slate font-medium">
+    <footer id="site-footer" className="bg-[#262626] font-sans text-white/70">
+      <div className="container">
+        {/* Brand and direct contact */}
+        <div className="grid gap-12 py-14 lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-20">
           <div>
-            © 2026 Sunloop Energy Limited. All rights reserved.
+            <Link href="/" className="inline-block" aria-label="Sunloop Energy home">
+              <SmartImage src={IMAGES.logoLight} alt="Sunloop Energy" sizes="200px" className="h-14 w-auto object-contain lg:h-16" />
+            </Link>
+            <p className="mt-6 max-w-md text-base leading-relaxed">
+              Solar power plants, battery energy storage and EV fast chargers, engineered in Tamil Nadu and connected through the Sunloop AI Portal.
+            </p>
+            <p className="mt-4 text-sm">ISO 9001:2015 and CE certified</p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
-            <Link href="/privacy" className="hover:text-[#E86526] transition font-medium">
-              Privacy Policy
-            </Link>
-            <span className="text-black/20">·</span>
-            <Link href="/terms" className="hover:text-[#E86526] transition font-medium">
-              Terms &amp; Conditions
-            </Link>
-            <span className="text-black/20">·</span>
-            <Link href="/resources/datasheets" className="hover:text-[#E86526] transition font-medium">
-              Datasheet Specs
-            </Link>
-            <span className="text-black/20">·</span>
-            <Link href="/contact" className="hover:text-[#E86526] transition font-medium">
-              Support
-            </Link>
+
+          <div className="lg:justify-self-end">
+            <p className="text-base">Talk to our engineering team</p>
+            <a
+              href={`tel:${contact.phoneRaw}`}
+              className="mt-1 block w-fit text-3xl font-semibold tracking-tight text-white hover:text-brand-primary sm:text-4xl lg:text-5xl"
+            >
+              {contact.phone}
+            </a>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-base">
+              <a href={`mailto:${contact.email}`} className="text-white">
+                <span className="link-line">{contact.email}</span>
+              </a>
+              <span>Mon to Sat, 9:00 AM – 7:00 PM IST</span>
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="soft-btn !min-h-[48px] !text-base">
+                Request a consultation
+              </Link>
+              <a
+                href={`${contact.whatsappUrl}?text=${encodeURIComponent("Hi, I'd like to discuss a project with Sunloop Energy.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={outlineButton}
+              >
+                <WhatsAppIcon /> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Site links and addresses */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 py-12 md:grid-cols-3 lg:py-16 xl:grid-cols-12 xl:gap-x-8">
+          {linkGroups.map((group) => (
+            <nav key={group.title} aria-label={group.title} className="xl:col-span-2">
+              <p className={heading}>{group.title}</p>
+              <ul className="space-y-1 text-base">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-block py-1 hover:text-white">
+                      <span className="link-line">{link.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="col-span-2 grid gap-8 sm:grid-cols-2 md:col-span-3 xl:col-span-6 xl:pl-8">
+            {locations.map((location) => (
+              <address key={location.title} className="text-base not-italic leading-relaxed">
+                <p className={heading}>{location.title}</p>
+                <p className="max-w-[16rem]">{location.address}</p>
+                <a
+                  href={location.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Get directions to the ${location.title.toLowerCase()}`}
+                  className="mt-3 inline-flex items-center gap-1.5 py-1 font-semibold text-white"
+                >
+                  <span className="link-line">Get directions</span>
+                  <ArrowUpRight className="h-4 w-4 text-brand-primary" aria-hidden="true" />
+                </a>
+              </address>
+            ))}
+          </div>
+        </div>
+
+        {/* Legal. The floating assistant hides while the footer is on screen, so no space is reserved for it. */}
+        <div className="flex flex-col gap-5 border-t border-white/15 py-6 text-sm lg:flex-row lg:items-center lg:justify-between lg:py-8">
+          <div className="flex flex-col gap-1">
+            <p>© 2026 Sunloop Energy Limited. All rights reserved.</p>
+            <p>
+              Website by{' '}
+              <a href="https://www.akwebflairtechnologies.in/" target="_blank" rel="noopener noreferrer" className="text-white">
+                <span className="link-line">AK Webflair Technologies</span>
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/privacy" className="py-1 hover:text-white">Privacy policy</Link>
+            <Link href="/terms" className="py-1 hover:text-white">Terms and conditions</Link>
+            <ul className="flex gap-2">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Sunloop Energy on ${label}`}
+                    className="flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 text-white transition-colors hover:border-white hover:bg-white/10"
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

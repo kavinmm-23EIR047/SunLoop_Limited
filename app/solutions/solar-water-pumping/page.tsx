@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -22,25 +24,25 @@ export default function SolarWaterPumpingPage() {
   return (
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans">
       <SolutionHero
-        image="/images/Solar AC Water Pumping Solution.png"
+        image={IMAGES.solarAcWaterPumpingSolution}
         imageAlt="Solar water pumping solution"
         eyebrow="Off-grid water solutions"
         title="Solar Water Pumping Solution"
-        description="Reliable solar-powered pumping for agriculture, livestock, drinking water and remote irrigation—without costly grid extensions or diesel operations."
+        description="Solar pumping for farms, livestock, irrigation and remote water supplies. The pump and system size depend on your water source and daily demand."
         icon={Droplets}
         metric="AC & DC pumps from 0.75 kW to 110 kW"
       />
 
       {/* SOLUTIONS CATALOG SECTION */}
       <section className="py-14 md:py-20">
-        <div className="container max-w-5xl mx-auto px-4 space-y-16">
+        <div className="container max-w-5xl space-y-16">
           <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="eyebrow inline-block">SUSTAINABLE WATER DISPATCH</span>
+            <span className="eyebrow inline-block">PUMPING WITH SOLAR POWER</span>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-ink">
               Solar Water Pumping Systems
             </h2>
             <p className="text-xs md:text-sm text-brand-slate font-normal">
-              Reliable, eco-friendly solar water lifting solutions engineered for high durability in off-grid agricultural and rural environments.
+              AC and DC pump options for farms and sites without dependable grid access.
             </p>
           </Reveal>
 
@@ -55,11 +57,11 @@ export default function SolarWaterPumpingPage() {
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800 shadow-2xs whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800 shadow-2xs whitespace-nowrap shrink-0">
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-600" />
                     AC Solar Pumping Series
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     0.75kW – 110kW Heavy Duty
                   </span>
@@ -70,26 +72,26 @@ export default function SolarWaterPumpingPage() {
                 </h3>
               </div>
 
-              <p className="text-xs sm:text-sm text-brand-slate leading-relaxed font-normal">
-                Sunloop Solar AC Pumping Systems are engineered for high-volume water lifting, deep-well pumping and large-scale agricultural irrigation. Smart variable frequency drives (VFDs) power three-phase AC pumps directly from solar PV modules, ensuring a consistent and reliable off-grid water supply for commercial farms and municipal water projects.
+              <p className="text-sm text-brand-slate leading-relaxed font-normal">
+                These systems use a variable frequency drive (VFD) to run three-phase AC pumps from solar panels. They can be used for deep wells, farm irrigation and other high-volume water needs.
               </p>
 
               {/* SPECS GRID */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Drive Control</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Drive Control</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Solar VFD MPPT Inverter</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Pump Type</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Pump Type</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">3-Phase Submersible &amp; Surface</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Hybrid Backup</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Hybrid Backup</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Solar + Grid / Generator Auto</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Primary Use</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Primary Use</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Farms, Canals &amp; Community Supply</strong>
                 </div>
               </div>
@@ -134,15 +136,13 @@ export default function SolarWaterPumpingPage() {
               className="relative"
             >
               <div className="group relative h-[340px] sm:h-[400px] w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center">
-                <img
-                  src="/images/solar-ac-water-pumping-solution.png"
+                <SmartImage
+                  src={IMAGES.solarAcWaterPumpingSolution}
                   alt="Solar AC Water Pumping Solution"
                   className="h-full w-full object-cover rounded-xl filter brightness-95 group-hover:scale-103 transition-transform duration-500"
-                  onError={(e) => {
-                    (e.target as HTMLElement).setAttribute('src', '/images/residential-energy.png');
-                  }}
+                  fallback={IMAGES.residentialEnergy}
                 />
-                <div className="absolute top-4 right-4 rounded-full bg-brand-ink px-3 py-1 text-xs font-bold text-white shadow-md">
+                <div className="absolute top-4 right-4 rounded-sm bg-brand-ink px-3 py-1 text-xs font-bold text-white shadow-md">
                   AC THREE PHASE DRIVE
                 </div>
               </div>
@@ -160,15 +160,13 @@ export default function SolarWaterPumpingPage() {
               className="relative order-2 md:order-1"
             >
               <div className="group relative h-[340px] sm:h-[400px] w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center">
-                <img
-                  src="/images/solar-dc-water-pumping-solution.png"
+                <SmartImage
+                  src={IMAGES.solarDcWaterPumpingSolution}
                   alt="Solar DC Water Pumping Solution"
                   className="h-full w-full object-cover rounded-xl filter brightness-95 group-hover:scale-103 transition-transform duration-500"
-                  onError={(e) => {
-                    (e.target as HTMLElement).setAttribute('src', '/images/commercial-energy.png');
-                  }}
+                  fallback={IMAGES.commercialEnergy}
                 />
-                <div className="absolute top-4 right-4 rounded-full bg-cyan-600 px-3 py-1 text-xs font-bold text-white shadow-md">
+                <div className="absolute top-4 right-4 rounded-sm bg-cyan-600 px-3 py-1 text-xs font-bold text-white shadow-md">
                   BLDC HIGH TORQUE
                 </div>
               </div>
@@ -184,11 +182,11 @@ export default function SolarWaterPumpingPage() {
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 shadow-2xs whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 shadow-2xs whitespace-nowrap shrink-0">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
                     DC Solar Pumping Series
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs whitespace-nowrap shrink-0">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     24V – 110V Compact DC
                   </span>
@@ -199,26 +197,26 @@ export default function SolarWaterPumpingPage() {
                 </h3>
               </div>
 
-              <p className="text-xs sm:text-sm text-brand-slate leading-relaxed font-normal">
-                Designed for small to medium-scale water-lifting needs, Sunloop Solar DC Pumping Systems use brushless permanent-magnet DC motors (BLDC) to deliver high torque with low energy losses. They are ideal for livestock watering, crop irrigation, household water supply, garden watering and small water filtration plants.
+              <p className="text-sm text-brand-slate leading-relaxed font-normal">
+                These systems use brushless DC motors for smaller water-lifting jobs, such as livestock watering, crop irrigation, household supply and gardens. Choose a pump based on the water source and the amount of water needed each day.
               </p>
 
               {/* SPECS GRID */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Motor Type</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Motor Type</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Brushless Permanent Magnet DC</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Voltage Range</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Voltage Range</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">24V / 48V / 72V / 110V DC</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Controller</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Controller</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Integrated Smart MPPT Driver</strong>
                 </div>
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 shadow-2xs">
-                  <span className="block text-xs font-semibold text-brand-slate uppercase">Primary Use</span>
+                  <span className="block text-xs font-semibold text-brand-slate">Primary Use</span>
                   <strong className="block text-xs font-semibold text-brand-ink mt-0.5">Livestock, Gardens &amp; Small Farms</strong>
                 </div>
               </div>

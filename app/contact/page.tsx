@@ -7,24 +7,24 @@ import { contact } from '../../data/content';
 
 const faqs = [
   {
-    q: 'What solar & energy storage systems do you engineer?',
-    a: 'We design and deploy turnkey Solar PV plants (3 kW to MW+ scale), LiFePO4 Lithium Battery ESS (5 kWh to 1000 kWh+) and AC/DC EV Fast Charging Hubs for homes, commercial complexes and industrial facilities.'
+    q: 'What kinds of projects do you work on?',
+    a: 'Sunloop works on rooftop and ground-mounted solar, battery storage and AC or DC EV charging for homes, businesses and larger sites. The right setup depends on the property and how it uses power.'
   },
   {
-    q: 'How does the AI Portal dashboard work?',
-    a: 'Our AI Portal provides 24/7 system monitoring, time-of-use tariff optimization, peak shaving, remote string diagnostics and intelligent EV load balancing through a unified web interface.'
+    q: 'Can I use the AI Energy Management Portal now?',
+    a: 'The portal is currently in preview, and its full cloud features are still in development. Contact us to discuss what monitoring options are available for your project.'
   },
   {
-    q: 'What is the typical ROI payback period for commercial solar & ESS?',
-    a: 'Commercial and industrial solar PV combined with peak-shaving ESS typically achieves full payback within 3 to 4 years through utility bill reductions and accelerated tax depreciation benefits.'
+    q: 'How long does it take for a solar project to pay back?',
+    a: 'There is no single payback period. It depends on your electricity use, tariff, site conditions, system cost and whether you include battery storage. A project estimate needs those details.'
   },
   {
-    q: 'Are your EV charging stations compatible with all EV models?',
-    a: 'Yes. Our AC wallbox and DC fast chargers support standard Type 2 and CCS2 connectors, along with OCPP 1.6/2.0 billing protocols. They are compatible with electric cars, buses and commercial fleet vehicles.'
+    q: 'Will your EV chargers work with my vehicle?',
+    a: 'Charger models use different connectors and power ratings. Tell us your vehicle model and where you plan to install the charger, and we can help check the right option.'
   },
   {
-    q: 'How can I request a site audit or a commercial quote?',
-    a: 'You can submit the inquiry form on this page or email us at info@sunloopenergy.com. Our engineering team will prepare a detailed solar yield and tariff savings report within 24 hours.'
+    q: 'How do I request a site visit or quote?',
+    a: 'Use the form on this page or email info@sunloopenergy.com. Include your location, site type and what you need the system to do so the team can follow up with relevant questions.'
   }
 ];
 
@@ -96,21 +96,21 @@ export default function Contact() {
     <main className="font-sans bg-[#F8FAFC]">
       {/* HERO SECTION */}
       <section className="pb-16 pt-16 md:pt-20 border-b border-black/[0.06] bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container ">
           <Reveal className="space-y-3">
-            <span className="eyebrow">Let's build what's next</span>
+            <span className="eyebrow">Tell us about your project</span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-brand-ink tracking-tight leading-[1.1]">
-              Start your energy <span className="text-brand-primary">journey.</span>
+              What do you need <span className="text-brand-primary">power for?</span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-brand-slate font-normal">
-              Tell us what you're working toward. Our engineering team will analyze your requirements and recommend the optimal solution.
+              Share a little about your site and what you have in mind. The Sunloop team will get in touch to discuss the next steps.
             </p>
           </Reveal>
         </div>
       </section>
 
       {/* FORM & HQ CARDS */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 py-16 md:grid-cols-[1.15fr_.85fr] md:py-24">
+      <section className="container grid gap-10 py-16 md:grid-cols-[1.15fr_.85fr] md:py-24">
         <Reveal className="panel p-8 md:p-10 bg-white shadow-sm rounded-3xl border border-black/[0.08]">
           {sent ? (
             <div className="flex min-h-[400px] flex-col items-center justify-center text-center space-y-5">
@@ -121,7 +121,7 @@ export default function Contact() {
                 <h2 className="text-2xl sm:text-3xl font-bold text-brand-ink tracking-tight">
                   Enquiry Ready!
                 </h2>
-                <p className="text-sm text-brand-slate font-normal leading-relaxed">
+                <p className="text-base text-brand-slate font-normal leading-relaxed">
                   We are redirecting you to WhatsApp with your enquiry details. If WhatsApp did not open automatically, click the button below:
                 </p>
               </div>
@@ -363,10 +363,10 @@ export default function Contact() {
           <Reveal className="text-center space-y-3">
             <span className="eyebrow justify-center">Got Questions?</span>
             <h2 className="text-3xl md:text-4xl font-bold text-brand-ink tracking-tight">
-              Frequently Asked Questions
+              Questions before you get in touch?
             </h2>
-            <p className="text-sm text-brand-slate font-normal max-w-xl mx-auto leading-relaxed">
-              Everything you need to know about our solar PV systems, battery storage and AI telemetry platform.
+            <p className="text-base text-brand-slate font-normal max-w-xl mx-auto leading-relaxed">
+              Here are a few things people ask about solar, battery storage, EV charging and the portal.
             </p>
           </Reveal>
 

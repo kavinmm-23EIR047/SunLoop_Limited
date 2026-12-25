@@ -1,3 +1,4 @@
+import { IMAGES } from '@/data/images';
 import type { ProductDatasheet, SpecRow } from './productTypes';
 
 export interface SolarProductVariant {
@@ -41,7 +42,7 @@ export const solarProducts: SolarProductVariant[] = [
       { label: 'Battery Control', value: 'Smart BMS Charge/Discharge Scheduling' },
       { label: 'Application', value: 'Homes, Villas & Residential Communities' },
     ],
-    desc: 'SolarLoop Hybrid Residential systems operate seamlessly in On-Grid or Off-Grid conditions with advanced BMS technology for charge/discharge scheduling and daily power management.',
+    desc: 'SolarLoop Hybrid systems can work with the grid or in off-grid mode. Battery management controls how the system charges and discharges.',
     warranties: [
       '30 Years Product Warranty for PV Module',
       '15 Years Product Warranty for Mounting System',
@@ -53,15 +54,15 @@ export const solarProducts: SolarProductVariant[] = [
       'Real-Time Home Energy Generation & Consumption Dispatch',
       'All-in-One Pre-Engineered Kit for Fast Installation',
     ],
-    image: '/products/Solar power/3-50kW Hybrid Residential Solar System Kits.png',
-    fallbackImage: '/images/residential-energy.png',
+    image: IMAGES.solarKit350kWHybridResidentialSolarSystemKits,
+    fallbackImage: IMAGES.residentialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-RH-3-30',
       series: 'SolarLoop Hybrid Series',
       category: 'solar',
       revision: 'Rev 1.0',
       issueDate: 'August 2026',
-      overview: 'SolarLoop Hybrid is a residential solar-plus-storage kit supporting seamless on-grid and off-grid operation with smart BMS scheduling.',
+      overview: 'SolarLoop Hybrid combines rooftop solar and battery storage for homes. It can operate on-grid or off-grid, depending on the system configuration.',
       electrical: [
         { label: 'Capacity Range', value: '3 kW – 30 kW AC output' },
         { label: 'PV Module Type', value: 'Monocrystalline PERC/TOPCon' },
@@ -112,15 +113,15 @@ export const solarProducts: SolarProductVariant[] = [
       'Low Maintenance & High-Durability Roof Mounts',
       'Smart App Real-Time Solar Yield Tracking',
     ],
-    image: '/products/Solar power/3-50kW On Grid Residential Solar System Kits.png',
-    fallbackImage: '/images/residential-energy.png',
+    image: IMAGES.solarKit350kWOnGridResidentialSolarSystemKits,
+    fallbackImage: IMAGES.residentialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-RO-3-30',
       series: 'SolarLoop On-Grid Series',
       category: 'solar',
       revision: 'Rev 1.0',
       issueDate: 'August 2026',
-      overview: 'SolarLoop On-Grid is a utility-tied residential PV system optimized for net metering and maximum ROI on electricity savings.',
+      overview: 'SolarLoop On-Grid connects a residential solar system to the utility grid. Net metering availability depends on local rules and the project.',
       electrical: [
         { label: 'Capacity Range', value: '3 kW – 30 kW AC' },
         { label: 'Module Efficiency', value: '≥ 21.5%' },
@@ -156,7 +157,7 @@ export const solarProducts: SolarProductVariant[] = [
       { label: 'Emissions', value: 'Zero Emissions & Silent Operation' },
       { label: 'Package', value: 'All-in-One Quick Install Package' },
     ],
-    desc: 'Total electrical independence with SolarLoop Off-Grid pre-engineered solar power systems — zero emissions, silent operation, rapid installation.',
+    desc: 'SolarLoop Off-Grid systems are for homes and sites without a dependable grid connection. Battery capacity is sized to the expected loads.',
     warranties: [
       '30 Years Product Warranty for PV Module',
       '15 Years Product Warranty for Mounting System',
@@ -168,15 +169,15 @@ export const solarProducts: SolarProductVariant[] = [
       'Pre-Engineered All-in-One Packaging for Rapid On-Site Setup',
       'Heavy-Duty Weather-Resistant Battery & Inverter Cabinet',
     ],
-    image: '/products/Solar power/3-50kW Off Grid Residential Solar System Kits.png',
-    fallbackImage: '/images/residential-energy.png',
+    image: IMAGES.solarKit350kWOffGridResidentialSolarSystemKits,
+    fallbackImage: IMAGES.residentialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-RF-3-30',
       series: 'SolarLoop Off-Grid Series',
       category: 'solar',
       revision: 'Rev 1.0',
       issueDate: 'August 2026',
-      overview: 'SolarLoop Off-Grid delivers complete energy autonomy for remote homes and areas without reliable grid access.',
+      overview: 'SolarLoop Off-Grid combines solar panels and battery storage for homes and sites without a dependable grid connection.',
       electrical: [
         { label: 'Capacity Range', value: '3 kW – 30 kW AC' },
         { label: 'Battery Bank', value: 'LiFePO4 — sized per load audit' },
@@ -222,8 +223,8 @@ export const solarProducts: SolarProductVariant[] = [
       'Zero Carbon Emissions & Quiet Indoor/Outdoor Cabinetry',
       'Scalable Parallel Expansion up to Utility-Scale Megawatt Capacity',
     ],
-    image: '/products/Solar power/30-500kW Hybrid Commercial Solar System Kits.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.solarKit30500kWHybridCommercialSolarSystemKits,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-CH-5-500',
       series: 'SolarLoop Hybrid Series',
@@ -276,8 +277,8 @@ export const solarProducts: SolarProductVariant[] = [
       'High-Yield Industrial Inverters with Multi-MPPT Tracking',
       'Accelerated Tax Depreciation & Corporate ESG Carbon Compliance',
     ],
-    image: '/products/Solar power/50-1000kW On Grid Commercial Solar System Kits.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.solarKit501000kWOnGridCommercialSolarSystemKits,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-CO-5-500',
       series: 'SolarLoop On-Grid Series',
@@ -328,8 +329,8 @@ export const solarProducts: SolarProductVariant[] = [
       'Autonomous Remote Station Monitoring & Telemetry',
       'Ideal for Mining, Agricultural, Resort & Remote Industrial Sites',
     ],
-    image: '/products/Solar power/30-500kW Off Grid Commercial Solar System Kits.png',
-    fallbackImage: '/images/commercial-energy.png',
+    image: IMAGES.solarKit30500kWOffGridCommercialSolarSystemKits,
+    fallbackImage: IMAGES.commercialEnergy,
     datasheet: {
       modelNumber: 'SL-PV-CF-5-500',
       series: 'SolarLoop Off-Grid Series',

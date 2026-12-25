@@ -34,10 +34,10 @@
 	--space-2xl: 3rem;
 	--space-3xl: 4rem;
 
-	--radius-sm: 6px;
-	--radius-md: 10px;
-	--radius-lg: 16px;
-	--radius-xl: 24px;
+	--radius-sm: 2px;
+	--radius-md: 2px;
+	--radius-lg: 3px;
+	--radius-xl: 3px;
 	--radius-full: 9999px;
 
 	--shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -55,6 +55,7 @@
 html {
 	font-size: 16px;
 	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
 	box-sizing: border-box;
 	overflow-x: clip;
 	width: 100%;
@@ -88,7 +89,7 @@ button,
 input,
 select,
 textarea {
-	font-family: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-family: var(--font-sans), 'Segoe UI', Arial, sans-serif;
 }
 
 body {
@@ -121,27 +122,24 @@ nav, nav a, header a, button, .btn, .eyebrow, [role="menuitem"], .cta-text {
 h1, h2, h3, h4, h5, h6 {
 	color: inherit;
 	line-height: 1.2;
-	font-family: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-family: var(--font-sans), 'Segoe UI', Arial, sans-serif;
 }
 
 h1 {
-	font-weight: 300 !important;
-	letter-spacing: -0.035em;
+	font-weight: 600 !important;
+	letter-spacing: -0.03em;
+	line-height: 1.06;
+	text-wrap: balance;
 }
 h2 {
-	font-weight: 300 !important;
-	letter-spacing: -0.025em;
-}
-
-.home-hero-title {
-	font-weight: 800 !important;
-}
-
-.solution-hero-title {
-	font-weight: 700 !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.022em;
+	line-height: 1.14;
+	text-wrap: balance;
 }
 h3 {
-	font-weight: 500;
+	font-weight: 600;
+	letter-spacing: -0.01em;
 }
 h4 {
 	font-weight: 500;
@@ -151,12 +149,9 @@ h5, h6 {
 }
 
 p {
-	font-family: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-family: var(--font-sans), 'Segoe UI', Arial, sans-serif;
 	font-weight: 400;
-	margin: 0 0 1rem;
-}
-p:last-child {
-	margin-bottom: 0;
+	margin: 0;
 }
 
 /* ─── Modern Focus Ring ─── */
@@ -174,25 +169,34 @@ a {
 }
 
 /* ─── Grid & Layout Utilities ─── */
-.container {
+/* Default page width. Skipped when the element sets its own max-w-* so narrower, inset sections work. */
+.container:not([class*="max-w-"]),
+.container-wide:not([class*="max-w-"]) {
+	max-width: 85rem;
+}
+
+.container,
+.container-wide {
 	width: 100%;
 	margin-left: auto;
 	margin-right: auto;
-	padding-left: 1rem;
-	padding-right: 1rem;
+	padding-left: 1.25rem;
+	padding-right: 1.25rem;
 }
 
 @media (min-width: 640px) {
-	.container {
-		padding-left: 1.5rem;
-		padding-right: 1.5rem;
+	.container,
+	.container-wide {
+		padding-left: 2rem;
+		padding-right: 2rem;
 	}
 }
 
 @media (min-width: 1024px) {
-	.container {
-		padding-left: 2rem;
-		padding-right: 2rem;
+	.container,
+	.container-wide {
+		padding-left: 3rem;
+		padding-right: 3rem;
 	}
 }
 
@@ -229,10 +233,8 @@ a {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-size: 0.9375rem;
+	font-weight: 600;
 	color: var(--color-primary);
 	line-height: 1.4;
 }
@@ -272,22 +274,6 @@ a {
 	border-color: var(--color-border-hover);
 }
 
-/* Consistent warm card surfaces for light-themed cards only (never dark containers or opacity utility classes) */
-main div[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]),
-main article[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]),
-main a[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]) {
-	background-image: linear-gradient(145deg, #ffffff 0%, #fffaf6 100%);
-	border-color: rgba(232, 101, 38, 0.14);
-	box-shadow: 0 8px 24px -20px rgba(26, 26, 26, 0.34);
-}
-
-main div[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]):hover,
-main article[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]):hover,
-main a[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([class*="dark"]):not([class*="bg-slate"]):not([class*="bg-black"]):not([class*="bg-[#"]):hover {
-	border-color: rgba(232, 101, 38, 0.38);
-	box-shadow: 0 14px 30px -22px rgba(232, 101, 38, 0.42);
-}
-
 /* ─── Button System ─── */
 .soft-btn {
 	display: inline-flex;
@@ -298,7 +284,7 @@ main a[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([
 	padding: 12px 24px;
 	min-height: 44px;
 	font-weight: 600;
-	font-family: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-family: var(--font-sans), 'Segoe UI', Arial, sans-serif;
 	font-size: 0.875rem;
 	line-height: 1.25;
 	letter-spacing: 0.01em;
@@ -318,7 +304,7 @@ main a[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([
 
 .soft-btn:hover {
 	background-color: #D45214;
-	box-shadow: 0 4px 6px -1px rgba(232, 101, 38, 0.25);
+	box-shadow: none;
 }
 
 .soft-btn:active {
@@ -559,24 +545,153 @@ main a[class~="bg-white"][class*="rounded-"][class*="border"][class*="p-"]:not([
 	.skeleton-neutral { animation: none; }
 }
 
-@keyframes stats-border-pulse {
-	0%, 100% {
-		border-color: rgba(232, 101, 38, 0.3);
-		box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07), 0 0 0 0 rgba(232, 101, 38, 0.04);
-	}
-	50% {
-		border-color: rgba(232, 101, 38, 0.75);
-		box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07), 0 0 12px 1px rgba(232, 101, 38, 0.16);
-	}
+/* ─── Shared interactions ─── */
+/* Text link: the underline draws in from the left on hover. */
+.link-line {
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+	transition: background-size 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.stats-border-pulse {
-	animation: stats-border-pulse 3s ease-in-out infinite;
+a:hover .link-line,
+a:focus-visible .link-line,
+.group:hover .link-line {
+	background-size: 100% 1px;
+}
+
+/* Hero selector: fills over the time each slide is on screen. */
+@keyframes hero-progress {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+.hero-progress {
+	transform-origin: left;
+	animation: hero-progress linear forwards;
+}
+
+/* ─── Staged energy journey (home page) ───
+   Phones: each stage switches on as it scrolls into view.
+   Desktop: all four share a row, so --wait staggers them left to right. */
+.journey-stage {
+	--wait: 0s;
+}
+
+.journey-node {
+	border-color: var(--color-border);
+	background: #ffffff;
+	color: var(--color-slate);
+	transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+	transition-delay: var(--wait);
+}
+
+.journey-node::after {
+	content: '';
+	position: absolute;
+	inset: -3px;
+	border-radius: 9999px;
+	border: 2px solid var(--color-primary);
+	opacity: 0;
+}
+
+.journey-body {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: calc(var(--wait) + 120ms);
+}
+
+.journey-fill {
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform 600ms cubic-bezier(0.45, 0, 0.55, 1);
+	transition-delay: calc(var(--wait) + 200ms);
+}
+
+.journey-stage[data-on='true'] .journey-node {
+	border-color: var(--color-primary);
+	background: var(--color-primary);
+	color: #ffffff;
+}
+
+.journey-stage[data-on='true'] .journey-node::after {
+	animation: journey-ring 900ms ease-out var(--wait) 1;
+}
+
+.journey-stage[data-on='true'] .journey-body {
+	opacity: 1;
+	transform: none;
+}
+
+.journey-stage[data-on='true'] .journey-fill {
+	transform: none;
+}
+
+/* Small light that keeps travelling along the finished line on desktop. */
+.journey-current {
+	display: none;
+}
+
+@keyframes journey-ring {
+	from { opacity: 0.8; transform: scale(1); }
+	to { opacity: 0; transform: scale(1.75); }
+}
+
+@keyframes journey-current {
+	0% { left: 0; opacity: 0; }
+	4% { opacity: 1; }
+	29% { opacity: 1; }
+	33%, 100% { left: calc(100% - 9px); opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+	.journey-stage {
+		--wait: calc(var(--stage) * 750ms);
+	}
+
+	.journey-fill {
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+
+	.journey-current {
+		display: block;
+		position: absolute;
+		top: -3px;
+		left: 0;
+		width: 9px;
+		height: 9px;
+		border-radius: 9999px;
+		background: #ffffff;
+		border: 2px solid var(--color-primary);
+		opacity: 0;
+	}
+
+	.journey-stage[data-on='true'] .journey-current {
+		animation: journey-current 6s linear calc(3.4s + var(--stage) * 2s) infinite;
+	}
+
+	.journey[data-visible='false'] .journey-current {
+		animation-play-state: paused;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.stats-border-pulse {
-		animation: none;
-		border-color: rgba(232, 101, 38, 0.55);
+	.journey-node,
+	.journey-body,
+	.journey-fill {
+		transition: none;
 	}
+
+	.journey-stage[data-on='true'] .journey-node::after,
+	.journey-stage[data-on='true'] .journey-current {
+		animation: none;
+	}
+}
+
+.no-scrollbar {
+	scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
 }

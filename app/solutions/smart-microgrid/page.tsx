@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { BatteryCharging, Gauge, Sun, Wind } from 'lucide-react';
@@ -9,71 +11,71 @@ import { SolutionHero } from '../../../components/SolutionHero';
 const microgridComponents = [
   {
     title: 'High Efficiency Solar Module',
-    description: 'N-type HJT and TOPCon solar modules for commercial and industrial sites. They are selected for strong output, dependable low-light performance and straightforward installation.',
-    image: '/images/microgrid-solar-modules.png',
+    description: 'N-type HJT and TOPCon modules for commercial and industrial solar projects. The right panel depends on the site and system design.',
+    image: IMAGES.microgridSolarModules,
     imageAlt: 'High-efficiency solar modules at a microgrid site',
     icon: Sun,
   },
   {
     title: 'Modular Central PV Inverter',
-    description: 'The modular central inverter is designed for utility-scale PV plants, featuring an all-in-one design for rapid deployment and unified maintenance. Each module has a capacity of 1.1 MW and can be flexibly configured up to 8.8 MW, with an independent MPPT for every unit, greatly enhancing system design flexibility. This inverter redefines the concepts of both “string” and “central” inverters, representing a breakthrough innovation that will shape the future of energy and create more possibilities for diverse stakeholders.',
-    image: '/images/microgrid-central-inverter.png',
+    description: 'For utility-scale solar plants, this inverter uses 1.1 MW modules that can be combined into systems up to 8.8 MW. Each module has its own MPPT, which gives designers more flexibility when arranging the plant.',
+    image: IMAGES.microgridCentralInverter,
     imageAlt: 'Modular central PV inverter at a solar farm',
     icon: Gauge,
   },
   {
     title: 'Liquid Cooling Storage Battery Container',
-    description: 'SunEvo liquid-cooled container-type energy storage system is a large-capacity, high-power and intelligent integrated solution designed for modern power systems. With capacities of 6.25/5.015/3.727 MWh, it adopts advanced liquid-cooling technology to achieve efficient thermal management and superior durability. Its pre-assembled, integrated design greatly simplifies installation, while the external maintenance structure ensures convenient servicing. The system supports peak shaving, demand response, backup power supply and command response. Featuring six-layer safety protection, dual-layer thermal propagation control, triple-layer fire protection and dual-layer hierarchical explosion venting, it ensures comprehensive safety and stability. Equipped with an intelligent fire protection system and IP67-rated battery packs, it operates reliably even under extreme conditions and enables real-time monitoring and fault detection via a cloud platform. Safe, efficient and user-friendly, this series is widely used for centralized energy storage in large-scale photovoltaic and wind power plants, grid frequency and peak regulation, virtual power plants and renewable energy integration.',
-    image: '/images/microgrid-battery-container.png',
+    description: 'This liquid-cooled storage container is available in 6.25, 5.015 and 3.727 MWh configurations. It is designed for functions such as peak management, demand response and backup power. The system includes layered fire and thermal protection, IP67-rated battery packs and cloud monitoring.',
+    image: IMAGES.microgridBatteryContainer,
     imageAlt: 'Liquid-cooled battery storage container for a microgrid',
     icon: BatteryCharging,
   },
   {
     title: 'PCS + Transformer Container',
-    description: 'The string-type inverter and booster integrated unit is a next-generation, high-efficiency energy storage converter designed for overseas markets. Housed in a 20/40-ft standard container, it supports 6–35 kV customizable grid voltages with dual-grid redundancy and black start capability. Combining inverter and booster functions in a compact, modular design, it achieves up to 99% efficiency with 1500V wide DC voltage and multi-branch DC management to eliminate battery loop currents. The unit supports PQ, VSG and VF modes for grid-connected or islanded operation, featuring automatic peak shaving, fast <10ms response, L/HVRT and L/HFRT, soft start/stop and four-quadrant active/reactive power control. With IP65 protection, C4–C5 corrosion resistance and high-efficiency forced-air cooling, it operates reliably in harsh environments and simplifies maintenance. Compatible with high-voltage battery systems, it integrates charge/discharge management and grid support, making it ideal for large-scale PV/wind energy storage, grid frequency regulation, microgrids and virtual power plants.',
-    image: '/images/microgrid-pcs-transformer.png',
+    description: 'This container combines an inverter and booster for grid-connected or islanded storage projects. It supports 6–35 kV grid voltages, 1500 V DC, black start and response times under 10 ms. The unit is rated up to 99% efficiency, with IP65 protection and C4–C5 corrosion resistance.',
+    image: IMAGES.microgridPcsTransformer,
     imageAlt: 'PCS and transformer container for energy storage',
     icon: Gauge,
   },
   {
     title: 'Diesel Generator Set',
-    description: 'SunEvo large diesel generator sets integrate high power, reliability and flexible configuration, designed for critical loads, continuous power supply and backup applications. Covering a power range from several hundred kVA to megawatt-class output, the generators adopt advanced common rail injection systems, high-efficiency turbocharging combustion technology and strict quality control processes, delivering excellent fuel efficiency and environmental performance. Featuring a modular design and standardized interfaces, the units are equipped with leading-brand alternators and intelligent control systems, enabling quick installation, fast delivery and easy maintenance. With smart control, remote monitoring and multi-mode operation including grid-connected, off-grid and parallel running modes, these generator sets are ideal for industrial facilities, distributed power plants, microgrids, data centers, hospitals, mining sites and remote communities.',
-    image: '/images/microgrid-diesel-generator.png',
+    description: 'Generator sets range from several hundred kVA to megawatt-class output. They can be configured for backup or continuous power and can run grid-connected, off-grid or in parallel. Common-rail injection, turbocharging and remote monitoring are available features.',
+    image: IMAGES.microgridDieselGenerator,
     imageAlt: 'Diesel generator set for a microgrid',
     icon: Gauge,
   },
   {
     title: 'Onshore & Offshore Wind Turbine Generator',
-    description: 'SunEvo wind turbines integrate advanced design concepts, intelligent manufacturing technologies and high-efficiency components to meet power generation demands under various wind conditions, making them suitable for industrial parks, islands and remote areas. The turbines use direct-drive permanent magnet synchronous generator technology, combined with high-efficiency steel-hybrid towers and intelligent control systems, achieving low noise, low vibration and high reliability. In areas with abundant wind resources, SunEvo turbines deliver excellent generation performance and economic efficiency, adaptable to a wide range of wind speeds. Advanced direct-drive generators provide stable energy output, while intelligent controls monitor and optimize turbine operation in real time.',
-    image: '/images/microgrid-wind-turbine.png',
+    description: 'These turbines use direct-drive permanent-magnet generators and control systems that monitor operation. They may suit industrial sites, islands and remote areas where wind conditions support a project.',
+    image: IMAGES.microgridWindTurbine,
     imageAlt: 'Onshore wind turbine generator',
     icon: Wind,
   },
   {
     title: 'Full Power Wind Power Converter',
-    description: 'SunEvo full-power wind power converters adopt advanced power electronics technology and are specially designed for wind power systems, widely applicable to various wind farms and environmental conditions. The converters feature a modular design, supporting power ranges from 1.0 MW to 30.0 MW and compatible with multiple voltage levels such as 690V, 950V and 1140V, meeting both 50Hz and 60Hz frequency requirements. Their liquid-cooled and air-cooled technologies ensure stable operation under extreme temperatures, adapting to harsh environments such as high altitudes and cold regions. Advanced power electronics enable stable energy conversion, intelligent controls optimize turbine operation in real time and quality components ensure dependable performance.',
-    image: '/images/microgrid-wind-converter.png',
+    description: 'Modular wind power converters are available from 1 MW to 30 MW, with 690 V, 950 V and 1140 V options for 50 or 60 Hz systems. Air-cooled and liquid-cooled configurations are available for different operating conditions.',
+    image: IMAGES.microgridWindConverter,
     imageAlt: 'Full power wind turbine converter',
     icon: Wind,
   },
   {
     title: 'Customized PV Mounting Structure Solutions',
-    description: 'Tailored to various site conditions and construction requirements, our PV mounting systems offer flexible foundation options such as concrete bases, screw piles, direct-buried steel and floating platforms for water installations. Tracking systems can also be provided upon request. The main structure is made of high-strength, corrosion-resistant zinc-aluminum-magnesium alloy, ensuring excellent durability, deformation resistance and long-term reliability. With robust performance and an elegant, streamlined design, the system delivers both structural stability and visual harmony.',
-    image: '/images/microgrid-pv-mounting.png',
+    description: 'Mounting options include concrete bases, screw piles, direct-buried steel and floating platforms. Tracking systems are available on request. The main structure uses zinc-aluminum-magnesium alloy.',
+    image: IMAGES.microgridPvMounting,
     imageAlt: 'Customized solar PV mounting structure',
     icon: Sun,
   },
   {
     title: 'Energy Management System (EMS)',
-    description: 'The SunEvo Microgrid Energy Management System is an intelligent, integrated hardware and software platform designed for efficient operation and optimized control of microgrid systems. It collects real-time operational data and power consumption status from solar PV, wind power, diesel generators, gas gensets, energy storage systems, EV chargers and loads. Using data acquisition, safety protection, power forecasting, dynamic optimal dispatching and control execution, the system continuously monitors and analyzes the entire microgrid. It supports multiple energy sources, normal start/stop, power balancing, grid-connected/off-grid switching, black start and interaction with grid dispatch or virtual power plant platforms. Device control, peak shaving, valley filling, reverse power control, carbon emission optimization and maximum solar utilization reduce power costs and improve reliability.',
-    image: '/images/microgrid-ems.png',
+    description: 'The microgrid energy management system brings together data from solar, wind, generators, batteries, EV chargers and site loads. It supports power forecasting, balancing, grid-connected and off-grid operation, black start, peak shaving and coordination with grid or virtual power plant platforms.',
+    image: IMAGES.microgridEms,
     imageAlt: 'Microgrid energy management system control room',
     icon: Gauge,
   },
   {
     title: 'Cloud Platform',
-    description: 'The system supports comprehensive management of data acquisition, plant monitoring and operation and maintenance for photovoltaic, energy storage and other renewable power plants. Through a cloud-based big data analytics platform, it enables transparent management, automated O&M, intelligent diagnostics and data-driven decision-making across all plants. Designed to meet user needs throughout the entire lifecycle of renewable energy projects, it maximizes plant value and safeguards core assets.',
-    image: '/images/microgrid-cloud-platform.png',
+    description: 'The cloud platform collects operating data from solar, storage and other renewable energy plants. It gives teams a shared view of plant performance and supports monitoring, maintenance planning and fault review across sites.',
+    image: IMAGES.microgridCloudPlatform,
     imageAlt: 'Cloud platform for renewable energy plant monitoring',
     icon: Gauge,
   },
@@ -83,17 +85,17 @@ export default function SmartMicrogridPage() {
   return (
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans">
       <SolutionHero
-        image="/images/microgrid-hero.png"
+        image={IMAGES.microgridHero}
         imageAlt="Grid-scale microgrid solution"
         eyebrow="Utility & developer solutions"
         title="Grid-Scale Solar, ESS &amp; EV Microgrid Solutions"
-        description="Deploy dependable grid-connected or islanded microgrids that combine renewable generation, high-capacity storage, intelligent control and EV infrastructure."
+        description="Plan grid-connected or off-grid systems that bring together solar, wind, battery storage, generators and site loads."
         icon={Wind}
         metric="Modular systems from hundreds of kW to multi-megawatt scale"
       />
 
       <section className="py-14 md:py-20 overflow-hidden">
-        <div className="container mx-auto max-w-5xl px-4">
+        <div className="container max-w-5xl">
           <div className="grid items-center gap-9 md:grid-cols-2 md:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -102,13 +104,13 @@ export default function SmartMicrogridPage() {
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="space-y-4"
             >
-              <span className="eyebrow inline-block">INTEGRATED ENERGY ECOSYSTEM</span>
-              <h2 className="text-2xl font-bold tracking-tight text-brand-ink md:text-3xl">Wind + PV + ESS + DG Microgrid Solution</h2>
-              <p className="text-sm leading-relaxed text-brand-slate">This solution combines renewable power from wind and solar PV, conventional power from diesel and gas gensets and energy storage into a coordinated “source + storage + load” architecture. It enables both grid-connected collaboration and independent off-grid operation for enhanced reliability and flexibility.</p>
-              <p className="text-sm leading-relaxed text-brand-slate">The system supports seamless switching between grid-connected and off-grid modes, ensuring uninterrupted power during faults or outages. Its centralized controller and energy management system optimize generation, storage and load through intelligent dispatch, power smoothing, peak shaving and protection functions based on real-time data.</p>
+              <span className="eyebrow inline-block">HOW A MICROGRID WORKS</span>
+              <h2 className="text-2xl font-bold tracking-tight text-brand-ink md:text-3xl">Solar, wind, storage and backup power</h2>
+              <p className="text-base leading-relaxed text-brand-slate">A microgrid can combine solar and wind with batteries, diesel or gas generators, and the site's electrical loads. It can connect to the grid or operate independently, depending on the project design.</p>
+              <p className="text-base leading-relaxed text-brand-slate">A central controller coordinates generation and storage. The system can support power balancing, peak shaving and transitions between grid-connected and off-grid operation.</p>
               <div className="flex flex-wrap gap-2 pt-2">
-                <span className="rounded-full bg-brand-primary px-3 py-1.5 text-xs font-bold text-white">Off Grid</span>
-                <span className="rounded-full border border-brand-primary/25 bg-orange-50 px-3 py-1.5 text-xs font-bold text-brand-primary">On/Off Grid</span>
+                <span className="rounded-sm bg-brand-primary px-3 py-1.5 text-xs font-bold text-white">Off Grid</span>
+                <span className="rounded-sm border border-brand-primary/25 bg-orange-50 px-3 py-1.5 text-xs font-bold text-brand-primary">On/Off Grid</span>
               </div>
             </motion.div>
 
@@ -119,7 +121,7 @@ export default function SmartMicrogridPage() {
               transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-md">
-                <img src="/images/microgrid-hero.png" alt="Wind, solar, storage and generator microgrid" className="h-full w-full object-cover" />
+                <SmartImage src={IMAGES.microgridHero} alt="Wind, solar, storage and generator microgrid" className="h-full w-full object-cover" />
               </div>
             </motion.div>
           </div>
@@ -127,10 +129,10 @@ export default function SmartMicrogridPage() {
       </section>
 
       <section className="border-t border-black/[0.06] py-14 md:py-20 overflow-hidden">
-        <div className="container mx-auto max-w-5xl space-y-16 px-4">
+        <div className="container max-w-5xl space-y-16">
           <Reveal className="max-w-2xl space-y-3">
             <span className="eyebrow inline-block">SYSTEM COMPONENTS</span>
-            <h2 className="text-2xl font-bold tracking-tight text-brand-ink md:text-3xl">Built for stable, intelligent power</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-brand-ink md:text-3xl">Equipment used in a microgrid</h2>
           </Reveal>
           {microgridComponents.map((component, index) => {
             const Icon = component.icon;
@@ -145,7 +147,7 @@ export default function SmartMicrogridPage() {
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-brand-primary"><Icon className="h-5 w-5" /></span>
                   <h3 className="text-2xl font-bold leading-tight tracking-tight text-brand-ink md:text-3xl">{component.title}</h3>
-                  <p className="text-sm leading-relaxed text-brand-slate">{component.description}</p>
+                  <p className="text-base leading-relaxed text-brand-slate">{component.description}</p>
                 </motion.div>
 
                 <motion.div
@@ -156,7 +158,7 @@ export default function SmartMicrogridPage() {
                   className={index % 2 === 1 ? 'md:order-2' : ''}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-md">
-                    <img src={component.image} alt={component.imageAlt} className="h-full w-full object-cover" />
+                    <SmartImage src={component.image} alt={component.imageAlt} className="h-full w-full object-cover" />
                   </div>
                 </motion.div>
               </div>

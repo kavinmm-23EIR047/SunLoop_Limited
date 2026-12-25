@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -126,7 +128,7 @@ function WallMountSpecificationTable({ rows = wallMountSpecifications }: { rows?
         <tbody>
           {rows.map((row, index) => row.section ? (
             <tr key={row.section} className="bg-black/[0.045]">
-              <td colSpan={3} className="px-3 py-2 text-center text-xs font-bold uppercase tracking-wide text-brand-ink">{row.section}</td>
+              <td colSpan={3} className="px-3 py-2 text-center text-xs font-bold text-brand-ink">{row.section}</td>
             </tr>
           ) : (
             <tr key={row.no} className={index % 2 ? 'bg-white' : 'bg-[#FCFCFA]'}>
@@ -179,20 +181,20 @@ export default function EnergyStoragePage() {
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-brand-ink to-slate-900 pointer-events-none" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <Reveal className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <span className="inline-flex items-center rounded-sm bg-brand-primary px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap">
+              <span className="inline-flex items-center rounded-sm bg-brand-primary px-3 py-1.5 text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
                 WallLoop · StackLoop · CubeLoop Series
               </span>
-              <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight">
                 Energy Storage Systems (ESS)
               </h1>
-              <p className="hero-subtitle text-sm sm:text-base md:text-lg leading-relaxed font-normal text-white/85 max-w-2xl">
-                Advanced lithium-ion and LiFePO4 battery storage systems that ensure uninterrupted power, reduce peak-demand charges and increase energy independence.
+              <p className="hero-subtitle text-base md:text-lg leading-relaxed font-normal text-white/85 max-w-2xl">
+                Battery systems for backup power, storing solar energy and managing site demand. Available configurations range from home units to larger commercial systems.
               </p>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-brand-primary uppercase tracking-wide bg-white/95 inline-block px-3 py-1.5 rounded-sm shadow-xs whitespace-nowrap">
+                <p className="text-xs sm:text-sm font-bold text-brand-primary bg-white/95 inline-block px-3 py-1.5 rounded-sm shadow-xs whitespace-nowrap">
                   Capacity: 5 kWh – 500+ kWh (stackable)
                 </p>
               </div>
@@ -214,8 +216,8 @@ export default function EnergyStoragePage() {
             </Reveal>
 
             <div className="lg:col-span-5 flex items-center justify-center">
-              <img
-                src="/products/Energy Storage Cabinet.png"
+              <SmartImage
+                src={IMAGES.energyStorageCabinet}
                 alt="Sunloop Energy Storage Cabinet"
                 className="w-auto h-auto max-h-[440px] sm:max-h-[500px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
               />
@@ -226,7 +228,7 @@ export default function EnergyStoragePage() {
 
       {/* ESS SYSTEM TYPES TABLE */}
       <section className="py-12 bg-[#FAFAF5] border-b border-black/5">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="container space-y-6">
           <h2 className="text-2xl font-bold text-brand-ink">Energy Storage System Configurations</h2>
           <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white shadow-xs">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -257,7 +259,7 @@ export default function EnergyStoragePage() {
 
       {/* CATALOG SECTION WITH GROUPED CATEGORIES */}
       <section className="py-14 md:py-20 bg-white">
-        <div ref={catalogRef} className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+        <div ref={catalogRef} className="container space-y-24">
           
           {/* RESIDENTIAL ESS GROUP */}
           <div className="space-y-12">
@@ -292,7 +294,7 @@ export default function EnergyStoragePage() {
                       <div className="pt-2">
                         <button
                           onClick={() => setActiveModal(prod)}
-                          className="inline-flex items-center justify-center rounded-full border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
+                          className="inline-flex items-center justify-center rounded-sm border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
                         >
                           View Full Specifications
                         </button>
@@ -302,13 +304,11 @@ export default function EnergyStoragePage() {
                     <div
                       className={`ess-product-image aspect-[4/3] flex items-center justify-center ${isEven ? 'order-2' : 'order-2 md:order-1'}`}
                     >
-                      <img
+                      <SmartImage
                         src={prod.image}
                         alt={prod.title}
                         className="h-full w-full object-contain drop-shadow-[0_16px_22px_rgba(71,85,105,0.28)] transition-transform duration-500 hover:scale-105"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = prod.fallbackImage;
-                        }}
+                        fallback={prod.fallbackImage}
                       />
                     </div>
                   </div>
@@ -350,7 +350,7 @@ export default function EnergyStoragePage() {
                       <div className="pt-2">
                         <button
                           onClick={() => setActiveModal(prod)}
-                          className="inline-flex items-center justify-center rounded-full border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
+                          className="inline-flex items-center justify-center rounded-sm border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
                         >
                           View Full Specifications
                         </button>
@@ -360,13 +360,11 @@ export default function EnergyStoragePage() {
                     <div
                       className={`ess-product-image aspect-[4/3] flex items-center justify-center ${isEven ? 'order-2' : 'order-2 md:order-1'}`}
                     >
-                      <img
+                      <SmartImage
                         src={prod.image}
                         alt={prod.title}
                         className="h-full w-full object-contain drop-shadow-[0_16px_22px_rgba(71,85,105,0.28)] transition-transform duration-500 hover:scale-105"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = prod.fallbackImage;
-                        }}
+                        fallback={prod.fallbackImage}
                       />
                     </div>
                   </div>
@@ -389,7 +387,7 @@ export default function EnergyStoragePage() {
             >
               <div className="flex items-center justify-between border-b border-black/10 pb-3">
                 <div>
-                  <span className="text-xs font-semibold text-brand-primary uppercase">{activeModal.categoryLabel} · {activeModal.series}</span>
+                  <span className="text-xs font-semibold text-brand-primary">{activeModal.categoryLabel} · {activeModal.series}</span>
                   <h3 className="text-lg font-bold text-brand-ink">{activeModal.title} Specs</h3>
                 </div>
                 <button
@@ -403,7 +401,7 @@ export default function EnergyStoragePage() {
               <div className="space-y-4 text-xs">
                 <p className="text-brand-slate font-normal">{activeModal.desc}</p>
                 <div className="rounded-xl bg-[#FAFAF5] border border-black/[0.06] p-3.5 space-y-2">
-                  <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-wider mb-2">Technical Specifications</h4>
+                  <h4 className="text-xs font-semibold text-brand-ink mb-2">Technical Specifications</h4>
                   <div className="grid grid-cols-2 gap-2.5">
                     {activeModal.specs?.map((s) => (
                       <div key={s.label} className="border-b border-black/5 pb-1.5">
@@ -415,7 +413,7 @@ export default function EnergyStoragePage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-wider">Features &amp; Protections</h4>
+                  <h4 className="text-xs font-semibold text-brand-ink">Features &amp; Protections</h4>
                   {activeModal.features?.map((t) => (
                     <div key={t} className="flex items-center gap-2 text-brand-ink">
                       <CheckCircle2 className="h-3.5 w-3.5 text-brand-primary shrink-0" />

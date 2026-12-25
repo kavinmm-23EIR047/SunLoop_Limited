@@ -2,6 +2,7 @@
 
 import { LucideIcon } from 'lucide-react';
 import { Reveal } from './UI';
+import { SmartImage } from './SmartImage';
 
 export function SolutionHero({
   image,
@@ -9,6 +10,7 @@ export function SolutionHero({
   imageAlt,
   eyebrow,
   title,
+  accent,
   icon: Icon,
 }: {
   image: string;
@@ -16,36 +18,39 @@ export function SolutionHero({
   imageAlt: string;
   eyebrow: string;
   title: string;
+  /** Closing words shown in orange. Defaults to the last word; pass '' for none. */
+  accent?: string;
   description?: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   metric?: string;
 }) {
-  const accentStart = title.lastIndexOf(' ') + 1;
-  const titlePrefix = title.slice(0, accentStart);
-  const titleAccent = title.slice(accentStart);
+  const titleAccent = accent ?? title.slice(title.lastIndexOf(' ') + 1);
+  const titlePrefix = titleAccent ? title.slice(0, title.length - titleAccent.length) : title;
 
   return (
-    <section className="relative h-[68vh] min-h-[28rem] max-h-[42rem] w-full overflow-hidden">
-      <img
-        src={image}
-        alt={imageAlt}
-        className="absolute inset-0 h-full w-full object-cover object-center"
-        onError={fallbackImage ? (event) => { event.currentTarget.src = fallbackImage; } : undefined}
-      />
+    <section className="relative bg-white">
+      <div className="relative h-[46vh] min-h-[17rem] w-full overflow-hidden bg-slate-100 sm:h-[62vh] sm:min-h-[26rem] sm:max-h-[42rem]">
+        <SmartImage
+          src={image}
+          fallback={fallbackImage}
+          alt={imageAlt}
+          priority
+          sizes="100vw"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+      </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/15" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
-
-      <div className="relative z-10 mx-auto flex h-full w-full items-center px-4 py-8 text-left sm:px-6 md:px-8 lg:px-10">
-        <div className="w-full max-w-7xl">
-          <Reveal className="max-w-3xl space-y-4 text-left">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white shadow-sm">
-              <Icon className="h-4 w-4" aria-hidden="true" />
+      {/* The title panel laps over the photo, so the picture stays clear and the text stays readable. */}
+      <div className="container relative z-10">
+        <div className="-mx-5 border-t-4 border-brand-primary bg-white px-5 py-7 sm:mx-0 sm:-mt-28 sm:max-w-3xl sm:px-10 sm:pb-12 sm:pt-9 lg:-ml-10">
+          <Reveal className="space-y-4">
+            <p className="eyebrow">
+              {Icon && <Icon className="h-5 w-5" aria-hidden="true" />}
               {eyebrow}
-            </span>
-
-            <h1 className="solution-hero-title max-w-3xl text-left text-4xl leading-[1.08] tracking-tight text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-6xl">
-              {titlePrefix}<span className="text-[#FF874A]">{titleAccent}</span>
+            </p>
+            <h1 className="text-[2rem] text-brand-ink sm:text-5xl lg:text-[3.5rem]">
+              {titlePrefix}
+              {titleAccent && <span className="text-brand-primary">{titleAccent}</span>}
             </h1>
           </Reveal>
         </div>

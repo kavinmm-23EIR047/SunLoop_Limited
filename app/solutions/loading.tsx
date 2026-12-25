@@ -6,7 +6,7 @@ export default function SolutionsLoading() {
     <main className="min-h-screen bg-[#FAFAF5] pb-16 font-sans" aria-label="Loading solutions">
       {/* HERO SECTION SKELETON */}
       <section className="bg-white border-b border-black/5 py-14 md:py-20">
-        <div className="container max-w-5xl mx-auto px-4 space-y-4">
+        <div className="container space-y-4">
           <SkeletonBadge className="w-48 h-6" variant="orange" />
           <div className="space-y-2">
             <SkeletonBox className="h-10 sm:h-12 md:h-14 w-4/5 rounded-xl" variant="warm" />
@@ -18,7 +18,7 @@ export default function SolutionsLoading() {
 
       {/* SOLUTIONS CARDS GRID SKELETON */}
       <section className="py-12 md:py-16">
-        <div className="container max-w-6xl mx-auto px-4">
+        <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {[1, 2, 3, 4, 5, 6].map((card) => (
               <div

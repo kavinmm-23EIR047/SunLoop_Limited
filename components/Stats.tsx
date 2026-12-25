@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -14,14 +16,14 @@ import {
 
 export default function SunloopWaySection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 md:py-24">
+    <section className="container py-16 md:py-24">
 
       {/* Row 1: Text + Hero Illustration */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
 
         {/* LEFT COLUMN: Text Content */}
         <div className="flex flex-col justify-center lg:col-span-4 lg:pt-4">
-          <span className="text-xs md:text-sm font-semibold tracking-wide text-orange-600">
+          <span className="text-xs md:text-sm font-semibold text-orange-600">
             10 Years of Energy Expertise · One Smarter Future
           </span>
           <div className="mt-2 h-[3px] w-8 rounded-full bg-orange-600" aria-hidden="true" />
@@ -45,18 +47,16 @@ export default function SunloopWaySection() {
 
         {/* RIGHT COLUMN: Hero Illustration Only */}
         <div className="lg:col-span-8">
-          <div className="relative h-[340px] w-full overflow-hidden rounded-[20px] bg-[#fbfaf9] border border-black/5 shadow-sm sm:h-[400px] lg:h-[500px]">
-            <img
-              src="/images/solar-card-illustration.png"
+          <div className="relative h-[340px] w-full overflow-hidden rounded-2xl bg-[#fbfaf9] border border-black/5 shadow-sm sm:h-[400px] lg:h-[500px]">
+            <SmartImage
+              src={IMAGES.solarCardIllustration}
               alt="Illustration of a home with solar panels installed on the roof"
               className="absolute -bottom-1 left-0 h-[105%] w-[50%] object-contain object-left-bottom"
-              loading="lazy"
             />
-            <img
-              src="/images/ev-card-illustration.png"
+            <SmartImage
+              src={IMAGES.evCardIllustration}
               alt="Illustration of an electric vehicle charging at a home charging station"
               className="absolute -bottom-1 right-0 h-[105%] w-[58%] object-contain object-right-bottom mix-blend-multiply"
-              loading="lazy"
             />
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function SunloopWaySection() {
         <motion.div
           whileHover={{ y: -3 }}
           transition={{ duration: 0.2 }}
-          className="flex flex-col justify-between rounded-[16px] border border-black/5 bg-white p-4 shadow-sm"
+          className="flex flex-col justify-between rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
         >
           <div className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-orange-600">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function SunloopWaySection() {
         <motion.div
           whileHover={{ y: -3 }}
           transition={{ duration: 0.2 }}
-          className="flex flex-col justify-between rounded-[16px] border border-black/5 bg-white p-4 shadow-sm"
+          className="flex flex-col justify-between rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
         >
           <div className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-orange-600">
             <Zap className="h-4 w-4" aria-hidden="true" />
@@ -113,20 +113,19 @@ export default function SunloopWaySection() {
         <motion.div
           whileHover={{ y: -3 }}
           transition={{ duration: 0.2 }}
-          className="relative overflow-hidden rounded-[16px] bg-[#121316] text-white shadow-md flex flex-col justify-between sm:col-span-2 lg:col-span-1"
+          className="relative overflow-hidden rounded-2xl bg-[#121316] text-white shadow-md flex flex-col justify-between sm:col-span-2 lg:col-span-1"
         >
           {/* Full background image */}
-          <img
-            src="/images/sunloop-ai-app-dashboard.jpg"
+          <SmartImage
+            src={IMAGES.sunloopAiAppDashboard}
             alt="Sunloop AI Portal interface showing real-time energy monitoring"
             className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
           />
           {/* Gradient overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#121316] via-[#121316]/80 to-transparent" />
 
           <div className="relative z-10 p-5 max-w-[60%]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium tracking-wide text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
               Live AI Telemetry
             </span>
@@ -140,7 +139,7 @@ export default function SunloopWaySection() {
 
             <a
               href="/ai-portal"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-orange-600 px-3 py-1.5 text-xs font-semibold text-orange-500 transition-colors hover:bg-orange-600 hover:text-white min-h-[36px]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-orange-600 px-3 py-1.5 text-xs font-semibold text-orange-500 transition-colors hover:bg-orange-600 hover:text-white min-h-[36px]"
             >
               Complimentary Platform <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
@@ -149,7 +148,7 @@ export default function SunloopWaySection() {
       </div>
 
       {/* Row 3: Bottom Features Bar - Full Width */}
-      <div className="mt-5 grid grid-cols-2 gap-px rounded-[20px] border border-black/5 bg-black/5 shadow-sm overflow-hidden sm:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-px rounded-2xl border border-black/5 bg-black/5 shadow-sm overflow-hidden sm:grid-cols-4">
         {[
           {
             icon: Leaf,

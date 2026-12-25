@@ -1,5 +1,7 @@
 'use client';
 
+import { IMAGES } from '@/data/images';
+import { SmartImage } from '@/components/SmartImage';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -50,16 +52,16 @@ export default function SolarPowerPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-brand-ink to-slate-900 pointer-events-none" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <Reveal className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <span className="inline-flex items-center rounded-sm bg-brand-primary px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap">
+              <span className="inline-flex items-center rounded-sm bg-brand-primary px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap">
                 Turnkey Solar Generation Solutions
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight">
                 Solar Power Plants
               </h1>
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed font-normal max-w-2xl">
+              <p className="text-base text-white/80 leading-relaxed font-normal max-w-2xl">
                 We deliver end-to-end Solar Power Plant solutions — design, engineering, installation, commissioning and long-term maintenance — using high-efficiency panels and inverters tailored to your scale and site conditions.
               </p>
 
@@ -80,8 +82,8 @@ export default function SolarPowerPage() {
             </Reveal>
 
             <div className="lg:col-span-5 flex items-center justify-center">
-              <img
-                src="/products/Solar power/30-500kW Hybrid Commercial Solar System Kits.png"
+              <SmartImage
+                src={IMAGES.solarKit30500kWHybridCommercialSolarSystemKits}
                 alt="Sunloop Commercial Solar Power System Kits"
                 className="w-auto h-auto max-h-[440px] sm:max-h-[500px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
               />
@@ -92,7 +94,7 @@ export default function SolarPowerPage() {
 
       {/* CAPACITY MATRIX & DEPLOYMENT TYPES */}
       <section className="py-12 bg-[#FAFAF5] border-b border-black/5">
-        <div className="container max-w-5xl mx-auto px-4 space-y-10">
+        <div className="container max-w-5xl space-y-10">
           <div>
             <h2 className="text-2xl font-bold text-brand-ink mb-4">Capacity Overview by Segment</h2>
             <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white shadow-xs">
@@ -126,15 +128,15 @@ export default function SolarPowerPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-black/10 bg-white p-5 space-y-2 shadow-xs">
                 <h3 className="text-base font-bold text-brand-ink">Rooftop Solar (Residential)</h3>
-                <p className="text-xs text-brand-slate leading-relaxed">Elevated rooftop systems for Indian homes.</p>
+                <p className="text-sm text-brand-slate leading-relaxed">Elevated rooftop systems for Indian homes.</p>
               </div>
               <div className="rounded-2xl border border-black/10 bg-white p-5 space-y-2 shadow-xs">
                 <h3 className="text-base font-bold text-brand-ink">Rooftop Solar (Industrial)</h3>
-                <p className="text-xs text-brand-slate leading-relaxed">Industrial rooftop systems for factories and commercial buildings.</p>
+                <p className="text-sm text-brand-slate leading-relaxed">Industrial rooftop systems for factories and commercial buildings.</p>
               </div>
               <div className="rounded-2xl border border-black/10 bg-white p-5 space-y-2 shadow-xs">
                 <h3 className="text-base font-bold text-brand-ink">Ground-Mounted Solar</h3>
-                <p className="text-xs text-brand-slate leading-relaxed">Large-scale ground plants for maximum energy generation, built for utility and industrial clients.</p>
+                <p className="text-sm text-brand-slate leading-relaxed">Large-scale ground plants for maximum energy generation, built for utility and industrial clients.</p>
               </div>
             </div>
           </div>
@@ -143,7 +145,7 @@ export default function SolarPowerPage() {
 
       {/* CATALOG SECTION WITH GROUPED CATEGORIES */}
       <section className="py-14 md:py-20 bg-white">
-        <div ref={catalogRef} className="container max-w-5xl mx-auto px-4 space-y-24">
+        <div ref={catalogRef} className="container max-w-5xl space-y-24">
           
           {/* RESIDENTIAL SOLAR GROUP */}
           <div className="space-y-12">
@@ -178,7 +180,7 @@ export default function SolarPowerPage() {
                       <div className="pt-2">
                         <button
                           onClick={() => setActiveModal(prod)}
-                          className="inline-flex items-center justify-center rounded-full border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
+                          className="inline-flex items-center justify-center rounded-sm border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
                         >
                           View Full Specifications
                         </button>
@@ -189,15 +191,13 @@ export default function SolarPowerPage() {
                       className={`solar-product-image relative aspect-[4/3] flex items-center justify-center ${isEven ? 'order-2' : 'order-2 md:order-1'}`}
                     >
                       <div className="group relative flex h-full w-full items-center justify-center">
-                        <img
+                        <SmartImage
                           src={prod.image}
                           alt={prod.title}
                           className="h-full w-full object-contain drop-shadow-[0_16px_22px_rgba(71,85,105,0.28)] transition-transform duration-500 hover:scale-105"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = prod.fallbackImage;
-                          }}
+                          fallback={prod.fallbackImage}
                         />
-                        <div className="absolute top-3.5 right-3.5 rounded-full bg-brand-ink px-3 py-0.5 text-xs font-semibold text-white shadow-xs">
+                        <div className="absolute top-3.5 right-3.5 rounded-sm bg-brand-ink px-3 py-0.5 text-xs font-semibold text-white shadow-xs">
                           30-YEAR PV WARRANTY
                         </div>
                       </div>
@@ -241,7 +241,7 @@ export default function SolarPowerPage() {
                       <div className="pt-2">
                         <button
                           onClick={() => setActiveModal(prod)}
-                          className="inline-flex items-center justify-center rounded-full border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
+                          className="inline-flex items-center justify-center rounded-sm border border-brand-primary/30 bg-orange-50 px-6 py-2 text-[13px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors"
                         >
                           View Full Specifications
                         </button>
@@ -252,15 +252,13 @@ export default function SolarPowerPage() {
                       className={`solar-product-image relative aspect-[4/3] flex items-center justify-center ${isEven ? 'order-2' : 'order-2 md:order-1'}`}
                     >
                       <div className="group relative flex h-full w-full items-center justify-center">
-                        <img
+                        <SmartImage
                           src={prod.image}
                           alt={prod.title}
                           className="h-full w-full object-contain drop-shadow-[0_16px_22px_rgba(71,85,105,0.28)] transition-transform duration-500 hover:scale-105"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = prod.fallbackImage;
-                          }}
+                          fallback={prod.fallbackImage}
                         />
-                        <div className="absolute top-3.5 right-3.5 rounded-full bg-brand-ink px-3 py-0.5 text-xs font-semibold text-white shadow-xs">
+                        <div className="absolute top-3.5 right-3.5 rounded-sm bg-brand-ink px-3 py-0.5 text-xs font-semibold text-white shadow-xs">
                           30-YEAR PV WARRANTY
                         </div>
                       </div>
@@ -285,7 +283,7 @@ export default function SolarPowerPage() {
             >
               <div className="flex items-center justify-between border-b border-black/10 pb-3">
                 <div>
-                  <span className="text-xs font-semibold text-brand-primary uppercase">{activeModal.categoryLabel}</span>
+                  <span className="text-xs font-semibold text-brand-primary">{activeModal.categoryLabel}</span>
                   <h3 className="text-lg font-bold text-brand-ink">{activeModal.title}</h3>
                 </div>
                 <button
@@ -301,7 +299,7 @@ export default function SolarPowerPage() {
                 
                 {/* Warranties */}
                 <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1">
-                  <h4 className="text-xs font-bold text-amber-900 uppercase">System Warranties</h4>
+                  <h4 className="text-xs font-bold text-amber-900">System Warranties</h4>
                   {activeModal.warranties.map((w) => (
                     <div key={w} className="flex items-center gap-2 text-amber-900 font-medium">
                       <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />
@@ -311,7 +309,7 @@ export default function SolarPowerPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#FAFAF5] border border-black/[0.06] p-3.5 space-y-2">
-                  <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-wider mb-2">Technical Parameters</h4>
+                  <h4 className="text-xs font-semibold text-brand-ink mb-2">Technical Parameters</h4>
                   <div className="grid grid-cols-2 gap-2.5">
                     {activeModal.specs.map((s) => (
                       <div key={s.label} className="border-b border-black/5 pb-1.5">
@@ -323,7 +321,7 @@ export default function SolarPowerPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-wider">Features &amp; Highlights</h4>
+                  <h4 className="text-xs font-semibold text-brand-ink">Features &amp; Highlights</h4>
                   {activeModal.features.map((f) => (
                     <div key={f} className="flex items-center gap-2 text-brand-ink">
                       <CheckCircle2 className="h-3.5 w-3.5 text-brand-primary shrink-0" />
